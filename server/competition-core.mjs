@@ -52,7 +52,7 @@ export function validateConfig(input, catalog) {
   for (const key of Object.keys(config.modules)) config.modules[key] = boolean(input.modules?.[key], 'los módulos');
   for (const phase of FORECAST_PHASES) {
     const window = input.forecasts?.[phase] ?? (phase === 'top5' || phase === 'cuartos' ? defaults.forecasts[phase] : undefined); const limits = {};
-    for (const cat of CATEGORIES) limits[cat] = number(window?.limits?.[cat], 1, phase === 'ganador' ? 1 : 100, 'los límites de selección');
+    for (const cat of CATEGORIES) limits[cat] = number(window?.limits?.[cat], phase === 'cuartos' && cat === 'Cuarteto' ? 0 : 1, phase === 'ganador' ? 1 : phase === 'cuartos' && cat === 'Cuarteto' ? 0 : 100, 'los límites de selección');
     config.forecasts[phase] = { enabled: boolean(window?.enabled, 'el estado del pronóstico'), ...dates(window), limits };
     if (phase === 'top5' && CATEGORIES.some(cat => limits[cat] !== 5)) fail(400, 'La quiniela del público tiene cinco agrupaciones por modalidad.');
   }

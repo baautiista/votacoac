@@ -30,7 +30,7 @@
         "Coro": 10,
         "Comparsa": 20,
         "Chirigota": 20,
-        "Cuarteto": 8
+        "Cuarteto": 0
       }
     },
     "semifinales": {
@@ -38,10 +38,10 @@
       "opensAt": null,
       "closesAt": null,
       "limits": {
-        "Coro": 6,
-        "Comparsa": 8,
-        "Chirigota": 8,
-        "Cuarteto": 3
+        "Coro": 7,
+        "Comparsa": 10,
+        "Chirigota": 10,
+        "Cuarteto": 5
       }
     },
     "final": {

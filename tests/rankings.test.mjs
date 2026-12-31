@@ -94,6 +94,7 @@ test('quarter-final forecasts stay closed without a deadline, score passes and l
   const pick = { Coro: [], Comparsa: ['demo-brujula', 'demo-papel'], Chirigota: [], Cuarteto: [] };
   assert.equal((await f.call('/api/competition/forecast', 'PUT', { phase: 'cuartos', selection: pick }, fan.cookie)).status, 423);
   await publishConfig(f, owner.cookie, c => { c.forecasts.cuartos.closesAt = new Date(Date.now() + 86400000).toISOString(); c.points.cuartos = 15; });
+  assert.equal((await f.call('/api/competition/forecast', 'PUT', { phase: 'cuartos', selection: { ...pick, Cuarteto: ['demo-ensayo'] } }, fan.cookie)).status, 400, 'los cuartetos no disputan cuartos');
   assert.equal((await f.call('/api/competition/forecast', 'PUT', { phase: 'cuartos', selection: pick }, fan.cookie)).status, 200);
   assert.equal((await f.call('/api/admin/results', 'PUT', { phase: 'cuartos', category: 'Comparsa', source: 'https://official.example.test/fallo', reason: 'Fallo verificado de prueba', confirmed: true, results: [{ groupId: 'demo-brujula', position: null }] }, owner.cookie)).status, 200);
   const state = (await f.call('/api/state', 'GET', undefined, fan.cookie)).data.competition;

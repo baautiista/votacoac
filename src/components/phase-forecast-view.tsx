@@ -13,7 +13,7 @@ import './phase-forecast-view.css';
 
 const phases: Exclude<ForecastPhase, 'top5'>[] = ['cuartos', 'semifinales', 'final', 'ganador'];
 const titles: Record<string, { title: string; text: string }> = {
-  cuartos: { title: 'Pases a cuartos', text: '¿Qué agrupaciones pasarán de preliminares a cuartos de final?' },
+  cuartos: { title: 'Pases a cuartos', text: '¿Qué agrupaciones pasarán de preliminares a cuartos de final? Los cuartetos no disputan cuartos.' },
   semifinales: { title: 'Semifinalistas', text: '¿Quiénes estarán en las semifinales?' },
   final: { title: 'Finalistas', text: 'Elige las finalistas en el orden en que crees que quedarán. Acertar el puesto exacto suma más.' },
   ganador: { title: 'Primer premio', text: 'Una agrupación por modalidad: la que crees que ganará el primer premio.' },
@@ -25,6 +25,7 @@ export function PhaseForecasts() {
   const { state, mutate, openAuth, refresh } = useApp(); const competition = state.competition;
   const official = useCompetitionResource<{ results: OfficialResult[] }>('/api/competition/official');
   const visible = phases.filter(p => competition?.config.forecasts[p]?.enabled !== false);
+  const cats = (p: string) => categoryOrder.filter(cat => (competition?.config.forecasts[p as ForecastPhase]?.limits[cat] ?? 0) > 0);
   const [phase, setPhase] = useState<typeof phases[number]>(visible[0] ?? 'cuartos'); const [category, setCategory] = useState<GroupCategory>('Comparsa');
   const [selection, setSelection] = useState<Prediction>(emptyPrediction); const [dirty, setDirty] = useState(false); const [busy, setBusy] = useState(false); const [message, setMessage] = useState(''); const [search, setSearch] = useState('');
   const saved = competition?.personal.forecasts[phase]; const window = competition?.windows[phase]; const limits = competition?.config.forecasts[phase]?.limits;
@@ -54,11 +55,11 @@ export function PhaseForecasts() {
 
   return <section className="five-picker phase-forecasts" aria-labelledby="phase-forecast-title">
     <header className="section-heading"><div><span className="mini-label">La quiniela por fases</span><h2 id="phase-forecast-title">Pases, finalistas <span className="serif">y premios.</span></h2><p>Cada fase se cierra antes de que se conozca el fallo oficial. Al publicarse, verás tus aciertos aquí y sumarán en la Liga.</p></div></header>
-    <div className="mode-switch phase-tabs" aria-label="Fase del pronóstico">{visible.map(p => <button key={p} aria-pressed={phase === p} className={phase === p ? 'is-active' : ''} onClick={() => { setPhase(p); setSearch(''); }}>{titles[p].title}</button>)}</div>
+    <div className="mode-switch phase-tabs" aria-label="Fase del pronóstico">{visible.map(p => <button key={p} aria-pressed={phase === p} className={phase === p ? 'is-active' : ''} onClick={() => { setPhase(p); setSearch(''); if (!cats(p).includes(category)) setCategory(cats(p)[0] ?? 'Comparsa'); }}>{titles[p].title}</button>)}</div>
     <p className="phase-forecast-text">{titles[phase].text} {open ? competition.config.forecasts[phase].closesAt ? `Cierra el ${formatDate(competition.config.forecasts[phase].closesAt!)}.` : '' : ''}</p>
     {!open && <p className="service-notice">{published ? 'El fallo oficial de esta fase ya se ha publicado.' : window?.reason || 'Pronóstico cerrado'}.{saved ? ' Tu pronóstico guardado se conserva.' : ''}</p>}
     {published && saved && <p className="phase-forecast-score"><strong>{hits}/{total}</strong> aciertos · {total ? Math.round(hits / total * 100) : 0} %</p>}
-    <div className="five-category-progress">{categoryOrder.map(cat => <button key={cat} className={category === cat ? 'is-selected' : ''} data-category={cat} onClick={() => { setCategory(cat); setSearch(''); }} aria-pressed={category === cat}><strong>{categoryDesign[cat].plural}</strong><span>{selection[cat].length}/{limits[cat]}</span></button>)}</div>
+    <div className="five-category-progress">{cats(phase).map(cat => <button key={cat} className={category === cat ? 'is-selected' : ''} data-category={cat} onClick={() => { setCategory(cat); setSearch(''); }} aria-pressed={category === cat}><strong>{categoryDesign[cat].plural}</strong><span>{selection[cat].length}/{limits[cat]}</span></button>)}</div>
     {picks.length > 0 && <ol className="phase-picks" aria-label={`Tu pronóstico de ${categoryDesign[category].plural.toLowerCase()}`}>{picks.map((id, i) => { const group = state.catalog.groups.find(g => g.id === id); const hit = published ? isHit(category, id, i) : undefined; return <li key={id} data-hit={hit}><span>{phase === 'final' ? `${i + 1}º` : String(i + 1).padStart(2, '0')}</span><strong>{group?.name ?? id}</strong>{published ? <small>{hit ? exact(category, id, i) ? 'Acertada · puesto exacto' : 'Acertada' : 'No acertada'}</small> : <button aria-label={`Quitar ${group?.name ?? id}`} disabled={!open || busy} onClick={() => choose(id)}>×</button>}</li>; })}</ol>}
     {open && <>
       <label className="search-label five-search"><Search size={18} aria-hidden="true" /><span className="sr-only">Buscar agrupación o autor</span><input type="search" value={search} placeholder="Buscar agrupación o autor…" onChange={e => setSearch(e.target.value)} /></label>
