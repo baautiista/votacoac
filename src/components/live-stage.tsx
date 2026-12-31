@@ -19,8 +19,10 @@ function Countdown({ target, label }: { target: string | null; label: string }) 
   </div>;
 }
 
+const capitalize = (text: string) => text.charAt(0).toLocaleUpperCase('es-ES') + text.slice(1);
+export const sessionTitle = (session: { name: string; phase: string }) => { const phase = phaseNames[session.phase] || session.phase; return session.name.toLocaleLowerCase('es-ES').includes(phase.toLocaleLowerCase('es-ES')) ? session.name : `${session.name} · ${phase}`; };
 function SessionLine({ session }: { session: LiveSession }) {
-  return <p className="live-session-line"><CalendarDays size={16} aria-hidden="true" /><span>{session.name} · {phaseNames[session.phase] || session.phase}</span><span>{session.startsAt ? madridTime(session.startsAt, { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) + ' h' : `${session.date} · ${session.time}`}</span>{session.location && <span><MapPin size={14} aria-hidden="true" />{session.location}</span>}</p>;
+  return <p className="live-session-line"><CalendarDays size={16} aria-hidden="true" /><span>{sessionTitle(session)}</span><span>{session.startsAt ? capitalize(madridTime(session.startsAt, { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })) + ' h' : `${session.date} · ${session.time}`}</span>{session.location && <span><MapPin size={14} aria-hidden="true" />{session.location}</span>}</p>;
 }
 
 function Lineup({ sessionId, live }: { sessionId: string; live: LiveView }) {
@@ -94,14 +96,14 @@ export function LiveStage({ onNavigate, preview = false, view }: { onNavigate?: 
   const lingering = live.previous && live.previous.vote.open ? live.previous : null;
   const closing = lingering?.vote.closesAt ? madridTime(lingering.vote.closesAt) : '';
   if ((live.status === 'live' || live.status === 'paused') && live.current) return <section className="live-stage is-live" aria-label="Directo">{notice}
-    {live.session && <p className="live-kicker"><Radio size={15} aria-hidden="true" />{live.session.name} · {phaseNames[live.session.phase] || live.session.phase}</p>}
+    {live.session && <p className="live-kicker"><Radio size={15} aria-hidden="true" />{sessionTitle(live.session)}</p>}
     <AnimatePresence mode="wait"><NowOnStage performance={live.current} paused={live.status === 'paused'} /></AnimatePresence>
     {lingering && <div className="live-lingering"><p>Aún puedes votar a <strong>{lingering.name}</strong>{closing && <> hasta las {closing} h</>}.</p><QuickVote performance={lingering} compact /></div>}
     {live.next && <p className="live-next">A continuación: <strong>{live.next.name}</strong> <span>{live.next.category}</span></p>}
   </section>;
 
   if (live.status === 'live' || live.status === 'break' || live.status === 'paused') return <section className="live-stage is-waiting" aria-label="Directo">{notice}
-    {live.session && <p className="live-kicker"><Radio size={15} aria-hidden="true" />{live.session.name} · {phaseNames[live.session.phase] || live.session.phase}</p>}
+    {live.session && <p className="live-kicker"><Radio size={15} aria-hidden="true" />{sessionTitle(live.session)}</p>}
     {live.status === 'break' ? <><h2><Coffee size={26} aria-hidden="true" /> Descanso</h2><Countdown target={live.breakUntil} label="Tiempo para reanudar" /></> : live.status === 'paused' ? <h2><PauseCircle size={26} aria-hidden="true" /> Directo en pausa</h2> : <h2>La sesión está empezando</h2>}
     {live.next && <p className="live-next">Sale ahora: <strong>{live.next.name}</strong> <span>{live.next.category}</span></p>}
     {lingering && <div className="live-lingering"><p>Aún puedes votar a <strong>{lingering.name}</strong>{closing && <> hasta las {closing} h</>}.</p><QuickVote performance={lingering} compact /></div>}

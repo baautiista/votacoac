@@ -5,7 +5,7 @@ import { AlertTriangle, ArrowDown, ArrowUp, Check, ChevronLeft, ChevronRight, Co
 import { api, ApiError } from '@/lib/api';
 import { madridTime, phaseNames, type LiveAdmin } from '@/lib/live';
 import { useApp } from './app-provider';
-import { LiveStage } from './live-stage';
+import { LiveStage, sessionTitle } from './live-stage';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from './ui/alert-dialog';
 
 const actionNames: Record<string, string> = { start_contest: 'INICIAR COAC 2027', stop_contest: 'Detener el concurso', schedule: 'Fecha anunciada', start_session: 'Iniciar sesión', start_performance: 'Comenzar actuación', next: 'Siguiente agrupación', previous: 'Volver a la anterior', open_vote: 'Abrir votación', close_vote: 'Cerrar votación', break: 'Descanso', resume: 'Reanudar', pause: 'Pausar el directo', reorder: 'Cambiar el orden', withdraw: 'Baja', finish_session: 'Finalizar sesión', automation: 'Automatismo', notice: 'Aviso público' };
@@ -37,7 +37,7 @@ export function LiveControl() {
   const primary = !started ? null : !inSession ? { action: 'start_session', label: `Iniciar ${session?.name || 'sesión'}`, extra: { sessionId }, icon: Play } : view.status === 'break' || view.status === 'paused' ? { action: 'resume', label: 'Reanudar', extra: {}, icon: Play } : view.next ? { action: 'next', label: view.current ? `Siguiente: ${view.next.name}` : `Comenzar: ${view.next.name}`, extra: {}, icon: ChevronRight } : { action: 'finish_session', label: 'Finalizar sesión', extra: {}, icon: Square };
 
   return <section className="live-control" aria-labelledby="live-control-title">
-    <header className="live-control-head"><div><span className="mini-label">Panel del directo</span><h2 id="live-control-title">{started ? statusNames[view.status] : 'Antes del concurso'}</h2>{view.session && <p>{view.session.name} · {phaseNames[view.session.phase]}</p>}</div>
+    <header className="live-control-head"><div><span className="mini-label">Panel del directo</span><h2 id="live-control-title">{started ? statusNames[view.status] : 'Antes del concurso'}</h2>{view.session && <p>{sessionTitle(view.session)}</p>}</div>
       <button className={`automation-toggle ${live.automation ? 'is-on' : ''}`} aria-pressed={live.automation} disabled={!!busy} onClick={() => { void send('automation', { enabled: !live.automation }); }}><Wand2 size={18} aria-hidden="true" />Automatismo {live.automation ? 'activado' : 'desactivado'}</button></header>
     {message && <p className={`live-message is-${message.tone}`} role={message.tone === 'error' ? 'alert' : 'status'}>{message.tone === 'error' ? <AlertTriangle size={17} aria-hidden="true" /> : <Check size={17} aria-hidden="true" />}{message.text}</p>}
 
@@ -77,7 +77,7 @@ export function LiveControl() {
         <label className="live-field live-inline">Cierre de la votación tras dejar el escenario (min)<input type="number" min={0} max={120} defaultValue={live.autoCloseMinutes} onBlur={e => { const m = Math.min(120, Math.max(0, Math.round(Number(e.target.value) || 0))); if (m !== live.autoCloseMinutes) void send('automation', { enabled: live.automation, autoCloseMinutes: m }); }} /></label></div>
     </>}
 
-    <div className="live-preview"><h3>Lo que ven ahora los usuarios</h3><div className="live-preview-frame"><LiveStage preview view={view} /></div></div>
+    <div className="live-preview"><h3>Lo que ven ahora los usuarios</h3><div className="live-preview-frame" inert aria-label="Vista previa, no interactiva"><LiveStage preview view={view} /></div></div>
 
     <div className="live-log"><h3>Registro de la noche</h3><ol>{data.log.map(entry => <li key={entry.id}><time>{madridTime(new Date(entry.createdAt).toISOString(), { hour: '2-digit', minute: '2-digit', second: '2-digit' })}</time><span>{actionNames[entry.action] || entry.action}{typeof entry.detail.performanceId === 'string' ? ` · ${name(entry.detail.performanceId)}` : ''}{entry.automatic ? ' · sugerencia confirmada' : ''}</span><small>{entry.actor || '—'}</small></li>)}{!data.log.length && <li>Sin acciones todavía.</li>}</ol></div>
 

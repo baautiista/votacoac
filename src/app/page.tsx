@@ -14,11 +14,12 @@ import { Bunting, Confetti, Streamer } from '@/components/carnival-decor';
 import { ComingSoonView, StageAreaPanel, StageHub, StageSwitch } from '@/components/stage-ui';
 import { isDuringView, stageOf, type StageArea } from '@/lib/stage';
 import { SiteCredits } from '@/components/site-credits';
+import { LiveStage } from '@/components/live-stage';
 import { externalLinkProps, externalLinks } from '@/lib/links';
 const PersonalView = dynamic(() => import('@/components/personal-view').then(m => m.PersonalView), { loading: () => <LoadingView label="Cargando tu Carnaval…" cards={0} /> });
 const PredictionView = dynamic(() => import('@/components/prediction-view').then(m => m.PredictionView), { loading: () => <LoadingView label="Cargando tu quiniela…" cards={4} /> });
 const AdminView = dynamic(() => import('@/components/admin-view').then(m => m.AdminView), { loading: () => <LoadingView label="Cargando administración…" cards={0} /> });
-const viewNames: ActiveView[] = ['inicio', 'funciones', 'rankings', 'aguja', 'personal', 'quiniela', 'admin', 'ayuda', 'pronosticos', 'termometro', 'liga', 'bingo', 'comparador', 'evolucion', 'semaforo', 'fantasy', 'previa', 'concurso'];
+const viewNames: ActiveView[] = ['inicio', 'funciones', 'rankings', 'aguja', 'personal', 'quiniela', 'admin', 'ayuda', 'pronosticos', 'termometro', 'liga', 'bingo', 'comparador', 'evolucion', 'semaforo', 'fantasy', 'previa', 'concurso', 'directo'];
 const ForecastView = dynamic(() => import('@/components/forecast-view').then(m => m.ForecastView), { loading: () => <LoadingView label="Cargando la quiniela por fases…" cards={0} /> });
 const SupportView = dynamic(() => import('@/components/support-view').then(m => m.SupportView), { loading: () => <LoadingView label="Cargando los favoritos del público…" cards={0} /> });
 const LeagueView = dynamic(() => import('@/components/league-view').then(m => m.LeagueView), { loading: () => <LoadingView label="Cargando la liga…" cards={0} /> });
@@ -50,6 +51,7 @@ export default function HomePage() {
       <AnimatePresence mode="wait" initial={false}>
       <ViewTransition key={active} id={active}>
       {active === 'inicio' && <>
+        <LiveStage onNavigate={navigate} />
         <section className="home-hero" aria-labelledby="hero-title">
           <Bunting className="hero-bunting" />
           <Confetti className="absolute inset-0 -z-0 h-full w-full opacity-70" />
@@ -88,6 +90,7 @@ export default function HomePage() {
         <div className="group-grid">{filtered.map((p, i) => <GroupCard key={`${active}-${p.id}`} performance={p} index={i} aguja={active === 'aguja'} />)}</div>{!filtered.length && <motion.div className="empty-state" initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }}><span className="empty-number" aria-hidden="true">?</span><h3>No hay coincidencias</h3><p>Prueba otro nombre o cambia los filtros.</p><button className="action-button action-white" onClick={() => { setSearch(''); setSession('all'); setCategory('Todas'); }}>Ver todas</button></motion.div>}
         {edition.notice && <p className="demo-footnote">{edition.notice}</p>}
       </>}
+      {active === 'directo' && <><section className="page-intro intro-pink"><div><span className="mini-label">Gran Teatro Falla · En directo</span><h1>Vota en directo</h1><p>La agrupación que está en escena aparece aquí sola. Un toque para votar.</p></div></section><LiveStage onNavigate={navigate} /></>}
       {(active === 'previa' || active === 'concurso') && <StageHub area={active === 'previa' ? 'antes' : 'durante'} onNavigate={navigate} />}
       {waitingStage ? <LoadingView label="Preparando el escenario…" cards={0} /> : locked ? <ComingSoonView view={active} onNavigate={navigate} /> : <>
       {stage === 'antes' && isAdmin && isDuringView(active) && <div className="admin-preview-note" role="note"><strong>Vista de administración.</strong> El público ve esta sección como «Próximamente» hasta que actives la etapa «Durante el concurso».</div>}
