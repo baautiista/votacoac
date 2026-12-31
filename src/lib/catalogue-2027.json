@@ -1241,7 +1241,7 @@
     },
     {
       "id": "coac27-chirigota-037",
-      "name": "Los ascetas de La Caleta que buscando a su profeta… (vulgo «Los yogui») (La conspiración)",
+      "name": "Los ascetas de La Caleta que buscando a su profeta se hartaron de croqueta y se quedaron majareta, vulgo «Los yogui» (La conspiración)",
       "category": "Chirigota",
       "author": "Alejandro «Peluca»",
       "description": "Nombre pendiente de revisión en el listado aportado.",
@@ -1250,7 +1250,7 @@
       "locality": "Cádiz",
       "director": "",
       "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
-      "needsReview": true,
+      "needsReview": false,
       "sourceLabel": "LOS ASCETAS DE LA CALETA QUE BUSCANDO A SU PROFETA… (VULGO \"LOS YOGUI\" (LA CONSPIRACIÓN))"
     },
     {
@@ -1691,49 +1691,49 @@
   "sessions": [
     {
       "phase": "preliminares",
-      "id": "coac27-prel-01",
+      "id": "coac27-pre-08",
       "name": "Preliminares · Sesión 1",
       "location": "Gran Teatro Falla",
       "date": "Viernes 8 de enero de 2027",
       "time": "20:00 h",
       "performances": [
         {
-          "id": "coac27-prel-01-01",
+          "id": "coac27-pre-08-01",
           "groupId": "coac27-coro-011",
           "actTime": "2027-01-08T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-01-02",
+          "id": "coac27-pre-08-02",
           "groupId": "coac27-chirigota-014",
           "actTime": "2027-01-08T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-01-03",
+          "id": "coac27-pre-08-03",
           "groupId": "coac27-comparsa-047",
           "actTime": "2027-01-08T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-01-04",
+          "id": "coac27-pre-08-04",
           "groupId": "coac27-chirigota-028",
           "actTime": "2027-01-08T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-01-05",
+          "id": "coac27-pre-08-05",
           "groupId": "coac27-cuarteto-005",
           "actTime": "2027-01-08T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-01-06",
+          "id": "coac27-pre-08-06",
           "groupId": "coac27-comparsa-041",
           "actTime": "2027-01-08T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-01-07",
+          "id": "coac27-pre-08-07",
           "groupId": "coac27-comparsa-009",
           "actTime": "2027-01-08T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-01-08",
+          "id": "coac27-pre-08-08",
           "groupId": "coac27-chirigota-025",
           "actTime": "2027-01-08T19:00:00.000Z"
         }
@@ -1741,44 +1741,44 @@
     },
     {
       "phase": "preliminares",
-      "id": "coac27-prel-02",
+      "id": "coac27-pre-09",
       "name": "Preliminares · Sesión 2",
       "location": "Gran Teatro Falla",
       "date": "Sábado 9 de enero de 2027",
       "time": "20:00 h",
       "performances": [
         {
-          "id": "coac27-prel-02-01",
+          "id": "coac27-pre-09-01",
           "groupId": "coac27-coro-002",
           "actTime": "2027-01-09T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-02-02",
+          "id": "coac27-pre-09-02",
           "groupId": "coac27-comparsa-017",
           "actTime": "2027-01-09T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-02-03",
+          "id": "coac27-pre-09-03",
           "groupId": "coac27-chirigota-023",
           "actTime": "2027-01-09T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-02-04",
+          "id": "coac27-pre-09-04",
           "groupId": "coac27-cuarteto-003",
           "actTime": "2027-01-09T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-02-05",
+          "id": "coac27-pre-09-05",
           "groupId": "coac27-coro-015",
           "actTime": "2027-01-09T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-02-06",
+          "id": "coac27-pre-09-06",
           "groupId": "coac27-comparsa-020",
           "actTime": "2027-01-09T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-02-07",
+          "id": "coac27-pre-09-07",
           "groupId": "coac27-chirigota-045",
           "actTime": "2027-01-09T19:00:00.000Z"
         }
@@ -1786,49 +1786,49 @@
     },
     {
       "phase": "preliminares",
-      "id": "coac27-prel-03",
+      "id": "coac27-pre-10",
       "name": "Preliminares · Sesión 3",
       "location": "Gran Teatro Falla",
       "date": "Domingo 10 de enero de 2027",
       "time": "20:00 h",
       "performances": [
         {
-          "id": "coac27-prel-03-01",
+          "id": "coac27-pre-10-01",
           "groupId": "coac27-coro-008",
           "actTime": "2027-01-10T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-03-02",
+          "id": "coac27-pre-10-02",
           "groupId": "coac27-chirigota-007",
           "actTime": "2027-01-10T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-03-03",
+          "id": "coac27-pre-10-03",
           "groupId": "coac27-comparsa-007",
           "actTime": "2027-01-10T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-03-04",
+          "id": "coac27-pre-10-04",
           "groupId": "coac27-cuarteto-002",
           "actTime": "2027-01-10T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-03-05",
+          "id": "coac27-pre-10-05",
           "groupId": "coac27-comparsa-006",
           "actTime": "2027-01-10T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-03-06",
+          "id": "coac27-pre-10-06",
           "groupId": "coac27-chirigota-011",
           "actTime": "2027-01-10T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-03-07",
+          "id": "coac27-pre-10-07",
           "groupId": "coac27-comparsa-002",
           "actTime": "2027-01-10T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-03-08",
+          "id": "coac27-pre-10-08",
           "groupId": "coac27-chirigota-012",
           "actTime": "2027-01-10T19:00:00.000Z"
         }
@@ -1836,59 +1836,59 @@
     },
     {
       "phase": "preliminares",
-      "id": "coac27-prel-04",
+      "id": "coac27-pre-11",
       "name": "Preliminares · Sesión 4",
       "location": "Gran Teatro Falla",
       "date": "Lunes 11 de enero de 2027",
       "time": "20:00 h",
       "performances": [
         {
-          "id": "coac27-prel-04-01",
+          "id": "coac27-pre-11-01",
           "groupId": "coac27-coro-017",
           "actTime": "2027-01-11T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-04-02",
+          "id": "coac27-pre-11-02",
           "groupId": "coac27-comparsa-038",
           "actTime": "2027-01-11T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-04-03",
+          "id": "coac27-pre-11-03",
           "groupId": "coac27-chirigota-038",
           "actTime": "2027-01-11T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-04-04",
+          "id": "coac27-pre-11-04",
           "groupId": "coac27-comparsa-003",
           "actTime": "2027-01-11T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-04-05",
+          "id": "coac27-pre-11-05",
           "groupId": "coac27-comparsa-014",
           "actTime": "2027-01-11T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-04-06",
+          "id": "coac27-pre-11-06",
           "groupId": "coac27-chirigota-018",
           "actTime": "2027-01-11T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-04-07",
+          "id": "coac27-pre-11-07",
           "groupId": "coac27-comparsa-051",
           "actTime": "2027-01-11T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-04-08",
+          "id": "coac27-pre-11-08",
           "groupId": "coac27-chirigota-015",
           "actTime": "2027-01-11T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-04-09",
+          "id": "coac27-pre-11-09",
           "groupId": "coac27-comparsa-037",
           "actTime": "2027-01-11T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-04-10",
+          "id": "coac27-pre-11-10",
           "groupId": "coac27-chirigota-009",
           "actTime": "2027-01-11T19:00:00.000Z"
         }
@@ -1896,59 +1896,59 @@
     },
     {
       "phase": "preliminares",
-      "id": "coac27-prel-05",
+      "id": "coac27-pre-12",
       "name": "Preliminares · Sesión 5",
       "location": "Gran Teatro Falla",
       "date": "Martes 12 de enero de 2027",
       "time": "20:00 h",
       "performances": [
         {
-          "id": "coac27-prel-05-01",
+          "id": "coac27-pre-12-01",
           "groupId": "coac27-coro-012",
           "actTime": "2027-01-12T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-05-02",
+          "id": "coac27-pre-12-02",
           "groupId": "coac27-chirigota-043",
           "actTime": "2027-01-12T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-05-03",
+          "id": "coac27-pre-12-03",
           "groupId": "coac27-comparsa-029",
           "actTime": "2027-01-12T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-05-04",
+          "id": "coac27-pre-12-04",
           "groupId": "coac27-chirigota-035",
           "actTime": "2027-01-12T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-05-05",
+          "id": "coac27-pre-12-05",
           "groupId": "coac27-comparsa-048",
           "actTime": "2027-01-12T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-05-06",
+          "id": "coac27-pre-12-06",
           "groupId": "coac27-cuarteto-006",
           "actTime": "2027-01-12T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-05-07",
+          "id": "coac27-pre-12-07",
           "groupId": "coac27-comparsa-021",
           "actTime": "2027-01-12T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-05-08",
+          "id": "coac27-pre-12-08",
           "groupId": "coac27-comparsa-012",
           "actTime": "2027-01-12T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-05-09",
+          "id": "coac27-pre-12-09",
           "groupId": "coac27-chirigota-005",
           "actTime": "2027-01-12T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-05-10",
+          "id": "coac27-pre-12-10",
           "groupId": "coac27-comparsa-040",
           "actTime": "2027-01-12T19:00:00.000Z"
         }
@@ -1956,54 +1956,54 @@
     },
     {
       "phase": "preliminares",
-      "id": "coac27-prel-06",
+      "id": "coac27-pre-13",
       "name": "Preliminares · Sesión 6",
       "location": "Gran Teatro Falla",
       "date": "Miércoles 13 de enero de 2027",
       "time": "20:00 h",
       "performances": [
         {
-          "id": "coac27-prel-06-01",
+          "id": "coac27-pre-13-01",
           "groupId": "coac27-coro-014",
           "actTime": "2027-01-13T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-06-02",
+          "id": "coac27-pre-13-02",
           "groupId": "coac27-comparsa-043",
           "actTime": "2027-01-13T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-06-03",
+          "id": "coac27-pre-13-03",
           "groupId": "coac27-chirigota-041",
           "actTime": "2027-01-13T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-06-04",
+          "id": "coac27-pre-13-04",
           "groupId": "coac27-comparsa-049",
           "actTime": "2027-01-13T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-06-05",
+          "id": "coac27-pre-13-05",
           "groupId": "coac27-chirigota-020",
           "actTime": "2027-01-13T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-06-06",
+          "id": "coac27-pre-13-06",
           "groupId": "coac27-comparsa-036",
           "actTime": "2027-01-13T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-06-07",
+          "id": "coac27-pre-13-07",
           "groupId": "coac27-chirigota-021",
           "actTime": "2027-01-13T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-06-08",
+          "id": "coac27-pre-13-08",
           "groupId": "coac27-comparsa-042",
           "actTime": "2027-01-13T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-06-09",
+          "id": "coac27-pre-13-09",
           "groupId": "coac27-chirigota-033",
           "actTime": "2027-01-13T19:00:00.000Z"
         }
@@ -2011,54 +2011,54 @@
     },
     {
       "phase": "preliminares",
-      "id": "coac27-prel-07",
+      "id": "coac27-pre-14",
       "name": "Preliminares · Sesión 7",
       "location": "Gran Teatro Falla",
       "date": "Jueves 14 de enero de 2027",
       "time": "20:00 h",
       "performances": [
         {
-          "id": "coac27-prel-07-01",
+          "id": "coac27-pre-14-01",
           "groupId": "coac27-coro-005",
           "actTime": "2027-01-14T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-07-02",
+          "id": "coac27-pre-14-02",
           "groupId": "coac27-comparsa-004",
           "actTime": "2027-01-14T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-07-03",
+          "id": "coac27-pre-14-03",
           "groupId": "coac27-chirigota-031",
           "actTime": "2027-01-14T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-07-04",
+          "id": "coac27-pre-14-04",
           "groupId": "coac27-comparsa-034",
           "actTime": "2027-01-14T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-07-05",
+          "id": "coac27-pre-14-05",
           "groupId": "coac27-chirigota-042",
           "actTime": "2027-01-14T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-07-06",
+          "id": "coac27-pre-14-06",
           "groupId": "coac27-comparsa-039",
           "actTime": "2027-01-14T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-07-07",
+          "id": "coac27-pre-14-07",
           "groupId": "coac27-chirigota-003",
           "actTime": "2027-01-14T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-07-08",
+          "id": "coac27-pre-14-08",
           "groupId": "coac27-comparsa-032",
           "actTime": "2027-01-14T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-07-09",
+          "id": "coac27-pre-14-09",
           "groupId": "coac27-chirigota-027",
           "actTime": "2027-01-14T19:00:00.000Z"
         }
@@ -2066,49 +2066,49 @@
     },
     {
       "phase": "preliminares",
-      "id": "coac27-prel-08",
+      "id": "coac27-pre-15",
       "name": "Preliminares · Sesión 8",
       "location": "Gran Teatro Falla",
       "date": "Viernes 15 de enero de 2027",
       "time": "20:00 h",
       "performances": [
         {
-          "id": "coac27-prel-08-01",
+          "id": "coac27-pre-15-01",
           "groupId": "coac27-coro-009",
           "actTime": "2027-01-15T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-08-02",
+          "id": "coac27-pre-15-02",
           "groupId": "coac27-chirigota-004",
           "actTime": "2027-01-15T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-08-03",
+          "id": "coac27-pre-15-03",
           "groupId": "coac27-comparsa-013",
           "actTime": "2027-01-15T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-08-04",
+          "id": "coac27-pre-15-04",
           "groupId": "coac27-chirigota-001",
           "actTime": "2027-01-15T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-08-05",
+          "id": "coac27-pre-15-05",
           "groupId": "coac27-cuarteto-001",
           "actTime": "2027-01-15T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-08-06",
+          "id": "coac27-pre-15-06",
           "groupId": "coac27-comparsa-033",
           "actTime": "2027-01-15T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-08-07",
+          "id": "coac27-pre-15-07",
           "groupId": "coac27-chirigota-039",
           "actTime": "2027-01-15T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-08-08",
+          "id": "coac27-pre-15-08",
           "groupId": "coac27-comparsa-031",
           "actTime": "2027-01-15T19:00:00.000Z"
         }
@@ -2116,44 +2116,44 @@
     },
     {
       "phase": "preliminares",
-      "id": "coac27-prel-09",
+      "id": "coac27-pre-16",
       "name": "Preliminares · Sesión 9",
       "location": "Gran Teatro Falla",
       "date": "Sábado 16 de enero de 2027",
       "time": "20:00 h",
       "performances": [
         {
-          "id": "coac27-prel-09-01",
+          "id": "coac27-pre-16-01",
           "groupId": "coac27-coro-010",
           "actTime": "2027-01-16T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-09-02",
+          "id": "coac27-pre-16-02",
           "groupId": "coac27-chirigota-008",
           "actTime": "2027-01-16T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-09-03",
+          "id": "coac27-pre-16-03",
           "groupId": "coac27-comparsa-023",
           "actTime": "2027-01-16T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-09-04",
+          "id": "coac27-pre-16-04",
           "groupId": "coac27-cuarteto-004",
           "actTime": "2027-01-16T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-09-05",
+          "id": "coac27-pre-16-05",
           "groupId": "coac27-coro-004",
           "actTime": "2027-01-16T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-09-06",
+          "id": "coac27-pre-16-06",
           "groupId": "coac27-comparsa-008",
           "actTime": "2027-01-16T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-09-07",
+          "id": "coac27-pre-16-07",
           "groupId": "coac27-comparsa-016",
           "actTime": "2027-01-16T19:00:00.000Z"
         }
@@ -2161,49 +2161,49 @@
     },
     {
       "phase": "preliminares",
-      "id": "coac27-prel-10",
+      "id": "coac27-pre-17",
       "name": "Preliminares · Sesión 10",
       "location": "Gran Teatro Falla",
       "date": "Domingo 17 de enero de 2027",
       "time": "20:00 h",
       "performances": [
         {
-          "id": "coac27-prel-10-01",
+          "id": "coac27-pre-17-01",
           "groupId": "coac27-coro-003",
           "actTime": "2027-01-17T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-10-02",
+          "id": "coac27-pre-17-02",
           "groupId": "coac27-comparsa-019",
           "actTime": "2027-01-17T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-10-03",
+          "id": "coac27-pre-17-03",
           "groupId": "coac27-chirigota-002",
           "actTime": "2027-01-17T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-10-04",
+          "id": "coac27-pre-17-04",
           "groupId": "coac27-cuarteto-008",
           "actTime": "2027-01-17T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-10-05",
+          "id": "coac27-pre-17-05",
           "groupId": "coac27-comparsa-053",
           "actTime": "2027-01-17T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-10-06",
+          "id": "coac27-pre-17-06",
           "groupId": "coac27-comparsa-005",
           "actTime": "2027-01-17T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-10-07",
+          "id": "coac27-pre-17-07",
           "groupId": "coac27-chirigota-017",
           "actTime": "2027-01-17T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-10-08",
+          "id": "coac27-pre-17-08",
           "groupId": "coac27-comparsa-025",
           "actTime": "2027-01-17T19:00:00.000Z"
         }
@@ -2211,54 +2211,54 @@
     },
     {
       "phase": "preliminares",
-      "id": "coac27-prel-11",
+      "id": "coac27-pre-18",
       "name": "Preliminares · Sesión 11",
       "location": "Gran Teatro Falla",
       "date": "Lunes 18 de enero de 2027",
       "time": "20:00 h",
       "performances": [
         {
-          "id": "coac27-prel-11-01",
+          "id": "coac27-pre-18-01",
           "groupId": "coac27-coro-006",
           "actTime": "2027-01-18T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-11-02",
+          "id": "coac27-pre-18-02",
           "groupId": "coac27-chirigota-016",
           "actTime": "2027-01-18T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-11-03",
+          "id": "coac27-pre-18-03",
           "groupId": "coac27-comparsa-028",
           "actTime": "2027-01-18T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-11-04",
+          "id": "coac27-pre-18-04",
           "groupId": "coac27-chirigota-006",
           "actTime": "2027-01-18T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-11-05",
+          "id": "coac27-pre-18-05",
           "groupId": "coac27-comparsa-050",
           "actTime": "2027-01-18T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-11-06",
+          "id": "coac27-pre-18-06",
           "groupId": "coac27-chirigota-019",
           "actTime": "2027-01-18T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-11-07",
+          "id": "coac27-pre-18-07",
           "groupId": "coac27-comparsa-044",
           "actTime": "2027-01-18T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-11-08",
+          "id": "coac27-pre-18-08",
           "groupId": "coac27-chirigota-010",
           "actTime": "2027-01-18T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-11-09",
+          "id": "coac27-pre-18-09",
           "groupId": "coac27-comparsa-022",
           "actTime": "2027-01-18T19:00:00.000Z"
         }
@@ -2266,54 +2266,54 @@
     },
     {
       "phase": "preliminares",
-      "id": "coac27-prel-12",
+      "id": "coac27-pre-19",
       "name": "Preliminares · Sesión 12",
       "location": "Gran Teatro Falla",
       "date": "Martes 19 de enero de 2027",
       "time": "20:00 h",
       "performances": [
         {
-          "id": "coac27-prel-12-01",
+          "id": "coac27-pre-19-01",
           "groupId": "coac27-coro-001",
           "actTime": "2027-01-19T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-12-02",
+          "id": "coac27-pre-19-02",
           "groupId": "coac27-comparsa-052",
           "actTime": "2027-01-19T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-12-03",
+          "id": "coac27-pre-19-03",
           "groupId": "coac27-chirigota-037",
           "actTime": "2027-01-19T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-12-04",
+          "id": "coac27-pre-19-04",
           "groupId": "coac27-comparsa-055",
           "actTime": "2027-01-19T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-12-05",
+          "id": "coac27-pre-19-05",
           "groupId": "coac27-cuarteto-007",
           "actTime": "2027-01-19T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-12-06",
+          "id": "coac27-pre-19-06",
           "groupId": "coac27-chirigota-030",
           "actTime": "2027-01-19T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-12-07",
+          "id": "coac27-pre-19-07",
           "groupId": "coac27-comparsa-045",
           "actTime": "2027-01-19T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-12-08",
+          "id": "coac27-pre-19-08",
           "groupId": "coac27-chirigota-029",
           "actTime": "2027-01-19T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-12-09",
+          "id": "coac27-pre-19-09",
           "groupId": "coac27-comparsa-026",
           "actTime": "2027-01-19T19:00:00.000Z"
         }
@@ -2321,54 +2321,54 @@
     },
     {
       "phase": "preliminares",
-      "id": "coac27-prel-13",
+      "id": "coac27-pre-20",
       "name": "Preliminares · Sesión 13",
       "location": "Gran Teatro Falla",
       "date": "Miércoles 20 de enero de 2027",
       "time": "20:00 h",
       "performances": [
         {
-          "id": "coac27-prel-13-01",
+          "id": "coac27-pre-20-01",
           "groupId": "coac27-coro-013",
           "actTime": "2027-01-20T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-13-02",
+          "id": "coac27-pre-20-02",
           "groupId": "coac27-chirigota-036",
           "actTime": "2027-01-20T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-13-03",
+          "id": "coac27-pre-20-03",
           "groupId": "coac27-comparsa-010",
           "actTime": "2027-01-20T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-13-04",
+          "id": "coac27-pre-20-04",
           "groupId": "coac27-chirigota-026",
           "actTime": "2027-01-20T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-13-05",
+          "id": "coac27-pre-20-05",
           "groupId": "coac27-comparsa-024",
           "actTime": "2027-01-20T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-13-06",
+          "id": "coac27-pre-20-06",
           "groupId": "coac27-comparsa-030",
           "actTime": "2027-01-20T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-13-07",
+          "id": "coac27-pre-20-07",
           "groupId": "coac27-chirigota-034",
           "actTime": "2027-01-20T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-13-08",
+          "id": "coac27-pre-20-08",
           "groupId": "coac27-comparsa-011",
           "actTime": "2027-01-20T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-13-09",
+          "id": "coac27-pre-20-09",
           "groupId": "coac27-comparsa-001",
           "actTime": "2027-01-20T19:00:00.000Z"
         }
@@ -2376,54 +2376,54 @@
     },
     {
       "phase": "preliminares",
-      "id": "coac27-prel-14",
+      "id": "coac27-pre-21",
       "name": "Preliminares · Sesión 14",
       "location": "Gran Teatro Falla",
       "date": "Jueves 21 de enero de 2027",
       "time": "20:00 h",
       "performances": [
         {
-          "id": "coac27-prel-14-01",
+          "id": "coac27-pre-21-01",
           "groupId": "coac27-coro-007",
           "actTime": "2027-01-21T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-14-02",
+          "id": "coac27-pre-21-02",
           "groupId": "coac27-comparsa-015",
           "actTime": "2027-01-21T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-14-03",
+          "id": "coac27-pre-21-03",
           "groupId": "coac27-chirigota-024",
           "actTime": "2027-01-21T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-14-04",
+          "id": "coac27-pre-21-04",
           "groupId": "coac27-comparsa-046",
           "actTime": "2027-01-21T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-14-05",
+          "id": "coac27-pre-21-05",
           "groupId": "coac27-chirigota-040",
           "actTime": "2027-01-21T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-14-06",
+          "id": "coac27-pre-21-06",
           "groupId": "coac27-comparsa-054",
           "actTime": "2027-01-21T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-14-07",
+          "id": "coac27-pre-21-07",
           "groupId": "coac27-chirigota-022",
           "actTime": "2027-01-21T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-14-08",
+          "id": "coac27-pre-21-08",
           "groupId": "coac27-comparsa-027",
           "actTime": "2027-01-21T19:00:00.000Z"
         },
         {
-          "id": "coac27-prel-14-09",
+          "id": "coac27-pre-21-09",
           "groupId": "coac27-chirigota-013",
           "actTime": "2027-01-21T19:00:00.000Z"
         }

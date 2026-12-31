@@ -25,11 +25,12 @@ Los datos estructurados están en `src/lib/catalogue-2027.json` (agrupaciones y 
 - **Modalidad corregida:** ¡Vámonos de frente! es chirigota.
 - **Nombres corregidos según el PDF oficial:** En la orillita de la Caleta; A caraperro; Los pititi; Los universibarrios; La malhablá; Aquí vive un comparsista; Oh, claro que sí, mi amo; Payoyo el mío (Especie en peligro de propagación); Tu va pa entro (De demoniacas maneras); Ay, ay, ay... como han cambiao los Jackson Five; 5.500 + IVA, si no, no I.V.A.; El mario de turmana; Los muertos del frío; La tita Laura (De beata a farmear aura); Que no te entherian; Los que vienen de o mar o montes, los de Alicante; Voxes negras (Prioridad nazi-oná); Un cuarteto para enmarcar; De aquí no se mueve ni Dios; Los caballeros inclusivos y el Santo Grial del Carnaval; No me pises que llevas chanclas. Se confirman además La Rebujina, Los Carapremios, No va dá tú ná y Pppfffff...!!!.
 - **Autorías:** 37 agrupaciones no tenían autoría. Se han completado con La Web del Carnaval, que no es una fuente oficial (el PDF del Ayuntamiento no incluye autores). Quedan marcadas en la revisión de administración.
+- **Identificadores:** las sesiones y actuaciones usan los mismos identificadores que el catálogo ya publicado (`coac27-pre-08`, `coac27-pre-08-01`…), para que los votos, cartones de bingo y demás datos que apunten a ellos sigan funcionando.
 - `sourceLabel` guarda el nombre exactamente como aparece en el PDF oficial y `source` indica la procedencia de cada campo.
 
 ## Pendiente de confirmar
 
-1. **Tres nombres** con lecturas distintas entre fuentes, marcados «Nombre por revisar»: Luzciérnagas (otras webs: Luciérnagas), La auténtica carnevale (otras webs: carnavale) y el nombre completo de Los ascetas de La Caleta…
+1. **Dos nombres** con lecturas distintas entre fuentes, marcados «Nombre por revisar»: Luzciérnagas (otras webs: Luciérnagas) y La auténtica carnevale (otras webs: carnavale).
 2. **Autorías** tomadas de fuente no oficial (37) y **localidades** sin documentar: La explosión, Pa haberlos matao, Me llega hasta el cuello.
 3. **Reparto por modalidad** de las 46 plazas de cuartos y las 27 de semifinales. Solo se ha localizado el total. Los cupos de 2026 (cuartos 10/20/20/6, semifinales 7/10/10/5) quedan como referencia y no se aplican.
 4. **Texto oficial de las bases 2027.** La tabla de puntuación procede de las bases 2026 (art. 25), que según Código Carnaval se mantiene en 2027 (art. 31-33). Hay que cotejarla con el BOP.
