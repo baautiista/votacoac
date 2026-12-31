@@ -58,7 +58,7 @@ if (phase === 'directo' || phase === 'all') {
   await capture('08-clasificaciones', { hash: 'rankings', cookie: fans[0].cookie });
 }
 if (phase === 'admin' || phase === 'all') {
-  const tab = re => async page => { await clickText(page, re) || await page.getByText(re).first().click({ timeout: 4000 }).catch(() => {}); await page.waitForTimeout(1500); };
+  const tab = re => async page => { const nav = page.locator('.admin-nav button, .admin-nav a', { hasText: re }).first(); if (await nav.count()) { await nav.click({ timeout: 4000 }).catch(e => blocked.push(`${re}: ${String(e).slice(0, 80)}`)); await page.waitForTimeout(1500); return; } await clickText(page, re) || await page.getByText(re).first().click({ timeout: 4000 }).catch(() => {}); await page.waitForTimeout(1500); };
   await capture('09-panel-directo', { hash: 'admin', cookie: ownerCookie, action: tab(/directo/i) });
   await capture('09-panel-directo', { hash: 'admin', cookie: ownerCookie, mobile: false, action: tab(/directo/i) });
   await capture('10-panel-seguimiento', { hash: 'admin', cookie: ownerCookie, action: tab(/seguimiento/i) });

@@ -5,7 +5,7 @@
     "jury": 5450,
     "sessions": 26
   },
-  "minutes": "8.4",
+  "minutes": "9.7",
   "winners": "Coro: Un coro increíble · Comparsa: Los herederos · Chirigota: La liga de los hombres extraordinarios · Cuarteto: De aquí no se mueve ni Dios",
   "checks": [
     {
@@ -76,12 +76,12 @@
     {
       "ok": true,
       "label": "los puntos guardados coinciden con un recálculo independiente",
-      "detail": "1000 personas · 0 diferencias · máximo 1530 puntos"
+      "detail": "1000 personas · 0 diferencias · máximo 1890 puntos"
     },
     {
       "ok": true,
       "label": "cada persona ve sus puntos en Mi Carnaval",
-      "detail": "760 puntos, puesto 784"
+      "detail": "700 puntos, puesto 884"
     },
     {
       "ok": true,
