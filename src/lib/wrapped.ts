@@ -10,7 +10,7 @@ export interface WrappedSummary {
   aptos: number; noAptos: number; jury: number; aguja: number;
   aptoRate: number | null;    // % de aptos sobre sus votos Apto/No apto
   favoriteCategory: { category: GroupCategory; count: number } | null;
-  byCategory: { category: GroupCategory; count: number }[];
+  byCategory: { category: GroupCategory; count: number }[]; // agrupaciones distintas valoradas por modalidad
   top: WrappedPick[];         // sus tres mejores notas de jurado (sobre 10)
   strictest: WrappedPick | null; // su nota de jurado más baja
   needle: WrappedPick | null; // el tipo que más puntuó en la Aguja de Oro
@@ -26,7 +26,7 @@ export function buildWrapped(votes: PersonalVote[], toTen: (score: number, categ
   const juryVotes = votes.filter(v => v.votingType === 'Avanzado' || v.votingType === 'Normal');
   const needleVotes = votes.filter(v => v.votingType === 'Aguja de Oro');
   const aptos = aptoVotes.filter(v => v.apto).length;
-  const byCategory = categoryOrder.map(category => ({ category, count: votes.filter(v => v.category === category).length })).filter(c => c.count > 0).sort((a, b) => b.count - a.count);
+  const byCategory = categoryOrder.map(category => ({ category, count: new Set(votes.filter(v => v.category === category).map(v => v.groupId || v.groupName)).size })).filter(c => c.count > 0).sort((a, b) => b.count - a.count);
   // Una nota por agrupación: si hay varias, la más reciente.
   const latest = new Map<string, PersonalVote>();
   for (const v of juryVotes) { const key = v.groupId || v.groupName; const prev = latest.get(key); if (!prev || (v.updatedAt ?? v.createdAt ?? 0) >= (prev.updatedAt ?? prev.createdAt ?? 0)) latest.set(key, v); }
