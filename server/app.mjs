@@ -1,3 +1,4 @@
+import { officialCatalogPreview } from './official-catalog.mjs';
 import { publicCached, invalidatePublic } from './public-cache.mjs';
 import { handleCompetition, getCompetitionState } from './competition.mjs';
 import { PHASES, audit, event, recordMetrics, supportSnapshot, getConfig } from './competition-core.mjs';
@@ -277,6 +278,20 @@ async function api(request, env, ctx) {
     }
     await db.prepare('INSERT INTO predictions(id,user_id,edition_id,selection,updated_at) VALUES(?,?,?,?,?) ON CONFLICT(user_id,edition_id) DO UPDATE SET selection=excluded.selection,updated_at=excluded.updated_at').bind(crypto.randomUUID(), user.id, catalog.edition.id, JSON.stringify(selection), Date.now()).run();
     return json({ ok: true });
+  }
+  if (path === '/api/admin/catalog/official' && method === 'GET') {
+    await requireAdmin(request, db);
+    return json(await officialCatalogPreview(db, await loadCatalog(db), baseCatalog));
+  }
+  if (path === '/api/admin/catalog/official' && method === 'POST') {
+    await requireAdmin(request, db); const input = await bodyOf(request); const old = await loadCatalog(db);
+    if (input.confirmed !== true) fail(400, 'Confirma la carga del calendario oficial.');
+    const preview = await officialCatalogPreview(db, old, baseCatalog);
+    if (preview.upToDate) return json({ ok: true, unchanged: true, catalog: old });
+    if (preview.referencedWithdrawn && input.acknowledgeReferences !== true) fail(409, 'Hay datos de usuarios que apuntan a agrupaciones retiradas. Revísalos y confirma de nuevo.', 'withdrawn_references');
+    // Saved through the regular catalogue update so validation, category checks, audit, events and caches stay in one place.
+    const target = new URL('/api/admin/catalog', request.url); const headers = new Headers(request.headers); headers.delete('content-length');
+    return api(new Request(target, { method: 'PUT', headers, body: JSON.stringify({ catalog: preview.catalog, reason: 'Cargar el calendario oficial incluido en esta versión' }) }), env);
   }
   if (path === '/api/admin/overview' && method === 'GET') {
     await requireAdmin(request, db);
