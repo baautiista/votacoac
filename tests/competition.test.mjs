@@ -6,6 +6,7 @@ import {setup} from './helpers.mjs';
 import demo from '../src/lib/demo-catalog.json' with {type:'json'};
 import actual from '../src/lib/catalogue-2027.json' with {type:'json'};
 import defaults from '../src/lib/competition-defaults.json' with {type:'json'};
+import official from '../src/lib/coac-2027-official.json' with {type:'json'};
 import {bingoLines,trafficLight} from '../server/competition-core.mjs';
 const selection = () => ({Coro:[],Comparsa:[],Chirigota:[],Cuarteto:[]});
 async function admin(f) { const result=await f.call('/api/auth/register','POST',{email:'admin@example.test',name:'Administrador',password:'A-long-test-password-52'},null,{'oai-authenticated-user-email':'owner@example.test'});assert.equal(result.status,201);return result; }
@@ -22,8 +23,20 @@ test('additive migration preserves populated legacy accounts, votes, favorites a
  for(const file of readdirSync(new URL('../drizzle/',import.meta.url)).filter(n=>n.endsWith('.sql')&&!n.startsWith('0000')).sort())db.exec(readFileSync(new URL('../drizzle/'+file,import.meta.url),'utf8'));
  for(const table of Object.keys(originals))assert.deepEqual(db.prepare(`SELECT * FROM ${table}`).all(),originals[table]);db.close();
 });
-test('confirmed 2027 catalog exposes 125 source rows and marks incomplete names, without fabricated sessions',async()=>{
- const f=setup(actual);const result=await f.call('/api/state');assert.equal(result.status,200);assert.equal(result.data.catalog.groups.length,125);assert.equal(result.data.catalog.edition.demo,false);assert.equal(result.data.catalog.sessions.length,0);assert.equal(result.data.catalog.groups.filter(g=>g.needsReview).length,20);assert.equal(result.data.counts.votes,0);assert.equal(result.data.competition.windows.semifinales.open,false);assert.equal(result.data.competition.config.fantasy.enabled,false);f.DB.sqlite.close();
+test('2027 catalog matches the official draw: 120 groups, 14 preliminary sessions, no duplicates',async()=>{
+ const f=setup(actual);const result=await f.call('/api/state');assert.equal(result.status,200);const {groups,sessions}=result.data.catalog;assert.equal(groups.length,120);assert.equal(result.data.catalog.edition.demo,false);
+ const count=c=>groups.filter(g=>g.category===c).length;assert.deepEqual([count('Coro'),count('Comparsa'),count('Chirigota'),count('Cuarteto')],[16,53,43,8]);
+ assert.equal(sessions.length,14);assert.deepEqual(sessions.map(s=>s.performances.length),[8,7,8,10,10,9,9,8,7,8,9,9,9,9]);assert.ok(sessions.every(s=>s.phase==='preliminares'));
+ const scheduled=sessions.flatMap(s=>s.performances.map(p=>p.groupId));assert.equal(new Set(scheduled).size,120);assert.ok(groups.every(g=>scheduled.includes(g.id)));
+ assert.equal(new Set(groups.map(g=>g.name.toLowerCase())).size,120);
+ const first=sessions[0].performances[0];assert.equal(first.groupId,'coac27-coro-011');assert.equal(first.actTime,'2027-01-08T19:00:00.000Z');
+ assert.equal(groups.filter(g=>g.needsReview).length,3);assert.equal(result.data.counts.votes,0);assert.equal(result.data.competition.windows.semifinales.open,false);assert.equal(result.data.competition.config.fantasy.enabled,false);f.DB.sqlite.close();
+});
+test('official 2027 reference data: scoring adds up to 100 per vocal and withdrawn groups are not listed',()=>{
+ for(const parts of Object.values(official.scoring.categories))assert.equal(parts.reduce((t,p)=>t+p.max,0),100);
+ for(const w of official.withdrawn.groups)assert.equal(actual.groups.some(g=>g.id===w.groupId),false);
+ assert.equal(official.firstSession.startsAt,actual.sessions[0].performances[0].actTime);
+ for(const phase of official.phases)for(const id of phase.sources)assert.ok(official.sources[id],id);
 });
 test('forecast autosave persists ordered choices, rejects forged groups and locks on deadline or publication',async()=>{
  const f=setup();const owner=await admin(f),user=await f.register();const pick={...selection(),Comparsa:['demo-brujula','demo-papel']};
