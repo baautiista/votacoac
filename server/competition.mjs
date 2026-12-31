@@ -1,3 +1,4 @@
+import { notify } from './notifications.mjs';
 import {invalidatePublic} from './public-cache.mjs';
 import { fail, json, clean, bodyOf, idOf } from './http.mjs';
 import { sha256, token } from './crypto.mjs';
@@ -196,7 +197,9 @@ export async function handleCompetition(request, env, ctx) {
       const before = await rows(db.prepare('SELECT group_id,position,source FROM official_results WHERE edition_id=? AND phase=? AND category=?').bind(editionId, phase, category)); const now = Date.now();
       const statements = [db.prepare('DELETE FROM official_results WHERE edition_id=? AND phase=? AND category=?').bind(editionId, phase, category), ...results.map(r => db.prepare('INSERT INTO official_results(id,edition_id,phase,category,group_id,position,source,updated_at) VALUES(?,?,?,?,?,?,?,?)').bind(crypto.randomUUID(), editionId, phase, category, r.groupId, r.position, source, now)), db.prepare('INSERT INTO result_publications(edition_id,phase,category,source,published_at) VALUES(?,?,?,?,?) ON CONFLICT(edition_id,phase,category) DO UPDATE SET source=excluded.source').bind(editionId, phase, category, source, now), audit(db, admin, 'results.publish', `${editionId}:${phase}:${category}`, before, {results,source,phase,category}, reason), event(db, editionId, 'results.updated', `${phase}:${category}`, { phase, category, source, results })];
       if (phase === 'final' && results.some(r => r.position === 1)) statements.push(db.prepare('INSERT INTO result_publications(edition_id,phase,category,source,published_at) VALUES(?,?,?,?,?) ON CONFLICT(edition_id,phase,category) DO UPDATE SET source=excluded.source').bind(editionId, 'ganador', category, source, now));
-      statements.push(...scoreStatements(db, editionId, config.points)); await db.batch(statements); return json({ ok: true, recalculated: true });
+      statements.push(...scoreStatements(db, editionId, config.points)); await db.batch(statements);
+      if (phase !== 'top5') await notify(db, env, 'official_result', { title: `Fallo oficial: ${({ preliminares: 'preliminares', cuartos: 'cuartos de final', semifinales: 'semifinales', final: 'Gran Final' })[phase]} · ${category}`, body: 'Compara el fallo del jurado con lo que votó el público.', url: '/#rankings' }, { dedupeKey: `${editionId}:official:${phase}:${category}` }).catch(() => undefined);
+      return json({ ok: true, recalculated: true });
     }
     if (path === '/api/admin/recalculate' && method === 'POST') { const input = await bodyOf(request); const reason = clean(input.reason, 240, 'el motivo', 5); await db.batch([...scoreStatements(db, editionId, config.points), audit(db, admin, 'scores.recalculate', editionId, null, { scoring: config.points }, reason)]); return json({ ok: true }); }
     if (path === '/api/admin/bingo-events' && method === 'GET') { const sessionId = url.searchParams.get('session') || ''; return json({ events: await rows(db.prepare('SELECT situation_id,occurred,updated_at FROM bingo_events WHERE edition_id=? AND session_id=?').bind(editionId, sessionId)) }); }
@@ -215,7 +218,7 @@ export async function handleCompetition(request, env, ctx) {
       invalidatePublic(db);
       for (const cat of CATEGORIES) await supportSnapshot(db, catalog, cat);
       const affected = await rows(db.prepare('SELECT DISTINCT performance_id,group_id FROM votes WHERE user_id=? AND edition_id=?').bind(target.id,editionId));
-      for (const vote of affected) await recordMetrics(db,catalog,vote.performance_id,vote.group_id);
+      for (const vote of affected) await recordMetrics(db,catalog,vote.performance_id,vote.group_id,{force:true});
       return json({ ok: true });
     }
     if (path === '/api/admin/integration-keys' && method === 'POST') {

@@ -1,4 +1,5 @@
 import type { CompetitionState } from './competition';
+import type { LiveView } from './live';
 import type { Group, GroupCategory, PersonalVote, RankingEntry } from './types';
 export type VoteType = 'advanced' | 'apto' | 'aguja';
 export type Prediction = Record<GroupCategory, string[]>;
@@ -9,7 +10,7 @@ export interface Catalog {
 }
 export interface User { id: string; name: string; email: string; role: 'user' | 'admin' }
 export interface AppState {
-  competition?: CompetitionState;
+  competition?: CompetitionState; live?: LiveView;
   catalog: Catalog; user: User | null;
   personal: { votes: PersonalVote[]; favorites: string[]; prediction: Prediction };
   rankings: { advanced: RankingEntry[]; apto: RankingEntry[]; aguja: RankingEntry[] };
