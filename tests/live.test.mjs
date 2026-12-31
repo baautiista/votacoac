@@ -117,3 +117,15 @@ test('jury scoring follows the official weights: 100 points maximum in every cat
   assert.equal((await advancedVotingWithAutoCalculation({ ...zero, groupType: 'Comparsa', pasodobles1: 10 })).finalScore, 22);
   assert.equal((await advancedVotingWithAutoCalculation({ ...zero, groupType: 'Cuarteto', presentation: 10, pasodobles1: 10 })).finalScore, 44);
 });
+
+test('when the calendar only gives the session start, estimates spread by slots and only the next group is suggested', async () => {
+  const catalog = rehearsalCatalog(); const start = Date.now() - 20 * 60000;
+  for (const s of catalog.sessions) for (const p of s.performances) p.actTime = new Date(start + (s.id === 'demo-sesion-2' ? 86400000 : 0)).toISOString();
+  const f = setup(catalog); const owner = await admin(f);
+  await control(f, owner.cookie, 'start_contest', { confirm: 'INICIAR COAC 2027' }); await control(f, owner.cookie, 'start_session', { sessionId: 'demo-sesion-1' });
+  let r = await control(f, owner.cookie, 'next');
+  const times = r.data.view.lineup.map(l => Date.parse(l.estimatedAt)); assert.equal(new Set(times).size, times.length);
+  assert.ok(times[1] - times[0] >= 30 * 60000 - 1000); assert.equal(r.data.suggestions.filter(s => s.action === 'next').length, 0);
+  r = await control(f, owner.cookie, 'automation', { enabled: true, slotMinutes: 40 }); assert.equal(r.data.live.slotMinutes, 40);
+  f.DB.sqlite.close();
+});
