@@ -14,7 +14,7 @@ const DEFAULTS = Object.freeze({
   contestStartedAt: null, announcedStartAt: null, status: 'idle', pausedFrom: null,
   sessionId: null, sessionStartedAt: null, currentPerformanceId: null, performanceStartedAt: null,
   order: {}, withdrawn: [], finishedSessions: [],
-  automation: true, autoCloseMinutes: 10, breakUntil: null, notice: '', delayMinutes: 0,
+  automation: true, autoCloseMinutes: 10, slotMinutes: 30, breakUntil: null, notice: '', delayMinutes: 0,
 });
 const SUGGEST_EARLY = 15 * 60000; // una sesión se sugiere iniciar 15 minutos antes de su primera actuación
 const SUGGEST_LATE = 5 * 60000;   // la siguiente agrupación se sugiere cuando lleva 5 minutos de retraso estimado
@@ -27,6 +27,7 @@ export function normalizeLive(raw) {
   if (!s.order || typeof s.order !== 'object' || Array.isArray(s.order)) s.order = {};
   s.autoCloseMinutes = Number.isFinite(s.autoCloseMinutes) ? Math.min(Math.max(Math.round(s.autoCloseMinutes), 0), 120) : 10;
   s.delayMinutes = Number.isFinite(s.delayMinutes) ? Math.min(Math.max(Math.round(s.delayMinutes), -120), 240) : 0;
+  s.slotMinutes = Number.isFinite(s.slotMinutes) ? Math.min(Math.max(Math.round(s.slotMinutes), 10), 90) : 30;
   s.automation = s.automation !== false;
   return s;
 }
@@ -52,12 +53,28 @@ function neighbours(catalog, live) {
   const index = live.currentPerformanceId ? order.indexOf(live.currentPerformanceId) : -1;
   return { order, previous: index > 0 ? order[index - 1] : null, next: index >= 0 ? order[index + 1] ?? null : (live.status === 'live' || live.status === 'break') && live.sessionId ? order[0] ?? null : null };
 }
+/**
+ * Hora estimada de una actuación. Si el calendario solo publica la hora de inicio de la sesión (todas las actuaciones
+ * con la misma hora), se reparte por turnos de `slotMinutes`; con la sesión en marcha, se cuenta desde quien está en escena.
+ */
+export function estimateAt(catalog, live, performanceId) {
+  const session = catalog.sessions.find(s => s.performances.some(p => p.id === performanceId)); if (!session) return NaN;
+  const perf = session.performances.find(p => p.id === performanceId); const delay = live.delayMinutes * 60000; const slot = live.slotMinutes * 60000;
+  const order = activeOrder(catalog, live, session.id); const index = Math.max(0, order.indexOf(performanceId));
+  const times = new Set(session.performances.map(p => p.actTime)); const scheduled = Date.parse(perf.actTime);
+  const planned = times.size > 1 ? scheduled + delay : startsAt(session) + delay + index * slot;
+  if (session.id === live.sessionId && live.currentPerformanceId && live.performanceStartedAt) {
+    const current = order.indexOf(live.currentPerformanceId);
+    if (current >= 0 && index > current) return Math.max(planned, live.performanceStartedAt + (index - current) * slot);
+  }
+  return planned;
+}
 function performanceInfo(catalog, live, windows, performanceId, now, extra = {}) {
   if (!performanceId) return null;
   const session = catalog.sessions.find(s => s.performances.some(p => p.id === performanceId)); const perf = session?.performances.find(p => p.id === performanceId);
   const group = perf && catalog.groups.find(g => g.id === perf.groupId); if (!group) return null;
   const order = activeOrder(catalog, live, session.id); const w = windows.find(x => x.performance_id === performanceId);
-  return { performanceId, sessionId: session.id, number: order.indexOf(performanceId) + 1 || null, groupId: group.id, name: group.name, category: group.category, locality: group.locality || '', author: group.author || '', director: group.director || '', imageUrl: group.imageUrl || '', estimatedAt: new Date(Date.parse(perf.actTime) + live.delayMinutes * 60000).toISOString(), withdrawn: live.withdrawn.includes(performanceId), vote: { open: windowOpen(w, now), opened: !!w, closesAt: w && w.closed_at == null && w.closes_at ? new Date(w.closes_at).toISOString() : null }, ...extra };
+  return { performanceId, sessionId: session.id, number: order.indexOf(performanceId) + 1 || null, groupId: group.id, name: group.name, category: group.category, locality: group.locality || '', author: group.author || '', director: group.director || '', imageUrl: group.imageUrl || '', estimatedAt: new Date(estimateAt(catalog, live, performanceId)).toISOString(), withdrawn: live.withdrawn.includes(performanceId), vote: { open: windowOpen(w, now), opened: !!w, closesAt: w && w.closed_at == null && w.closes_at ? new Date(w.closes_at).toISOString() : null }, ...extra };
 }
 const sessionInfo = (session, live) => session && { id: session.id, name: session.name, phase: PHASES.includes(session.phase) ? session.phase : 'preliminares', date: session.date, time: session.time, location: session.location, startsAt: Number.isFinite(startsAt(session)) ? new Date(startsAt(session) + live.delayMinutes * 60000).toISOString() : null, finished: live.finishedSessions.includes(session.id), performances: session.performances.length };
 function upcomingSession(catalog, live, now) {
@@ -89,7 +106,7 @@ export async function getLiveState(db, catalog) {
 /** Sugerencias del automatismo. Nunca se aplican solas: el administrador las confirma desde el móvil. */
 export function suggestions(catalog, live, windows, now = Date.now()) {
   if (!live.automation || !live.contestStartedAt || live.status === 'paused') return [];
-  const list = []; const { next } = neighbours(catalog, live); const est = id => { const p = catalog.sessions.flatMap(s => s.performances).find(x => x.id === id); return p ? Date.parse(p.actTime) + live.delayMinutes * 60000 : Infinity; };
+  const list = []; const { next } = neighbours(catalog, live); const est = id => estimateAt(catalog, live, id);
   const name = id => { const p = catalog.sessions.flatMap(s => s.performances).find(x => x.id === id); return catalog.groups.find(g => g.id === p?.groupId)?.name || id; };
   if (live.status === 'idle' || live.status === 'finished') {
     const upcoming = upcomingSession(catalog, live, now);
@@ -224,6 +241,7 @@ export function applyAction(catalog, live, windows, input, now = Date.now()) {
     }
     case 'automation': {
       if (typeof input.enabled !== 'boolean') fail(400, 'Indica si el automatismo está activado.'); s.automation = input.enabled;
+      if (input.slotMinutes != null) { const m = Number(input.slotMinutes); if (!Number.isInteger(m) || m < 10 || m > 90) fail(400, 'La duración estimada por agrupación debe estar entre 10 y 90 minutos.'); s.slotMinutes = m; }
       if (input.autoCloseMinutes != null) { const m = Number(input.autoCloseMinutes); if (!Number.isInteger(m) || m < 0 || m > 120) fail(400, 'El cierre automático debe estar entre 0 y 120 minutos.'); s.autoCloseMinutes = m; }
       break;
     }
@@ -269,7 +287,7 @@ export async function handleLive(request, env, ctx) {
     const detail = { ...Object.fromEntries(Object.entries(input).filter(([k]) => !['revision', 'confirm'].includes(k))), sessionId: result.state.sessionId, currentPerformanceId: result.state.currentPerformanceId, status: result.state.status };
     const extra = [...result.statements(db), db.prepare('INSERT INTO live_log(edition_id,action,actor_id,automatic,detail,created_at) VALUES(?,?,?,?,?,?)').bind(catalog.edition.id, input.action, admin.id, input.suggestion ? 1 : 0, JSON.stringify(detail), now)];
     if (['start_contest', 'stop_contest'].includes(input.action)) {
-      const { config, revision: configRevision } = await getConfig(db, catalog.edition.id); const before = config.stage; config.stage = input.action === 'start_contest' ? 'durante' : before;
+      const { config, revision: configRevision } = await getConfig(db, catalog.edition.id); const before = config.stage; config.stage = input.action === 'start_contest' ? 'durante' : 'antes';
       extra.push(db.prepare('INSERT INTO module_settings(edition_id,config,revision,updated_at) VALUES(?,?,1,?) ON CONFLICT(edition_id) DO UPDATE SET config=excluded.config,revision=module_settings.revision+1,updated_at=excluded.updated_at').bind(catalog.edition.id, JSON.stringify(config), now));
       extra.push(audit(db, admin, input.action === 'start_contest' ? 'contest.start' : 'contest.stop', catalog.edition.id, { stage: before, contestStartedAt: state.contestStartedAt, configRevision }, { stage: config.stage, contestStartedAt: result.state.contestStartedAt }, input.action === 'start_contest' ? 'INICIAR COAC 2027 desde el panel del directo' : clean(String(input.reason || 'Detener el concurso desde el panel del directo'), 240, 'el motivo')));
     }

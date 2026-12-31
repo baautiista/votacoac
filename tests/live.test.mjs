@@ -117,3 +117,28 @@ test('jury scoring follows the official weights: 100 points maximum in every cat
   assert.equal((await advancedVotingWithAutoCalculation({ ...zero, groupType: 'Comparsa', pasodobles1: 10 })).finalScore, 22);
   assert.equal((await advancedVotingWithAutoCalculation({ ...zero, groupType: 'Cuarteto', presentation: 10, pasodobles1: 10 })).finalScore, 44);
 });
+
+test('when the calendar only gives the session start, estimates spread by slots and only the next group is suggested', async () => {
+  const catalog = rehearsalCatalog(); const start = Date.now() - 20 * 60000;
+  for (const s of catalog.sessions) for (const p of s.performances) p.actTime = new Date(start + (s.id === 'demo-sesion-2' ? 86400000 : 0)).toISOString();
+  const f = setup(catalog); const owner = await admin(f);
+  await control(f, owner.cookie, 'start_contest', { confirm: 'INICIAR COAC 2027' }); await control(f, owner.cookie, 'start_session', { sessionId: 'demo-sesion-1' });
+  let r = await control(f, owner.cookie, 'next');
+  const times = r.data.view.lineup.map(l => Date.parse(l.estimatedAt)); assert.equal(new Set(times).size, times.length);
+  assert.ok(times[1] - times[0] >= 30 * 60000 - 1000); assert.equal(r.data.suggestions.filter(s => s.action === 'next').length, 0);
+  r = await control(f, owner.cookie, 'automation', { enabled: true, slotMinutes: 40 }); assert.equal(r.data.live.slotMinutes, 40);
+  f.DB.sqlite.close();
+});
+
+test('a saved stage «durante» with voting switched on (as in production) stays pre-contest and closed until INICIAR COAC 2027', async () => {
+  const f = setup(rehearsalCatalog()); const owner = await admin(f); const fan = await f.register();
+  const config = (await f.call('/api/admin/modules', 'GET', undefined, owner.cookie)).data.config;
+  assert.equal((await f.call('/api/admin/modules', 'PUT', { config: { ...config, stage: 'durante' }, expectedRevision: 0, reason: 'Valor heredado de producción' }, owner.cookie)).status, 200);
+  const state = (await f.call('/api/state')).data; assert.equal(state.catalog.edition.votingOpen, true); assert.equal(state.competition.config.stage, 'antes'); assert.equal(state.live.contest.started, false);
+  f.openVotes = undefined; // sin atajos: ninguna ventana abierta y concurso sin iniciar
+  assert.equal((await f.call('/api/votes', 'POST', { performanceId: 'demo-p1', type: 'apto', score: 1 }, fan.cookie)).data.code, 'contest_not_started');
+  assert.equal((await f.call('/api/votes', 'POST', { performanceId: 'aguja_demo-marea', type: 'aguja', score: 7 }, fan.cookie)).data.code, 'contest_not_started');
+  await control(f, owner.cookie, 'start_contest', { confirm: 'INICIAR COAC 2027' }); assert.equal((await f.call('/api/state')).data.competition.config.stage, 'durante');
+  await control(f, owner.cookie, 'stop_contest'); assert.equal((await f.call('/api/state')).data.competition.config.stage, 'antes');
+  f.DB.sqlite.close();
+});

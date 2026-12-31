@@ -100,7 +100,10 @@ async function getState(request, db) {
     ]);
     personal = { votes: votesForClient(v.results), favorites: f.results.map(row => row.group_id), prediction: p.results[0] ? JSON.parse(p.results[0].selection) : personal.prediction };
   }
-  return { competition: await getCompetitionState(db, catalog, user), live: await getLiveState(db, catalog), catalog, user: publicUser(user), personal, rankings: { advanced: ranking('Avanzado'), apto: ranking('Apto/No Apto'), aguja: ranking('Aguja de Oro') }, counts, serverTime: Date.now() };
+  const [competition, live] = await Promise.all([getCompetitionState(db, catalog, user), getLiveState(db, catalog)]);
+  // La etapa «durante» solo se publica tras INICIAR COAC 2027. Un valor guardado antes (por ejemplo en producción) no abre nada.
+  if (!live.contest.started && competition.config.stage === 'durante') competition.config = { ...competition.config, stage: 'antes' };
+  return { competition, live, catalog, user: publicUser(user), personal, rankings: { advanced: ranking('Avanzado'), apto: ranking('Apto/No Apto'), aguja: ranking('Aguja de Oro') }, counts, serverTime: Date.now() };
 }
 function validImage(value) { if (!value) return ''; if (typeof value !== 'string' || value.length > 1000) fail(400, 'URL de fotografía no válida.'); if (value.startsWith('/art/')) return value; let url; try { url = new URL(value); } catch { fail(400, 'URL de fotografía no válida.'); } if (url.protocol !== 'https:' || url.username || url.password) fail(400, 'Usa una fotografía con URL HTTPS.'); return url.href; }
 function validateCatalog(input) {
