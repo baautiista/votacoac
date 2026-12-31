@@ -77,13 +77,13 @@ test('legacy twenty-five-cell cards retain their original event validation and p
 });
 test('traffic lights require a minimum sample and histories use real votes without filling missing phases',async()=>{
  assert.equal(trafficLight({advanced:{average:288,count:4}},'Comparsa',defaults.traffic).level,'insufficient');assert.equal(trafficLight({advanced:{average:224,count:5}},'Cuarteto',defaults.traffic).level,'excellent');assert.equal(trafficLight({apto:{average:65,count:5}},'Comparsa',defaults.traffic).level,'good');
- const f=setup();const full={presentation:10,pasodobles1:10,pasodobles2:10,cuples1:10,cuples2:10,estribillos1:10,estribillos2:10,popurri:10,tipo:8,impresionGeneral:4};
+ const f=setup();f.openVotes();const full={presentation:10,pasodobles1:10,pasodobles2:10,cuples1:10,cuples2:10,estribillos1:10,estribillos2:10,popurri:10,tipo:8,impresionGeneral:4};
  for(let i=0;i<5;i++){const u=await f.register(`fan${i}@example.test`);assert.equal((await f.call('/api/votes','POST',{performanceId:'demo-p2',type:'advanced',score:0,details:full},u.cookie)).status,201);}
  const state=(await f.call('/api/state')).data;assert.equal(state.competition.traffic['demo-p2'].level,'excellent');assert.equal(state.competition.traffic['demo-p2'].count,5);
  const insight=(await f.call('/api/competition/insights?groups=demo-brujula,demo-papel')).data;assert.equal(insight.groups[0].average,288);assert.equal(insight.groups[0].count,5);assert.ok(insight.groups[0].history.length);assert.equal(insight.groups[0].phases.find(p=>p.phase==='final').average,null);assert.equal(insight.groups[0].phases.find(p=>p.phase==='final').status,'unknown');assert.equal(insight.headToHead.length,0);assert.equal(f.DB.sqlite.prepare('SELECT COUNT(*) count FROM metric_snapshots').get().count,5);f.DB.sqlite.close();
 });
 test('moderation is server-side, audited and excludes suspicious contributions without deleting records',async()=>{
- const f=setup();const owner=await admin(f),u=await f.register();await f.call('/api/votes','POST',{performanceId:'demo-p2',type:'apto',score:1},u.cookie);
+ const f=setup();f.openVotes();const owner=await admin(f),u=await f.register();await f.call('/api/votes','POST',{performanceId:'demo-p2',type:'apto',score:1},u.cookie);
  const moderation=await f.call('/api/admin/moderation','PUT',{userId:u.data.user.id,status:'suspended',reason:'Actividad sospechosa de prueba'},owner.cookie);assert.equal(moderation.status,200);assert.equal((await f.call('/api/state')).data.counts.votes,0);assert.equal(f.DB.sqlite.prepare('SELECT COUNT(*) count FROM votes').get().count,1);assert.equal((await f.call('/api/favorites','PUT',{groupId:'demo-brujula',favorite:true},u.cookie)).status,403);assert.equal((await f.call('/api/admin/moderation','PUT',{userId:owner.data.user.id,status:'suspended',reason:'Cannot suspend administrator'},owner.cookie)).status,400);
  assert.ok((await f.call('/api/admin/audit','GET',undefined,owner.cookie)).data.entries.some(e=>e.action==='account.moderate'));f.DB.sqlite.close();
 });

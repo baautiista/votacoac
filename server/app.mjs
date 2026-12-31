@@ -4,6 +4,7 @@ import { PHASES, audit, event, recordMetrics, supportSnapshot } from './competit
 import { ApiError, fail, json, clean, idOf, bodyOf } from './http.mjs';
 import baseCatalog from '../src/lib/catalogue-2027.json' with { type: 'json' };
 import { AdvancedVotingInputSchema, advancedVotingWithAutoCalculation } from '../src/ai/flows/advanced-voting-auto-calculation.ts';
+import { handleLive, voteGate, getLiveState } from './live.mjs';
 import { equal, hashPassword, sha256, token, verifyPassword } from './crypto.mjs';
 
 const COOKIE = '__Host-votacoac_session';
@@ -68,7 +69,7 @@ async function loadCatalog(db) {
   if (catalog.edition.id === baseCatalog.edition.id && catalog.edition.notice?.trim() === 'Participantes transcritos del listado facilitado por el propietario. Calendario y resultados oficiales pendientes.') catalog.edition.notice = '';
   return catalog;
 }
-const votesForClient = rows => rows.map(row => ({ id: row.id, groupId: row.group_id, groupName: row.group_name, category: row.category, votingType: row.voting_type, performanceId: row.performance_id, score: row.score, ...(row.apto !== null ? { apto: !!row.apto } : {}), createdAt: row.created_at, ...(row.details ? { details: JSON.parse(row.details) } : {}) }));
+const votesForClient = rows => rows.map(row => ({ id: row.id, groupId: row.group_id, groupName: row.group_name, category: row.category, votingType: row.voting_type, performanceId: row.performance_id, score: row.score, ...(row.apto !== null ? { apto: !!row.apto } : {}), createdAt: row.created_at, ...(row.updated_at ? { updatedAt: row.updated_at } : {}), ...(row.details ? { details: JSON.parse(row.details) } : {}) }));
 async function getState(request, db) {
   const [catalog, user] = await Promise.all([loadCatalog(db), getUser(request, db)]);
   const cached = await publicCached(db,'rankings:'+catalog.edition.id,async()=>{
@@ -88,7 +89,7 @@ async function getState(request, db) {
     ]);
     personal = { votes: votesForClient(v.results), favorites: f.results.map(row => row.group_id), prediction: p.results[0] ? JSON.parse(p.results[0].selection) : personal.prediction };
   }
-  return { competition: await getCompetitionState(db, catalog, user), catalog, user: publicUser(user), personal, rankings: { advanced: ranking('Avanzado'), apto: ranking('Apto/No Apto'), aguja: ranking('Aguja de Oro') }, counts, serverTime: Date.now() };
+  return { competition: await getCompetitionState(db, catalog, user), live: await getLiveState(db, catalog), catalog, user: publicUser(user), personal, rankings: { advanced: ranking('Avanzado'), apto: ranking('Apto/No Apto'), aguja: ranking('Aguja de Oro') }, counts, serverTime: Date.now() };
 }
 function validImage(value) { if (!value) return ''; if (typeof value !== 'string' || value.length > 1000) fail(400, 'URL de fotografía no válida.'); if (value.startsWith('/art/')) return value; let url; try { url = new URL(value); } catch { fail(400, 'URL de fotografía no válida.'); } if (url.protocol !== 'https:' || url.username || url.password) fail(400, 'Usa una fotografía con URL HTTPS.'); return url.href; }
 function validateCatalog(input) {
@@ -119,14 +120,17 @@ async function api(request, env) {
   const db = dbOf(env); const url = new URL(request.url); const path = url.pathname; const method = request.method;
   if (method !== 'GET' && method !== 'HEAD') checkWrite(request);
   if (path.startsWith('/api/competition/') || path.startsWith('/api/integration/v1/') || /^\/api\/admin\/(modules|results|recalculate|bingo-events|bingo-cards|moderation|integration-keys|audit|review)$/.test(path)) return handleCompetition(request, env, { db, requireUser, requireAdmin, getUser, throttle, loadCatalog });
+  if (path === '/api/live' || path === '/api/admin/live') return handleLive(request, env, { db, requireAdmin, loadCatalog });
   if (path === '/api/health' && method === 'GET') {
     await db.prepare('SELECT key FROM settings LIMIT 1').first();
-    return json({ ok: true, storage: 'D1', authentication: 'email-password', schema: 2 });
+    await db.prepare('SELECT edition_id FROM live_state LIMIT 1').first();
+    return json({ ok: true, storage: 'D1', authentication: 'email-password', schema: 4 });
   }
   if (path === '/api/state' && method === 'GET') return json(await getState(request, db));
   if (path === '/api/auth/register' && method === 'POST') {
     const input = await bodyOf(request); const email = emailOf(input.email); const password = passwordOf(input.password); const name = clean(input.name, 60, 'tu nombre', 2);
-    await throttle(db, request, 'register', 'all', 10, 3600000);
+    // Una peña o una familia pueden compartir wifi: el límite por IP es amplio y el voto se limita por cuenta.
+    await throttle(db, request, 'register', 'all', 30, 3600000);
     const existing = await db.prepare('SELECT id FROM users WHERE email=?').bind(email).first();
     if (existing) fail(409, 'Ya existe una cuenta con ese email. Inicia sesión.');
     const adminEmail = String(env.ADMIN_EMAIL || '').trim().toLowerCase();
@@ -200,25 +204,27 @@ async function api(request, env) {
   }
   if (path === '/api/votes' && method === 'POST') {
     const user = await requireUser(request, db); const input = await bodyOf(request); const catalog = await loadCatalog(db);
-    if (catalog.edition.votingOpen === false) fail(423, 'La votación está cerrada.');
+    if (catalog.edition.votingOpen === false) fail(423, 'La votación está cerrada.', 'voting_closed');
     await throttle(db, request, 'vote', user.id, 120, 60000);
     if (!Object.hasOwn(voteTypes, input.type)) fail(400, 'Tipo de voto no válido.');
-    let group; let performanceId; let actTime;
+    const performances = catalog.sessions.flatMap(s => s.performances);
+    let group; let performanceId; let windowIds;
     if (input.type === 'aguja') {
       group = catalog.groups.find(g => 'aguja_' + g.id === input.performanceId);
-      performanceId = group ? 'aguja_' + group.id : null;
-      actTime = group ? catalog.sessions.flatMap(s => s.performances).find(p => p.groupId === group.id)?.actTime : null;
+      performanceId = group ? 'aguja_' + group.id : null; windowIds = group ? performances.filter(p => p.groupId === group.id).map(p => p.id) : [];
     } else {
-      const performance = catalog.sessions.flatMap(s => s.performances).find(p => p.id === input.performanceId);
+      const performance = typeof input.performanceId === 'string' ? performances.find(p => p.id === input.performanceId) : null;
       group = performance ? catalog.groups.find(g => g.id === performance.groupId) : null;
-      performanceId = performance?.id; actTime = performance?.actTime;
+      performanceId = performance?.id; windowIds = performance ? [performance.id] : [];
     }
-    if (!group || !performanceId || !actTime) fail(404, 'No se ha encontrado esa actuación.');
-    if (Date.now() < Date.parse(actTime)) fail(423, 'La votación todavía no se ha abierto.');
+    if (!group || !performanceId || !windowIds.length) fail(404, 'No se ha encontrado esa actuación.');
+    const gate = await voteGate(db, catalog.edition.id, windowIds);
+    if (!gate.started) fail(423, 'Las votaciones se abrirán cuando empiece el COAC 2027.', 'contest_not_started');
+    if (input.type === 'aguja' ? !gate.opened : !gate.open) fail(423, gate.opened ? 'La votación de esta actuación ya está cerrada.' : 'La votación de esta actuación todavía no se ha abierto.', 'vote_window_closed');
     let score; let apto = null; let details = null;
     if (input.type === 'advanced') {
-      const parsed = AdvancedVotingInputSchema.safeParse({ ...input.details, groupType: group.category });
-      if (!parsed.success) fail(400, 'Completa las puntuaciones de todos los apartados.');
+      const parsed = AdvancedVotingInputSchema.safeParse({ ...(input.details && typeof input.details === 'object' ? input.details : {}), groupType: group.category });
+      if (!parsed.success) fail(400, 'Completa las puntuaciones de todos los apartados dentro de sus límites.');
       score = (await advancedVotingWithAutoCalculation(parsed.data)).finalScore; details = JSON.stringify(parsed.data);
     } else if (input.type === 'apto') {
       if (input.score !== 0 && input.score !== 1) fail(400, 'Selecciona Apto o No apto.');
@@ -227,10 +233,17 @@ async function api(request, env) {
       if (!Number.isInteger(input.score) || input.score < 1 || input.score > 10) fail(400, 'La puntuación debe estar entre 1 y 10.');
       score = input.score;
     }
-    try { await db.prepare('INSERT INTO votes(id,user_id,edition_id,performance_id,group_id,group_name,category,voting_type,score,apto,details,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)').bind(crypto.randomUUID(), user.id, catalog.edition.id, performanceId, group.id, group.name, group.category, voteTypes[input.type], score, apto, details, Date.now()).run(); }
-    catch (error) { if (/UNIQUE/i.test(String(error))) fail(409, 'Ya has emitido este tipo de voto para esta actuación.', 'already_voted'); throw error; }
+    // Una fila por persona, actuación y tipo de voto. Repetir, recargar o abrir varias pestañas actualiza esa fila;
+    // la ventana se vuelve a comprobar dentro de la misma sentencia para que un cierre simultáneo gane siempre.
+    const now = Date.now(); const windowSql = input.type === 'aguja' ? `EXISTS(SELECT 1 FROM vote_windows w WHERE w.edition_id=?1 AND w.performance_id IN (${windowIds.map((_, i) => '?' + (13 + i)).join(',')}))` : 'EXISTS(SELECT 1 FROM vote_windows w WHERE w.edition_id=?1 AND w.performance_id=?13 AND w.closed_at IS NULL AND (w.closes_at IS NULL OR w.closes_at>?12))';
+    const saved = await db.prepare(`INSERT INTO votes(id,user_id,edition_id,performance_id,group_id,group_name,category,voting_type,score,apto,details,created_at)
+      SELECT ?2,?3,?1,?4,?5,?6,?7,?8,?9,?10,?11,?12 WHERE EXISTS(SELECT 1 FROM live_state l WHERE l.edition_id=?1 AND json_extract(l.state,'$.contestStartedAt') IS NOT NULL) AND ${windowSql}
+      ON CONFLICT(user_id,edition_id,performance_id,voting_type) DO UPDATE SET score=excluded.score,apto=excluded.apto,details=excluded.details,updated_at=?12
+      RETURNING id,created_at,updated_at`).bind(catalog.edition.id, crypto.randomUUID(), user.id, performanceId, group.id, group.name, group.category, voteTypes[input.type], score, apto, details, now, ...windowIds).first();
+    if (!saved) fail(423, 'La votación de esta actuación acaba de cerrarse.', 'vote_window_closed');
     await recordMetrics(db, catalog, performanceId, group.id);
-    return json({ ok: true, score }, 201);
+    const vote = { id: saved.id, groupId: group.id, groupName: group.name, category: group.category, votingType: voteTypes[input.type], performanceId, score, ...(apto !== null ? { apto: !!apto } : {}), createdAt: saved.created_at, ...(saved.updated_at ? { updatedAt: saved.updated_at } : {}), ...(details ? { details: JSON.parse(details) } : {}) };
+    return json({ ok: true, score, updated: !!saved.updated_at, vote }, saved.updated_at ? 200 : 201);
   }
   if (path === '/api/favorites' && method === 'PUT') {
     const user = await requireUser(request, db); const input = await bodyOf(request); const catalog = await loadCatalog(db);
