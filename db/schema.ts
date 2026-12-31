@@ -28,6 +28,8 @@ export const votes = sqliteTable('votes', {
   apto: integer('apto'),
   details: text('details'),
   createdAt: integer('created_at').notNull(),
+  // Última corrección del voto mientras su ventana sigue abierta. NULL si nunca se ha corregido.
+  updatedAt: integer('updated_at'),
 }, table => [uniqueIndex('votes_one_per_user_performance_type').on(table.userId, table.editionId, table.performanceId, table.votingType), index('votes_edition_type_idx').on(table.editionId, table.votingType), index('votes_edition_performance_idx').on(table.editionId, table.performanceId), index('votes_edition_category_type_idx').on(table.editionId, table.category, table.votingType)]);
 export const favorites = sqliteTable('favorites', {
   userId: text('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
@@ -63,3 +65,10 @@ export const integrationEvents = sqliteTable('integration_events', { id: integer
 export const integrationKeys = sqliteTable('integration_keys', { id: text('id').primaryKey(), label: text('label').notNull(), tokenHash: text('token_hash').notNull(), createdBy: text('created_by').references(() => users.id, { onDelete: 'set null' }), createdAt: integer('created_at').notNull(), revokedAt: integer('revoked_at'), lastUsedAt: integer('last_used_at') }, t => [uniqueIndex('integration_key_hash').on(t.tokenHash)]);
 export const adminAudit = sqliteTable('admin_audit', { id: text('id').primaryKey(), actorId: text('actor_id').references(() => users.id, { onDelete: 'set null' }), action: text('action').notNull(), entity: text('entity').notNull(), before: text('before_data'), after: text('after_data'), reason: text('reason').notNull(), createdAt: integer('created_at').notNull() }, t => [index('audit_time').on(t.createdAt)]);
 export const accountModeration = sqliteTable('account_moderation', { userId: text('user_id').primaryKey().references(() => users.id, { onDelete: 'cascade' }), status: text('status').notNull(), reason: text('reason').notNull(), updatedAt: integer('updated_at').notNull() });
+
+// Directo: estado público de la noche, ventanas de votación por actuación y registro de la sesión.
+// Una fila por edición. `state` es JSON validado en server/live.mjs; `revision` evita órdenes duplicadas desde dos móviles.
+export const liveState = sqliteTable('live_state', { editionId: text('edition_id').primaryKey(), state: text('state').notNull(), revision: integer('revision').notNull().default(1), updatedBy: text('updated_by').references(() => users.id, { onDelete: 'set null' }), updatedAt: integer('updated_at').notNull() });
+// Un voto solo se guarda si existe una ventana abierta para su actuación: lo comprueba la propia sentencia INSERT.
+export const voteWindows = sqliteTable('vote_windows', { editionId: text('edition_id').notNull(), performanceId: text('performance_id').notNull(), openedAt: integer('opened_at').notNull(), closesAt: integer('closes_at'), closedAt: integer('closed_at'), updatedAt: integer('updated_at').notNull() }, t => [uniqueIndex('vote_windows_pk').on(t.editionId, t.performanceId)]);
+export const liveLog = sqliteTable('live_log', { id: integer('id').primaryKey({ autoIncrement: true }), editionId: text('edition_id').notNull(), action: text('action').notNull(), actorId: text('actor_id').references(() => users.id, { onDelete: 'set null' }), automatic: integer('automatic').notNull().default(0), detail: text('detail').notNull(), createdAt: integer('created_at').notNull() }, t => [index('live_log_edition').on(t.editionId, t.id)]);
