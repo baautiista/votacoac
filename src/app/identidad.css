@@ -155,6 +155,12 @@ em.serif,.serif { font-family:var(--font-display); font-style:normal; font-weigh
 .ranking-explainer .mini-label,.thermo-pick .mini-label,.league-me .mini-label { color:rgba(255,255,255,.85); }
 .footer-wordmark.brand-logo>img { height:56px; }
 
+/* ---------- Mi Carnaval ---------- */
+.backstage-pass .profile-avatar { color:#fff; }
+.profile-id h1 { color:var(--blue); }
+.profile-hero-actions { display:flex; flex-wrap:wrap; gap:10px; }
+@media (max-width:600px) { .profile-hero-actions { grid-column:1/-1; } }
+
 /* ---------- Diálogos de voto ---------- */
 .auth-title { color:var(--ink); letter-spacing:-.02em; }
 
