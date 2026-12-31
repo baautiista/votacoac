@@ -1,0 +1,15 @@
+/* Quiniela por fases */
+.phase-forecasts { margin-top:40px; }
+.phase-tabs { margin:6px 0 14px; }
+.phase-forecast-text { font-size:15px; line-height:1.6; color:var(--ink-soft); margin-bottom:16px; max-width:640px; }
+.phase-forecast-score { margin:8px 0 18px; font-size:15px; }
+.phase-forecast-score strong { font:800 30px var(--font-display); color:var(--blue); margin-right:6px; }
+.phase-picks { display:grid; gap:8px; margin:16px 0 20px; }
+.phase-picks li { display:flex; align-items:center; gap:12px; padding:12px 14px; background:#fff; border:1px solid var(--line); border-radius:var(--r-md); }
+.phase-picks li>span { font:800 15px var(--font-display); color:var(--blue); min-width:30px; }
+.phase-picks li>strong { flex:1; min-width:0; overflow-wrap:anywhere; }
+.phase-picks li>small { font-size:12px; font-weight:700; color:var(--text-muted); }
+.phase-picks li>button { width:40px; height:40px; border-radius:50%; font-size:20px; flex-shrink:0; }
+.phase-picks li[data-hit="true"] { border-color:var(--green); background:#EAF8F0; }
+.phase-picks li[data-hit="true"]>small { color:#1C7A45; }
+.phase-picks li[data-hit="false"] { opacity:.75; }

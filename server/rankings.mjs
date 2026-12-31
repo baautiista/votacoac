@@ -9,7 +9,8 @@ const CATEGORIES = ['Coro', 'Comparsa', 'Chirigota', 'Cuarteto'];
 
 export const RANKING_TYPES = { advanced: 'Avanzado', apto: 'Apto/No Apto', aguja: 'Aguja de Oro' };
 export const RANKING_DEFAULTS = { method: 'bayes', minVotes: 10, priorWeight: 20 };
-export const scaleOf = (type, category) => type === 'apto' ? 100 : type === 'aguja' ? 10 : category === 'Cuarteto' ? 224 : 288;
+// El modo jurado puntúa sobre 100 en todas las modalidades (coeficientes de las bases).
+export const scaleOf = type => type === 'aguja' ? 10 : 100;
 
 /**
  * Apartados del repertorio que se pueden clasificar. Cada uno lista las claves de votes.details que lo forman.

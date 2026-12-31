@@ -7,6 +7,7 @@ import { useCompetitionResource } from '@/hooks/use-competition';
 import { CompetitionIntro, ModuleGate, ResourceMessage, formatDate } from './competition-ui';
 import { categoryDesign, categoryOrder, normalizeText } from '@/lib/design';
 import { emptyPrediction, type TopFiveData } from '@/lib/competition';
+import { PhaseForecasts } from './phase-forecast-view';
 import type { Prediction } from '@/lib/api';
 import type { ActiveView, GroupCategory } from '@/lib/types';
 
@@ -92,5 +93,6 @@ function TopFiveContent() {
       {message && <p className="service-notice" role="status">{message}</p>}
     </section>
     {state.user && resource.data?.selection && <section className="five-results settings-panel"><div className="section-heading"><div><span className="mini-label">Tus resultados</span><h2>{checked.length ? 'Así va tu quiniela.' : 'Nos vemos al terminar.'}</h2></div><strong>{checked.length ? `${checked.reduce((sum, cat) => sum + (resource.data!.categories[cat].hits || 0), 0)}/${checked.length * 5} aciertos` : 'Resultados pendientes'}</strong></div><p>Los aciertos se comprueban con las cinco agrupaciones que más lejos llegaron, una vez que administración publique el resultado definitivo de cada modalidad. Cada acierto suma {resource.data.pointsPerHit} {resource.data.pointsPerHit === 1 ? 'punto' : 'puntos'} en la Liga.</p><div className="five-result-grid">{categoryOrder.map(cat => <div key={cat}><h3>{categoryDesign[cat].plural} <span>{resource.data!.categories[cat].checked ? `${resource.data!.categories[cat].hits}/5` : 'Pendiente'}</span></h3><ul>{resource.data!.selection![cat].map(id => <li key={id} data-hit={resource.data!.categories[cat].checked ? resource.data!.categories[cat].results.some(r => r.groupId === id) : undefined}>{state.catalog.groups.find(g => g.id === id)?.name}<span>{resource.data!.categories[cat].checked ? resource.data!.categories[cat].results.some(r => r.groupId === id) ? 'Acertada' : 'No entró' : 'Por comprobar'}</span></li>)}</ul></div>)}</div></section>}
+    <PhaseForecasts />
   </>;
 }

@@ -1,0 +1,33 @@
+/* Clasificaciones populares: complementos de los estilos base de globals.css */
+.ranking-scope { display:flex; align-items:center; gap:10px; font-size:14px; font-weight:700; color:var(--ink-soft); }
+.ranking-scope select { min-height:44px; max-width:min(100%,340px); padding:8px 14px; border:1px solid var(--line); border-radius:var(--r-pill); background:#fff; font-weight:600; color:var(--ink); }
+.apto-split { display:flex; height:8px; margin-top:12px; border-radius:8px; overflow:hidden; background:var(--paper-2); }
+.apto-split>.is-apto { background:var(--green); }
+.apto-split>.is-no-apto { background:var(--pink); }
+.ranking-pending { margin-top:18px; border-top:1px dashed var(--line); padding-top:14px; font-size:14px; }
+.ranking-pending summary { cursor:pointer; font-weight:700; color:var(--ink-soft); min-height:44px; display:flex; align-items:center; }
+.ranking-pending ul { display:grid; gap:6px; margin-top:8px; }
+.ranking-pending li { display:flex; justify-content:space-between; gap:12px; padding:8px 0; border-bottom:1px solid var(--line); }
+.ranking-pending small { color:var(--text-muted); white-space:nowrap; }
+.ranking-sections,.ranking-official,.ranking-personal { margin-top:28px; background:#fff; border:1px solid var(--line); border-radius:var(--r-lg); padding:30px; box-shadow:var(--shadow-xs); }
+.ranking-section-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:16px; margin-top:18px; }
+.ranking-section-card { border:1px solid var(--line); border-radius:var(--r-md); padding:18px; background:var(--paper,#fff); }
+.ranking-section-card h3 { font-size:18px; margin-bottom:10px; }
+.ranking-section-card li { display:grid; grid-template-columns:32px 1fr auto; grid-template-areas:'pos name score' 'pos votes votes'; align-items:center; column-gap:10px; padding:8px 0; border-bottom:1px solid var(--line); }
+.ranking-section-card li:last-child { border:0; }
+.ranking-section-card .ranking-position { grid-area:pos; width:30px; height:30px; font-size:13px; }
+.ranking-section-card .section-name { grid-area:name; font-weight:700; font-size:14px; min-width:0; overflow-wrap:anywhere; }
+.ranking-section-card strong { grid-area:score; font:800 18px var(--font-display); font-variant-numeric:tabular-nums; }
+.ranking-section-card small { grid-area:votes; font-size:12px; color:var(--text-muted); }
+.ranking-official-summary { margin:14px 0; font-size:16px; line-height:1.5; }
+.ranking-official-summary strong { font:800 22px var(--font-display); color:var(--blue); }
+.ranking-official table,.ranking-personal table { width:100%; border-collapse:collapse; font-size:14px; }
+.ranking-official th,.ranking-personal th { text-align:left; font-size:12px; color:var(--text-muted); padding:8px; border-bottom:1px solid var(--line); }
+.ranking-official td,.ranking-personal td { padding:10px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+.ranking-personal .diff-up { color:#1C7A45; font-weight:700; }
+.ranking-personal .diff-down { color:var(--pink-deep); font-weight:700; }
+@media (max-width:720px) {
+  .ranking-sections,.ranking-official,.ranking-personal { padding:20px; }
+  .ranking-scope { width:100%; }
+  .ranking-scope select { flex:1; }
+}

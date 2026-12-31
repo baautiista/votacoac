@@ -65,6 +65,7 @@ export async function handleCompetition(request, env, ctx) {
   const { config, revision } = await getConfig(db, editionId);
   const userWrite = async (scope = 'competition', maximum = 60) => { const user = await ctx.requireUser(request, db); await ctx.throttle(db, request, scope, user.id, maximum, 60000); return user; };
   if (path === '/api/competition/overview' && method === 'GET') return json(await getCompetitionState(db, catalog, await ctx.getUser(request, db)));
+  if (path === '/api/competition/official' && method === 'GET') return json({ results: await officialList(db, editionId), publications: await rows(db.prepare('SELECT phase,category,source,published_at FROM result_publications WHERE edition_id=?').bind(editionId)) });
   if (path === '/api/competition/rankings' && method === 'GET') {
     const query = Object.fromEntries(['type', 'category', 'phase', 'session'].map(k => [k, url.searchParams.get(k) || '']));
     return json(await popularRankings(db, catalog, config, query, await ctx.getUser(request, db)));
