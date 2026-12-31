@@ -42,7 +42,7 @@ Publicar el resultado de `npm run build` en el mismo proyecto de Sites (`.openai
 1. Entrar como administración y **descargar la copia de seguridad** (Administración › Seguimiento, o `GET /api/admin/backup`). Guardarla fuera de la web.
 2. Revisar referencias a las cinco agrupaciones retiradas:
    `node rehearsal/check-removed-groups.mjs copia.json` (o el aviso del botón de carga del calendario, si está disponible).
-3. Cargar el calendario oficial en Administración. Hasta ese momento la web sigue mostrando el catálogo guardado de 125 agrupaciones.
+3. Administración › Sesiones › **Cargar el calendario oficial**: muestra la vista previa (5 agrupaciones retiradas, nombres y autorías corregidos) y avisa si algún dato apunta a las retiradas antes de confirmar. Hasta ese momento la web sigue mostrando el catálogo guardado de 125 agrupaciones.
 4. Verificar:
    ```sh
    node rehearsal/verify-production.mjs --url https://votacoac.es --expect-schema 4 --screens capturas-produccion

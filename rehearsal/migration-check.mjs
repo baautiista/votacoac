@@ -41,10 +41,30 @@ check(s.data.competition?.config?.stage === 'antes', 'el público ve el modo pre
 const live = await call(fresh, '/api/live');
 check(live.status === 200 && live.data.contest?.started === false && !(live.data.openPerformances || []).length, 'VOTACIONES CERRADAS tras desplegar', `started = ${live.data.contest?.started}`);
 const health = await call(fresh, '/api/health'); check(health.status === 200, 'salud', `esquema ${health.data.schema}`);
+// Load the official catalogue from the admin panel, as the deploy will (when this version offers it).
+const H = { origin: 'https://vota.example.test', 'content-type': 'application/json', 'x-requested-with': 'VotaCOAC' };
+const reg = await fresh.fetch(new Request('https://vota.example.test/api/auth/register', { method: 'POST', headers: { ...H, 'oai-authenticated-user-email': env.BOOTSTRAP_OWNER_EMAIL }, body: JSON.stringify({ email: env.ADMIN_EMAIL, name: 'Administración', password: 'Ensayo-Admin-2027-largo' }) }), env, {});
+const cookie = reg.headers.get('set-cookie')?.split(';')[0];
+const preview = await call(fresh, '/api/admin/catalog/official', { headers: { cookie } });
+if (preview.status !== 404) {
+  const removed = preview.data.withdrawn || preview.data.removed || [];
+  check(preview.status === 200, 'vista previa del calendario oficial desde administración', `${removed.length} retiradas · ${JSON.stringify(preview.data).length} bytes`);
+  let load = await call(fresh, '/api/admin/catalog/official', { method: 'POST', headers: { ...H, cookie }, body: JSON.stringify({ confirmed: true }) });
+  if (load.status === 409) { check(load.data.code === 'withdrawn_references', 'avisa de datos que apuntan a agrupaciones retiradas antes de cargar', load.data.code); load = await call(fresh, '/api/admin/catalog/official', { method: 'POST', headers: { ...H, cookie }, body: JSON.stringify({ confirmed: true, acknowledgeReferences: true }) }); }
+  check(load.status === 200, 'el calendario oficial se carga con una pulsación', String(load.status));
+  s = await call(fresh, '/api/state');
+  const ids = s.data.catalog.sessions.flatMap(x => x.performances.map(p => p.id));
+  check(s.data.catalog.groups.length === 120 && ids.every(id => id.startsWith('coac27-pre-')), 'catálogo nuevo activo con los identificadores de producción', `${s.data.catalog.groups.length} agrupaciones · ${ids.length} actuaciones`);
+  check(db.prepare("SELECT COUNT(*) n FROM favorites").get().n === 1 && db.prepare("SELECT COUNT(*) n FROM phase_forecasts").get().n === 1, 'favoritos y pronósticos siguen intactos tras cargar el calendario');
+  const after = await call(fresh, '/api/live'); check(after.data.contest?.started === false, 'las votaciones siguen cerradas tras cargar el calendario');
+  const again = await call(fresh, '/api/admin/catalog/official', { headers: { cookie } });
+  check(again.status === 200, 'una segunda vista previa indica que ya está al día', JSON.stringify(again.data).slice(0, 80));
+}
 if (arg('old')) {
   const old = (await import(pathToFileURL(path.resolve(arg('old'))).href + '?old')).default;
   const o = await call(old, '/api/state');
-  check(o.status === 200 && o.data.catalog?.groups?.length === prod.catalog.groups.length, 'VUELTA ATRÁS: la versión anterior sigue funcionando con la base ya migrada');
+  const saved = JSON.parse(db.prepare("SELECT value FROM settings WHERE key='catalog'").get().value);
+  check(o.status === 200 && o.data.catalog?.groups?.length === saved.groups.length, 'VUELTA ATRÁS: la versión anterior sigue funcionando con la base ya migrada', `${o.data.catalog?.groups?.length} agrupaciones`);
 }
 db.close();
 console.log(failures ? `\n${failures} comprobaciones fallidas.` : '\nMigración y vuelta atrás comprobadas.');
