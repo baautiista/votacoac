@@ -1,6 +1,8 @@
 import { publicCached, invalidatePublic } from './public-cache.mjs';
 import { handleCompetition, getCompetitionState } from './competition.mjs';
-import { PHASES, audit, event, recordMetrics, supportSnapshot } from './competition-core.mjs';
+import { PHASES, audit, event, recordMetrics, supportSnapshot, getConfig } from './competition-core.mjs';
+import { handlePush } from './notifications.mjs';
+import { handleMonitoring, logError } from './monitoring.mjs';
 import { ApiError, fail, json, clean, idOf, bodyOf } from './http.mjs';
 import baseCatalog from '../src/lib/catalogue-2027.json' with { type: 'json' };
 import { AdvancedVotingInputSchema, advancedVotingWithAutoCalculation } from '../src/ai/flows/advanced-voting-auto-calculation.ts';
@@ -115,10 +117,12 @@ function validateCatalog(input) {
   return { edition, groups, sessions };
 }
 
-async function api(request, env) {
+async function api(request, env, ctx) {
   const db = dbOf(env); const url = new URL(request.url); const path = url.pathname; const method = request.method;
   if (method !== 'GET' && method !== 'HEAD') checkWrite(request);
   if (path.startsWith('/api/competition/') || path.startsWith('/api/integration/v1/') || /^\/api\/admin\/(modules|results|recalculate|bingo-events|bingo-cards|moderation|integration-keys|audit|review)$/.test(path)) return handleCompetition(request, env, { db, requireUser, requireAdmin, getUser, throttle, loadCatalog });
+  if (path.startsWith('/api/push/') || path.startsWith('/api/admin/push/')) return handlePush(request, env, { db, getUser, throttle, requireAdmin, ctx });
+  if (path === '/api/presence' || /^\/api\/admin\/(monitor|incidents|backup|social\/data)$/.test(path)) return handleMonitoring(request, env, { db, requireAdmin, loadCatalog, getConfig, ctx });
   if (path === '/api/health' && method === 'GET') {
     await db.prepare('SELECT key FROM settings LIMIT 1').first();
     return json({ ok: true, storage: 'D1', authentication: 'email-password', schema: 2 });
@@ -278,14 +282,15 @@ async function api(request, env) {
 
 export function createApp(assets = {}) {
   return {
-    async fetch(request, env) {
+    async fetch(request, env, ctx) {
       const url = new URL(request.url);
       if (url.pathname.startsWith('/api/')) {
-        try { return await api(request, env); }
+        try { return await api(request, env, ctx); }
         catch (error) {
           if (error instanceof ApiError) return json({ error: error.message, code: error.code }, error.status);
           const detail = /no such table:\s*[a-z_]+/i.exec(String(error?.message || error))?.[0] || 'internal_error';
           console.error('VotaCOAC API failure', url.pathname, detail);
+          const logged = logError(env, url.pathname, 500, 'server_error', detail); if (ctx?.waitUntil) ctx.waitUntil(logged); else await logged;
           return json({ error: 'No se ha podido completar la operación. Vuelve a intentarlo.', code: 'server_error' }, 500);
         }
       }

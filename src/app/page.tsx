@@ -18,13 +18,14 @@ import { externalLinkProps, externalLinks } from '@/lib/links';
 const PersonalView = dynamic(() => import('@/components/personal-view').then(m => m.PersonalView), { loading: () => <LoadingView label="Cargando tu Carnaval…" cards={0} /> });
 const PredictionView = dynamic(() => import('@/components/prediction-view').then(m => m.PredictionView), { loading: () => <LoadingView label="Cargando tu quiniela…" cards={4} /> });
 const AdminView = dynamic(() => import('@/components/admin-view').then(m => m.AdminView), { loading: () => <LoadingView label="Cargando administración…" cards={0} /> });
-const viewNames: ActiveView[] = ['inicio', 'funciones', 'rankings', 'aguja', 'personal', 'quiniela', 'admin', 'ayuda', 'pronosticos', 'termometro', 'liga', 'bingo', 'comparador', 'evolucion', 'semaforo', 'fantasy', 'previa', 'concurso'];
+const viewNames: ActiveView[] = ['inicio', 'funciones', 'rankings', 'aguja', 'personal', 'quiniela', 'admin', 'ayuda', 'pronosticos', 'termometro', 'liga', 'bingo', 'comparador', 'evolucion', 'semaforo', 'fantasy', 'previa', 'concurso', 'avisos'];
 const ForecastView = dynamic(() => import('@/components/forecast-view').then(m => m.ForecastView), { loading: () => <LoadingView label="Cargando la quiniela por fases…" cards={0} /> });
 const SupportView = dynamic(() => import('@/components/support-view').then(m => m.SupportView), { loading: () => <LoadingView label="Cargando los favoritos del público…" cards={0} /> });
 const LeagueView = dynamic(() => import('@/components/league-view').then(m => m.LeagueView), { loading: () => <LoadingView label="Cargando la liga…" cards={0} /> });
 const BingoView = dynamic(() => import('@/components/bingo-view').then(m => m.BingoView), { loading: () => <LoadingView label="Cargando tu cartón…" cards={0} /> });
 const StatisticsView = dynamic(() => import('@/components/statistics-view').then(m => m.StatisticsView), { loading: () => <LoadingView label="Cargando estadísticas…" cards={0} /> });
 const FantasyView = dynamic(() => import('@/components/fantasy-view').then(m => m.FantasyView), { loading: () => <LoadingView label="Cargando Fantasy…" cards={0} /> });
+const AppSettingsView = dynamic(() => import('@/components/pwa-tools').then(m => m.AppSettingsView), { loading: () => <LoadingView label="Cargando avisos…" cards={0} /> });
 export default function HomePage() {
   const { state, loading, ready, error, refresh, openAuth } = useApp();
   const [active, setActive] = useState<ActiveView>('inicio'); const [category, setCategory] = useState<GroupCategory | 'Todas'>('Todas'); const [session, setSession] = useState('all'); const [search, setSearch] = useState(''); const [homeArea, setHomeArea] = useState<StageArea | null>(null);
@@ -101,6 +102,7 @@ export default function HomePage() {
       {active === 'personal' && <PersonalView onNavigate={navigate} />}
       {active === 'quiniela' && <PredictionView />}
       {active === 'admin' && <AdminView />}
+      {active === 'avisos' && <AppSettingsView />}
       {active === 'ayuda' && <><div className="page-intro intro-yellow"><div><span className="mini-label">Todo lo que necesitas saber</span><h1>Vamos por partes.</h1><p>Así funciona tu voto en VotaCOAC.</p></div></div><HelpView /></>}
       </ViewTransition>
       </AnimatePresence>

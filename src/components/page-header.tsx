@@ -10,7 +10,7 @@ import type { CompetitionConfig } from '@/lib/competition';
 import { stageOf } from '@/lib/stage';
 type Item = { id: ActiveView; label: string; module?: keyof CompetitionConfig['modules']; during?: boolean };
 const groups: { label: string; hub: ActiveView; items: Item[] }[] = [
-  { label: 'Antes del concurso', hub: 'previa', items: [{ id: 'pronosticos', label: 'Las cinco del público', module: 'predictions' }, { id: 'liga', label: 'Ligas privadas', module: 'league' }, { id: 'funciones', label: 'Explorar agrupaciones' }, { id: 'bingo', label: 'Mi bingo · 10 casillas', module: 'bingo' }, { id: 'fantasy', label: 'Fantasy COAC · Próximamente' }] },
+  { label: 'Antes del concurso', hub: 'previa', items: [{ id: 'pronosticos', label: 'Las cinco del público', module: 'predictions' }, { id: 'liga', label: 'Ligas privadas', module: 'league' }, { id: 'funciones', label: 'Explorar agrupaciones' }, { id: 'bingo', label: 'Mi bingo · 10 casillas', module: 'bingo' }, { id: 'fantasy', label: 'Fantasy COAC · Próximamente' }, { id: 'avisos', label: 'Avisos y app en tu móvil' }] },
   { label: 'Durante el concurso', hub: 'concurso', items: [{ id: 'pronosticos', label: 'Las cinco del público', module: 'predictions' },{ id: 'aguja', label: 'Aguja de Oro', during: true }, { id: 'rankings', label: 'Rankings populares', during: true }, { id: 'semaforo', label: 'Semáforo del público', module: 'traffic', during: true }, { id: 'evolucion', label: 'Evolución y fichas', module: 'evolution', during: true }, { id: 'comparador', label: 'Comparador', module: 'comparison', during: true }] },
 ];
 export function PageHeader({ activeView, setActiveView }: { activeView: ActiveView; setActiveView: (view: ActiveView) => void }) {
