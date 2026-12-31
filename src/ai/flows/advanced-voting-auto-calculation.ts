@@ -16,23 +16,22 @@ export const AdvancedVotingInputSchema = z.object({
 export type AdvancedVotingInput = z.infer<typeof AdvancedVotingInputSchema>;
 export type AdvancedVotingOutput = { finalScore: number };
 
-// Coefficients retained from the scoring rules supplied with VotaCOAC.
+/**
+ * Coeficientes de las bases del COAC (art. 25 de 2026, mantenidos en 2027 según la fuente recogida en
+ * src/lib/coac-2027-official.json). Cada apartado se puntúa de 0 a 10 y se multiplica por su coeficiente;
+ * tipo (0-8) e impresión general (0-4) por 0,5. El máximo es 100 en todas las modalidades, como la nota de un vocal.
+ * En coros los campos pasodobles1/2 son los tangos; en cuartetos presentation es la parodia y popurri el tema libre.
+ */
+export const JURY_MAX = 100;
+export const juryCoefficients: Record<AdvancedVotingInput['groupType'], Record<'presentation' | 'pasodobles' | 'cuples' | 'estribillos' | 'popurri', number>> = {
+  Coro: { presentation: 0.6, pasodobles: 2.2, cuples: 0.9, estribillos: 0.3, popurri: 2 },
+  Comparsa: { presentation: 0.6, pasodobles: 2.2, cuples: 0.9, estribillos: 0.3, popurri: 2 },
+  Chirigota: { presentation: 0.6, pasodobles: 1.2, cuples: 1.8, estribillos: 0.4, popurri: 2 },
+  Cuarteto: { presentation: 4.4, pasodobles: 0, cuples: 1.2, estribillos: 0.3, popurri: 2 },
+};
 export async function advancedVotingWithAutoCalculation(input: AdvancedVotingInput): Promise<AdvancedVotingOutput> {
-  const v = AdvancedVotingInputSchema.parse(input);
-  const cuples = v.cuples1 + v.cuples2;
-  const estribillos = v.estribillos1 + v.estribillos2;
-  let total: number;
-
-  if (v.groupType === 'Cuarteto') {
-    total = v.presentation * 2 * 4.4 + cuples * 3 * 1.2 + estribillos * 3 * 0.3 + v.popurri * 2 * 2;
-  } else {
-    const chirigota = v.groupType === 'Chirigota';
-    total = v.presentation * 3 * 0.6
-      + (v.pasodobles1 + v.pasodobles2) * 3 * (chirigota ? 1.2 : 2.2)
-      + cuples * 3 * (chirigota ? 1.8 : 0.9)
-      + estribillos * 3 * (chirigota ? 0.4 : 0.3)
-      + v.popurri * 3 * 2;
-  }
-  total += v.tipo * 0.5 + v.impresionGeneral * 0.5;
+  const v = AdvancedVotingInputSchema.parse(input); const c = juryCoefficients[v.groupType];
+  const total = v.presentation * c.presentation + (v.pasodobles1 + v.pasodobles2) * c.pasodobles + (v.cuples1 + v.cuples2) * c.cuples
+    + (v.estribillos1 + v.estribillos2) * c.estribillos + v.popurri * c.popurri + v.tipo * 0.5 + v.impresionGeneral * 0.5;
   return { finalScore: Math.round(total * 100) / 100 };
 }

@@ -33,11 +33,11 @@ test('cross-origin and headerless writes are rejected; invalid input never regis
   assert.equal((await f.register('bad')).status, 400); assert.equal((await f.register('fan@example.test', { password: 'short' })).status, 400); assert.equal((await f.register('fan@example.test', { name: 'A' })).status, 400); assert.equal(f.DB.sqlite.prepare('SELECT COUNT(*) count FROM users').get().count, 0); f.DB.sqlite.close();
 });
 test('votes are authoritative, unique under concurrency, private per user and aggregated publicly', async () => {
-  const f = setup(); const a = await f.register(); const b = await f.register('other@example.test');
+  const f = setup(); const a = await f.register(); const b = await f.register('other@example.test'); f.openVotes();
   const vote = await f.call('/api/votes', 'POST', { performanceId: 'demo-p2', type: 'advanced', score: 9999999, details: { ...details, groupType: 'Cuarteto' } }, a.cookie);
   assert.equal(vote.status, 201); const expected = await advancedVotingWithAutoCalculation({ ...details, groupType: 'Comparsa' }); assert.equal(vote.data.score, expected.finalScore);
   assert.equal((await f.call('/api/votes', 'POST', { performanceId: 'demo-p3', type: 'advanced', details: {} }, a.cookie)).status, 400);
-  const results = await Promise.all([1, 2].map(() => f.call('/api/votes', 'POST', { performanceId: 'demo-p2', type: 'apto', score: 1 }, a.cookie))); assert.deepEqual(results.map(r => r.status).sort(), [201, 409]);
+  const results = await Promise.all([1, 2].map(() => f.call('/api/votes', 'POST', { performanceId: 'demo-p2', type: 'apto', score: 1 }, a.cookie))); assert.deepEqual(results.map(r => r.status).sort(), [200, 201]); assert.equal(f.DB.sqlite.prepare("SELECT COUNT(*) count FROM votes WHERE voting_type='Apto/No Apto'").get().count, 1);
   assert.equal((await f.call('/api/votes', 'POST', { performanceId: 'demo-p2', type: 'apto', score: 0 }, b.cookie)).status, 201);
   assert.equal((await f.call('/api/votes', 'POST', { performanceId: 'aguja_demo-brujula', type: 'aguja', score: 8 }, a.cookie)).status, 201);
   assert.equal((await f.call('/api/votes', 'POST', { performanceId: 'aguja_demo-cola', type: 'aguja', score: 8.5 }, a.cookie)).status, 400);

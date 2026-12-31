@@ -34,6 +34,13 @@ function fakePushService(statusFor = () => 201) {
   globalThis.fetch = async (url, init) => { calls.push({ url: String(url), headers: init.headers, body: new Uint8Array(init.body) }); return new Response(null, { status: statusFor(String(url)) }); };
   return { calls, restore() { globalThis.fetch = original; } };
 }
+// Ensayo aislado del directo: edición no demo, horarios alrededor de «ahora», votación abierta desde el panel del directo.
+function rehearsalCatalog() {
+  const catalog = structuredClone(demoCatalog); catalog.edition = { ...catalog.edition, id: 'ensayo-avisos', demo: false, notice: '' }; const base = Date.now() - 60 * 60000;
+  catalog.sessions.forEach((s, si) => s.performances.forEach((p, i) => { p.actTime = new Date(base + si * 86400000 + i * 40 * 60000).toISOString(); })); return catalog;
+}
+async function live(f, cookie, action, extra = {}) { const current = await f.call('/api/admin/live', 'GET', undefined, cookie); const r = await f.call('/api/admin/live', 'POST', { action, revision: current.data.revision, ...extra }, cookie); assert.equal(r.status, 200, `${action}: ${JSON.stringify(r.data)}`); return r; }
+async function onStage(f, cookie, performances = 2) { await live(f, cookie, 'start_contest', { confirm: 'INICIAR COAC 2027' }); await live(f, cookie, 'start_session', { sessionId: 'demo-sesion-1' }); for (let i = 0; i < performances; i++) await live(f, cookie, 'next'); }
 async function admin(f) { const r = await f.call('/api/auth/register', 'POST', { email: 'admin@example.test', name: 'Administración', password: 'A-long-test-password-52' }, null, { 'oai-authenticated-user-email': 'owner@example.test' }); assert.equal(r.status, 201); return r; }
 
 test('push: cifrado RFC 8291 y firma VAPID verificables', async () => {
@@ -105,7 +112,7 @@ test('push: el fallo oficial publicado genera un único aviso', async () => {
 });
 
 test('seguimiento: solo administración, recuentos, presencia, incidencias, copia y errores', async () => {
-  const f = setup(); const owner = await admin(f); const fan = await f.register();
+  const f = setup(rehearsalCatalog()); const owner = await admin(f); const fan = await f.register(); await onStage(f, owner.cookie);
   assert.equal((await f.call('/api/admin/monitor')).status, 401); assert.equal((await f.call('/api/admin/monitor', 'GET', undefined, fan.cookie)).status, 403);
   assert.equal((await f.call('/api/admin/backup', 'GET', undefined, fan.cookie)).status, 403);
   const details = { presentation: 9, pasodobles1: 8, pasodobles2: 7, cuples1: 6, cuples2: 5, estribillos1: 4, estribillos2: 3, popurri: 9, tipo: 7, impresionGeneral: 3 };
@@ -116,6 +123,7 @@ test('seguimiento: solo administración, recuentos, presencia, incidencias, copi
   const m = await f.call('/api/admin/monitor', 'GET', undefined, owner.cookie); assert.equal(m.status, 200);
   assert.equal(m.data.counts.usersTotal, 2); assert.equal(m.data.counts.votesTotal, 2); assert.equal(m.data.counts.votesDay, 2); assert.equal(m.data.counts.online, 2); assert.equal(m.data.counts.participantsDay, 1);
   assert.deepEqual(m.data.participation.map(p => [p.groupId, p.votes, p.apto, p.advanced]), [['demo-brujula', 2, 1, 1]]);
+  assert.equal(m.data.live.status, 'live'); assert.equal(m.data.live.currentPerformanceId, 'demo-p2'); assert.ok(m.data.log.some(e => e.type === 'live'), 'el registro incluye las acciones del directo');
   assert.equal(m.data.timeline.reduce((s, b) => s + b.votes, 0), 2); assert.equal(m.data.timeline.length, 1, 'votos del mismo cuarto de hora en una sola barra'); assert.equal(m.data.services.database.ok, true); assert.equal(m.data.services.push.configured, false);
   assert.ok(m.data.alerts.some(a => a.title.includes('Avisos push'))); assert.ok(m.data.alerts.some(a => a.title.includes('copia')));
   const created = await f.call('/api/admin/incidents', 'POST', { severity: 'critical', title: 'Se cae la retransmisión', detail: 'Retraso de 20 minutos', sessionId: 'demo-sesion-1' }, owner.cookie); assert.equal(created.status, 201);
@@ -138,4 +146,20 @@ test('seguimiento: la jornada va de 10:00 a 10:00 en hora de Cádiz', () => {
   const j = journeyBounds('2027-01-25'); assert.equal(new Date(j.start).toISOString(), '2027-01-25T09:00:00.000Z'); assert.equal(j.end - j.start, 86400000);
   assert.equal(journeyBounds('', Date.parse('2027-01-26T01:30:00Z')).day, '2027-01-25', 'la madrugada cuenta en la noche anterior');
   const summer = journeyBounds('2027-06-01'); assert.equal(new Date(summer.start).toISOString(), '2027-06-01T08:00:00.000Z');
+});
+
+test('directo → avisos: cada paso del panel del directo encola su aviso una sola vez', async () => {
+  const f = setup(rehearsalCatalog()); Object.assign(f.env, await vapidKeys()); const owner = await admin(f);
+  const b = await browser(); await f.call('/api/push/subscription', 'PUT', { subscription: b.subscription, prefs: { performance_start: true, voting_open: true } });
+  const service = fakePushService();
+  try {
+    await onStage(f, owner.cookie, 1);
+    const keys = f.DB.sqlite.prepare("SELECT dedupe_key FROM notification_log ORDER BY id").all().map(r => r.dedupe_key);
+    for (const key of ['ensayo-avisos:contest_start', 'ensayo-avisos:session:demo-sesion-1', 'ensayo-avisos:performance_start:demo-p1']) assert.ok(keys.includes(key), `falta ${key} en ${keys}`);
+    assert.equal(new Set(keys).size, keys.length);
+    for (let i = 0; i < 10; i++) await pump(f.DB, f.env);
+    const titles = []; for (const call of service.calls) titles.push((await b.decrypt(call.body)).title);
+    assert.ok(titles.some(t => t.startsWith('Ahora en escena')), titles.join(' | ')); assert.equal(new Set(titles).size, titles.length, 'sin avisos repetidos');
+  } finally { service.restore(); }
+  f.DB.sqlite.close();
 });

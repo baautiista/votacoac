@@ -29,6 +29,13 @@
       "when": 1798729833323,
       "tag": "0003_push_monitoring",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1798729580495,
+      "tag": "0004_live_control",
+      "breakpoints": true
     }
   ]
 }
