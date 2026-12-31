@@ -1,0 +1,666 @@
+[
+  {
+    "vus": 1000,
+    "client": {
+      "elapsedSeconds": 121.7,
+      "status": {
+        "200": 25308,
+        "201": 501
+      },
+      "networkErrors": 0,
+      "routes": {
+        "GET /": {
+          "count": 1000,
+          "perSecond": 8.2,
+          "p50": 2.1,
+          "p95": 4.6,
+          "p99": 7.9,
+          "max": 19.8
+        },
+        "GET /api/state": {
+          "count": 2639,
+          "perSecond": 21.7,
+          "p50": 3.2,
+          "p95": 5.8,
+          "p99": 9,
+          "max": 26
+        },
+        "GET /api/live": {
+          "count": 21628,
+          "perSecond": 177.7,
+          "p50": 1,
+          "p95": 2,
+          "p99": 4.6,
+          "max": 25.3
+        },
+        "POST /api/votes apto": {
+          "count": 441,
+          "perSecond": 3.6,
+          "p50": 2.7,
+          "p95": 5.1,
+          "p99": 8.6,
+          "max": 15.3
+        },
+        "POST /api/votes advanced": {
+          "count": 101,
+          "perSecond": 0.8,
+          "p50": 2.7,
+          "p95": 4.1,
+          "p99": 5.1,
+          "max": 5.4
+        }
+      }
+    },
+    "server": {
+      "workers": 3,
+      "elapsedSeconds": 121.706,
+      "requests": 25809,
+      "byStatus": {
+        "200": 25308,
+        "201": 501
+      },
+      "routes": {
+        "GET /": {
+          "count": 1000,
+          "maxMs": 12.5,
+          "avgMs": 0.87
+        },
+        "GET /api/state": {
+          "count": 2639,
+          "maxMs": 19.5,
+          "avgMs": 2.19
+        },
+        "GET /api/live": {
+          "count": 21628,
+          "maxMs": 7.1,
+          "avgMs": 0.41
+        },
+        "POST /api/votes": {
+          "count": 542,
+          "maxMs": 8.6,
+          "avgMs": 1.98
+        }
+      },
+      "db": {
+        "queries": 26189,
+        "errors": 0,
+        "busyMs": 1487,
+        "utilisation": 0.012,
+        "queriesPerSecond": 215.2,
+        "top": [
+          {
+            "sql": "SELECT u.* FROM auth_sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires_at>? LIMIT 1",
+            "count": 2428,
+            "totalMs": 454
+          },
+          {
+            "sql": "INSERT INTO votes(id,user_id,edition_id,performance_id,group_id,group_name,category,voting_type,score,apto,details,creat",
+            "count": 542,
+            "totalMs": 160
+          },
+          {
+            "sql": "SELECT v.group_id,v.group_name,v.category,v.voting_type,AVG(CASE WHEN v.voting_type='Apto/No Apto' THEN v.apto*100 ELSE ",
+            "count": 408,
+            "totalMs": 153
+          },
+          {
+            "sql": "SELECT * FROM votes WHERE user_id=? AND edition_id=? ORDER BY created_at DESC",
+            "count": 1886,
+            "totalMs": 149
+          },
+          {
+            "sql": "SELECT v.performance_id,v.group_id,v.voting_type,AVG(CASE WHEN v.voting_type='Apto/No Apto' THEN v.apto*100 ELSE v.score",
+            "count": 416,
+            "totalMs": 123
+          },
+          {
+            "sql": "SELECT COUNT(*) AS votes,COUNT(DISTINCT v.user_id) AS participants FROM votes v LEFT JOIN account_moderation m ON m.user",
+            "count": 408,
+            "totalMs": 98
+          },
+          {
+            "sql": "SELECT config,revision FROM module_settings WHERE edition_id=?",
+            "count": 2639,
+            "totalMs": 77
+          },
+          {
+            "sql": "INSERT INTO rate_limits(key,attempts,resets_at) VALUES(?,1,?) ON CONFLICT(key) DO UPDATE SET attempts=CASE WHEN resets_a",
+            "count": 542,
+            "totalMs": 57
+          },
+          {
+            "sql": "SELECT phase,category,source,published_at FROM result_publications WHERE edition_id=?",
+            "count": 2639,
+            "totalMs": 33
+          },
+          {
+            "sql": "SELECT value FROM settings WHERE key='catalog'",
+            "count": 47,
+            "totalMs": 23
+          },
+          {
+            "sql": "SELECT state,revision,updated_at FROM live_state WHERE edition_id=?",
+            "count": 481,
+            "totalMs": 18
+          },
+          {
+            "sql": "SELECT performance_id,opened_at,closes_at,closed_at FROM vote_windows WHERE edition_id=? AND performance_id IN (?)",
+            "count": 403,
+            "totalMs": 14
+          }
+        ]
+      },
+      "eventLoop": {
+        "p99ms": 11.9,
+        "maxMs": 28
+      },
+      "memoryMB": 303
+    },
+    "integrity": {
+      "storedVotes": 501,
+      "fansAccepted": 501,
+      "duplicatesInDb": 0,
+      "lostVotes": 0,
+      "doubleAccepted": 0,
+      "unexplainedRows": 0
+    }
+  },
+  {
+    "vus": 2500,
+    "client": {
+      "elapsedSeconds": 121.7,
+      "status": {
+        "200": 63376,
+        "201": 1280
+      },
+      "networkErrors": 0,
+      "routes": {
+        "GET /": {
+          "count": 2500,
+          "perSecond": 20.5,
+          "p50": 1.2,
+          "p95": 3.8,
+          "p99": 11.1,
+          "max": 34.7
+        },
+        "GET /api/state": {
+          "count": 6650,
+          "perSecond": 54.6,
+          "p50": 2.7,
+          "p95": 7.5,
+          "p99": 12.5,
+          "max": 56.8
+        },
+        "GET /api/live": {
+          "count": 54111,
+          "perSecond": 444.6,
+          "p50": 0.9,
+          "p95": 2,
+          "p99": 6.3,
+          "max": 35.9
+        },
+        "POST /api/votes apto": {
+          "count": 1141,
+          "perSecond": 9.4,
+          "p50": 2.6,
+          "p95": 5.2,
+          "p99": 9.2,
+          "max": 19.3
+        },
+        "POST /api/votes advanced": {
+          "count": 254,
+          "perSecond": 2.1,
+          "p50": 2.6,
+          "p95": 5.1,
+          "p99": 8.6,
+          "max": 9.5
+        }
+      }
+    },
+    "server": {
+      "workers": 3,
+      "elapsedSeconds": 121.695,
+      "requests": 64656,
+      "byStatus": {
+        "200": 63376,
+        "201": 1280
+      },
+      "routes": {
+        "GET /": {
+          "count": 2500,
+          "maxMs": 6.4,
+          "avgMs": 0.46
+        },
+        "GET /api/state": {
+          "count": 6650,
+          "maxMs": 13.1,
+          "avgMs": 2.3
+        },
+        "GET /api/live": {
+          "count": 54111,
+          "maxMs": 9.8,
+          "avgMs": 0.31
+        },
+        "POST /api/votes": {
+          "count": 1395,
+          "maxMs": 12.1,
+          "avgMs": 1.89
+        }
+      },
+      "db": {
+        "queries": 65836,
+        "errors": 0,
+        "busyMs": 6128,
+        "utilisation": 0.05,
+        "queriesPerSecond": 541,
+        "top": [
+          {
+            "sql": "SELECT v.group_id,v.group_name,v.category,v.voting_type,AVG(CASE WHEN v.voting_type='Apto/No Apto' THEN v.apto*100 ELSE ",
+            "count": 1001,
+            "totalMs": 1257
+          },
+          {
+            "sql": "SELECT u.* FROM auth_sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires_at>? LIMIT 1",
+            "count": 6175,
+            "totalMs": 1078
+          },
+          {
+            "sql": "SELECT v.performance_id,v.group_id,v.voting_type,AVG(CASE WHEN v.voting_type='Apto/No Apto' THEN v.apto*100 ELSE v.score",
+            "count": 1010,
+            "totalMs": 1031
+          },
+          {
+            "sql": "SELECT COUNT(*) AS votes,COUNT(DISTINCT v.user_id) AS participants FROM votes v LEFT JOIN account_moderation m ON m.user",
+            "count": 1001,
+            "totalMs": 1022
+          },
+          {
+            "sql": "INSERT INTO votes(id,user_id,edition_id,performance_id,group_id,group_name,category,voting_type,score,apto,details,creat",
+            "count": 1395,
+            "totalMs": 461
+          },
+          {
+            "sql": "SELECT * FROM votes WHERE user_id=? AND edition_id=? ORDER BY created_at DESC",
+            "count": 4780,
+            "totalMs": 420
+          },
+          {
+            "sql": "SELECT config,revision FROM module_settings WHERE edition_id=?",
+            "count": 6650,
+            "totalMs": 180
+          },
+          {
+            "sql": "INSERT INTO rate_limits(key,attempts,resets_at) VALUES(?,1,?) ON CONFLICT(key) DO UPDATE SET attempts=CASE WHEN resets_a",
+            "count": 1395,
+            "totalMs": 178
+          },
+          {
+            "sql": "SELECT performance_id,opened_at,closes_at,closed_at FROM vote_windows WHERE edition_id=?",
+            "count": 1408,
+            "totalMs": 97
+          },
+          {
+            "sql": "SELECT phase,category,source,published_at FROM result_publications WHERE edition_id=?",
+            "count": 6650,
+            "totalMs": 79
+          },
+          {
+            "sql": "SELECT COALESCE(SUM(points),0) points,COALESCE(SUM(hits),0) hits,COALESCE(SUM(exact_hits),0) exact_hits,COUNT(*) partici",
+            "count": 2627,
+            "totalMs": 27
+          },
+          {
+            "sql": "SELECT state,revision,updated_at FROM live_state WHERE edition_id=?",
+            "count": 810,
+            "totalMs": 25
+          }
+        ]
+      },
+      "eventLoop": {
+        "p99ms": 13.6,
+        "maxMs": 21.6
+      },
+      "memoryMB": 349
+    },
+    "integrity": {
+      "storedVotes": 1280,
+      "fansAccepted": 1280,
+      "duplicatesInDb": 0,
+      "lostVotes": 0,
+      "doubleAccepted": 0,
+      "unexplainedRows": 0
+    }
+  },
+  {
+    "vus": 5000,
+    "client": {
+      "elapsedSeconds": 121.7,
+      "status": {
+        "200": 126540,
+        "201": 2483
+      },
+      "networkErrors": 0,
+      "routes": {
+        "GET /": {
+          "count": 5000,
+          "perSecond": 41.1,
+          "p50": 2.6,
+          "p95": 16.5,
+          "p99": 29.6,
+          "max": 48.8
+        },
+        "GET /api/state": {
+          "count": 13222,
+          "perSecond": 108.6,
+          "p50": 3.6,
+          "p95": 18.4,
+          "p99": 28.5,
+          "max": 65.6
+        },
+        "GET /api/live": {
+          "count": 108117,
+          "perSecond": 888.3,
+          "p50": 1.1,
+          "p95": 7.3,
+          "p99": 16.8,
+          "max": 54.4
+        },
+        "POST /api/votes apto": {
+          "count": 2196,
+          "perSecond": 18,
+          "p50": 3,
+          "p95": 12.6,
+          "p99": 22.2,
+          "max": 41.7
+        },
+        "POST /api/votes advanced": {
+          "count": 488,
+          "perSecond": 4,
+          "p50": 3.1,
+          "p95": 12.5,
+          "p99": 26.2,
+          "max": 63.5
+        }
+      }
+    },
+    "server": {
+      "workers": 3,
+      "elapsedSeconds": 121.711,
+      "requests": 129023,
+      "byStatus": {
+        "200": 126540,
+        "201": 2483
+      },
+      "routes": {
+        "GET /": {
+          "count": 5000,
+          "maxMs": 6,
+          "avgMs": 0.47
+        },
+        "GET /api/state": {
+          "count": 13222,
+          "maxMs": 37.5,
+          "avgMs": 3.57
+        },
+        "GET /api/live": {
+          "count": 108117,
+          "maxMs": 15.4,
+          "avgMs": 0.27
+        },
+        "POST /api/votes": {
+          "count": 2684,
+          "maxMs": 38.6,
+          "avgMs": 2.29
+        }
+      },
+      "db": {
+        "queries": 129726,
+        "errors": 0,
+        "busyMs": 24994,
+        "utilisation": 0.205,
+        "queriesPerSecond": 1065.9,
+        "top": [
+          {
+            "sql": "SELECT v.group_id,v.group_name,v.category,v.voting_type,AVG(CASE WHEN v.voting_type='Apto/No Apto' THEN v.apto*100 ELSE ",
+            "count": 1962,
+            "totalMs": 7035
+          },
+          {
+            "sql": "SELECT v.performance_id,v.group_id,v.voting_type,AVG(CASE WHEN v.voting_type='Apto/No Apto' THEN v.apto*100 ELSE v.score",
+            "count": 1970,
+            "totalMs": 6058
+          },
+          {
+            "sql": "SELECT COUNT(*) AS votes,COUNT(DISTINCT v.user_id) AS participants FROM votes v LEFT JOIN account_moderation m ON m.user",
+            "count": 1962,
+            "totalMs": 5945
+          },
+          {
+            "sql": "SELECT u.* FROM auth_sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires_at>? LIMIT 1",
+            "count": 12177,
+            "totalMs": 2256
+          },
+          {
+            "sql": "INSERT INTO votes(id,user_id,edition_id,performance_id,group_id,group_name,category,voting_type,score,apto,details,creat",
+            "count": 2684,
+            "totalMs": 961
+          },
+          {
+            "sql": "SELECT * FROM votes WHERE user_id=? AND edition_id=? ORDER BY created_at DESC",
+            "count": 9493,
+            "totalMs": 960
+          },
+          {
+            "sql": "SELECT config,revision FROM module_settings WHERE edition_id=?",
+            "count": 13222,
+            "totalMs": 405
+          },
+          {
+            "sql": "INSERT INTO rate_limits(key,attempts,resets_at) VALUES(?,1,?) ON CONFLICT(key) DO UPDATE SET attempts=CASE WHEN resets_a",
+            "count": 2684,
+            "totalMs": 347
+          },
+          {
+            "sql": "SELECT performance_id,opened_at,closes_at,closed_at FROM vote_windows WHERE edition_id=?",
+            "count": 2621,
+            "totalMs": 189
+          },
+          {
+            "sql": "SELECT phase,category,source,published_at FROM result_publications WHERE edition_id=?",
+            "count": 13222,
+            "totalMs": 161
+          },
+          {
+            "sql": "SELECT COALESCE(SUM(points),0) points,COALESCE(SUM(hits),0) hits,COALESCE(SUM(exact_hits),0) exact_hits,COUNT(*) partici",
+            "count": 9493,
+            "totalMs": 106
+          },
+          {
+            "sql": "SELECT performance_id,opened_at,closes_at,closed_at FROM vote_windows WHERE edition_id=? AND performance_id IN (?)",
+            "count": 2078,
+            "totalMs": 101
+          }
+        ]
+      },
+      "eventLoop": {
+        "p99ms": 22.3,
+        "maxMs": 54.4
+      },
+      "memoryMB": 391
+    },
+    "integrity": {
+      "storedVotes": 2483,
+      "fansAccepted": 2483,
+      "duplicatesInDb": 0,
+      "lostVotes": 0,
+      "doubleAccepted": 0,
+      "unexplainedRows": 0
+    }
+  },
+  {
+    "vus": 10000,
+    "client": {
+      "elapsedSeconds": 127,
+      "status": {
+        "200": 149824,
+        "201": 4985
+      },
+      "networkErrors": 0,
+      "routes": {
+        "GET /": {
+          "count": 10000,
+          "perSecond": 78.7,
+          "p50": 2112.7,
+          "p95": 5866.9,
+          "p99": 6550.4,
+          "max": 6721
+        },
+        "GET /api/state": {
+          "count": 25201,
+          "perSecond": 198.4,
+          "p50": 5290.7,
+          "p95": 7468.9,
+          "p99": 8413.3,
+          "max": 8743.7
+        },
+        "GET /api/live": {
+          "count": 114222,
+          "perSecond": 899.3,
+          "p50": 5806.9,
+          "p95": 7248.1,
+          "p99": 7685.1,
+          "max": 8746.3
+        },
+        "POST /api/votes apto": {
+          "count": 4393,
+          "perSecond": 34.6,
+          "p50": 7177.4,
+          "p95": 8139.8,
+          "p99": 8370.4,
+          "max": 8482.3
+        },
+        "POST /api/votes advanced": {
+          "count": 993,
+          "perSecond": 7.8,
+          "p50": 7185.7,
+          "p95": 8137.7,
+          "p99": 8360.7,
+          "max": 8462.2
+        }
+      }
+    },
+    "server": {
+      "workers": 3,
+      "elapsedSeconds": 127.007,
+      "requests": 154809,
+      "byStatus": {
+        "200": 149824,
+        "201": 4985
+      },
+      "routes": {
+        "GET /": {
+          "count": 10000,
+          "maxMs": 15.4,
+          "avgMs": 0.48
+        },
+        "GET /api/state": {
+          "count": 25201,
+          "maxMs": 721.3,
+          "avgMs": 162.96
+        },
+        "GET /api/live": {
+          "count": 114222,
+          "maxMs": 17.4,
+          "avgMs": 0.16
+        },
+        "POST /api/votes": {
+          "count": 5386,
+          "maxMs": 916.9,
+          "avgMs": 447.21
+        }
+      },
+      "db": {
+        "queries": 228891,
+        "errors": 0,
+        "busyMs": 14726,
+        "utilisation": 0.116,
+        "queriesPerSecond": 1802.2,
+        "top": [
+          {
+            "sql": "SELECT u.* FROM auth_sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires_at>? LIMIT 1",
+            "count": 23506,
+            "totalMs": 2834
+          },
+          {
+            "sql": "INSERT INTO votes(id,user_id,edition_id,performance_id,group_id,group_name,category,voting_type,score,apto,details,creat",
+            "count": 5386,
+            "totalMs": 2000
+          },
+          {
+            "sql": "SELECT v.group_id,v.group_name,v.category,v.voting_type,AVG(CASE WHEN v.voting_type='Apto/No Apto' THEN v.apto*100 ELSE ",
+            "count": 211,
+            "totalMs": 1889
+          },
+          {
+            "sql": "SELECT v.performance_id,v.group_id,v.voting_type,AVG(CASE WHEN v.voting_type='Apto/No Apto' THEN v.apto*100 ELSE v.score",
+            "count": 221,
+            "totalMs": 1727
+          },
+          {
+            "sql": "SELECT COUNT(*) AS votes,COUNT(DISTINCT v.user_id) AS participants FROM votes v LEFT JOIN account_moderation m ON m.user",
+            "count": 211,
+            "totalMs": 1649
+          },
+          {
+            "sql": "SELECT * FROM votes WHERE user_id=? AND edition_id=? ORDER BY created_at DESC",
+            "count": 18120,
+            "totalMs": 1596
+          },
+          {
+            "sql": "INSERT INTO rate_limits(key,attempts,resets_at) VALUES(?,1,?) ON CONFLICT(key) DO UPDATE SET attempts=CASE WHEN resets_a",
+            "count": 5386,
+            "totalMs": 1020
+          },
+          {
+            "sql": "SELECT performance_id,opened_at,closes_at,closed_at FROM vote_windows WHERE edition_id=? AND performance_id IN (?)",
+            "count": 5386,
+            "totalMs": 612
+          },
+          {
+            "sql": "SELECT config,revision FROM module_settings WHERE edition_id=?",
+            "count": 25201,
+            "totalMs": 598
+          },
+          {
+            "sql": "SELECT phase,category,source,published_at FROM result_publications WHERE edition_id=?",
+            "count": 25201,
+            "totalMs": 246
+          },
+          {
+            "sql": "SELECT COALESCE(SUM(points),0) points,COALESCE(SUM(hits),0) hits,COALESCE(SUM(exact_hits),0) exact_hits,COUNT(*) partici",
+            "count": 18120,
+            "totalMs": 134
+          },
+          {
+            "sql": "SELECT json_extract(state,'$.contestStartedAt') AS started FROM live_state WHERE edition_id=?",
+            "count": 5386,
+            "totalMs": 96
+          }
+        ]
+      },
+      "eventLoop": {
+        "p99ms": 81.3,
+        "maxMs": 1467
+      },
+      "memoryMB": 578
+    },
+    "integrity": {
+      "storedVotes": 4985,
+      "fansAccepted": 4985,
+      "duplicatesInDb": 0,
+      "lostVotes": 0,
+      "doubleAccepted": 0,
+      "unexplainedRows": 0
+    }
+  }
+]
