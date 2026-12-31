@@ -110,7 +110,7 @@ export function trafficLight(metric, category, thresholds) {
   const source = (metric?.advanced?.count || 0) >= thresholds.minVotes ? 'advanced' : (metric?.apto?.count || 0) >= thresholds.minVotes ? 'apto' : null;
   const count = source ? metric[source].count : Math.max(metric?.advanced?.count || 0, metric?.apto?.count || 0);
   if (!source) return { level: 'insufficient', label: 'Muestra insuficiente', count, minimum: thresholds.minVotes, value: null };
-  const value = source === 'apto' ? metric.apto.average : metric.advanced.average / (category === 'Cuarteto' ? 224 : 288) * 100;
+  const value = source === 'apto' ? metric.apto.average : metric.advanced.average;
   const level = value >= thresholds.excellent ? 'excellent' : value >= thresholds.good ? 'good' : value >= thresholds.regular ? 'regular' : 'bad';
   return { level, label: { excellent: 'Excelente', good: 'Buena', regular: 'Regular', bad: 'Mala' }[level], value: Math.round(value * 10) / 10, count, minimum: thresholds.minVotes, source };
 }

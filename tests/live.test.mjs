@@ -52,7 +52,7 @@ test('a full night: session, stage changes, votes, corrections, grace close, bre
   assert.ok(burst.every(x => x.status === 200 || x.status === 201)); assert.equal(f.DB.sqlite.prepare("SELECT COUNT(*) n FROM votes WHERE performance_id='demo-p1' AND voting_type='Apto/No Apto'").get().n, 2);
   // Jurado: límites validados en servidor y la puntuación la calcula el servidor.
   assert.equal((await f.call('/api/votes', 'POST', { performanceId: 'demo-p1', type: 'advanced', details: { ...full, tipo: 9 } }, fan.cookie)).status, 400);
-  const jury = await f.call('/api/votes', 'POST', { performanceId: 'demo-p1', type: 'advanced', score: 1, details: full }, fan.cookie); assert.equal(jury.status, 201); assert.ok(jury.data.score > 100);
+  const jury = await f.call('/api/votes', 'POST', { performanceId: 'demo-p1', type: 'advanced', score: 1, details: full }, fan.cookie); assert.equal(jury.status, 201); assert.equal(jury.data.score, 100);
   assert.equal((await f.call('/api/votes', 'POST', { performanceId: 'demo-p1', type: 'advanced', details: { ...full, popurri: 2 } }, fan.cookie)).status, 200);
   assert.equal(f.DB.sqlite.prepare("SELECT COUNT(*) n FROM votes WHERE user_id=? AND performance_id='demo-p1'").get(fan.data.user.id).n, 2);
   // La siguiente aún no actúa: no se puede votar.
@@ -107,4 +107,13 @@ test('automation only suggests schedule changes and never moves the stage by its
   r = await control(f, owner.cookie, 'automation', { enabled: false }); assert.deepEqual(r.data.suggestions, []);
   r = await control(f, owner.cookie, 'next'); assert.equal(r.data.view.current.vote.open, false);
   f.DB.sqlite.close();
+});
+
+test('jury scoring follows the official weights: 100 points maximum in every category', async () => {
+  const { advancedVotingWithAutoCalculation } = await import('../src/ai/flows/advanced-voting-auto-calculation.ts');
+  for (const groupType of ['Coro', 'Comparsa', 'Chirigota', 'Cuarteto']) assert.equal((await advancedVotingWithAutoCalculation({ ...full, groupType })).finalScore, 100, groupType);
+  const zero = Object.fromEntries(Object.keys(full).map(k => [k, 0]));
+  assert.equal((await advancedVotingWithAutoCalculation({ ...zero, groupType: 'Chirigota', cuples1: 10 })).finalScore, 18);
+  assert.equal((await advancedVotingWithAutoCalculation({ ...zero, groupType: 'Comparsa', pasodobles1: 10 })).finalScore, 22);
+  assert.equal((await advancedVotingWithAutoCalculation({ ...zero, groupType: 'Cuarteto', presentation: 10, pasodobles1: 10 })).finalScore, 44);
 });

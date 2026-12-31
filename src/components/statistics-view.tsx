@@ -36,7 +36,7 @@ function StatsContent({ mode }: { mode: 'comparador' | 'evolucion' }) {
     {mode === 'comparador' && <section className="chart-panel"><div className="panel-heading"><h2>Historial de enfrentamientos por fase</h2></div>{resource.data?.headToHead.length ? <div className="comparison-during">{resource.data.headToHead.map(row => <div key={row.phase}><strong>{phaseLabels[row.phase]}</strong><span>{row.a.toFixed(2)} / {row.b.toFixed(2)} puntos{row.winner ? ` · Mayor media: ${groups.find(g => g.id === row.winner)?.name}` : ' · Empate'}</span></div>)}</div> : <p className="chart-empty">Los enfrentamientos requieren la misma modalidad y valoraciones de ambas agrupaciones en una misma fase.</p>}</section>}
   </>;
 }
-const maxOf = (g: GroupInsight) => g.group.category === 'Cuarteto' ? 224 : 288;
+const maxOf = (_g: GroupInsight) => 100;
 function FaceOff({ a, b }: { a: GroupInsight; b: GroupInsight }) {
   const norm = (g: GroupInsight) => g.average === null ? null : g.average / maxOf(g) * 100;
   const rows: { label: string; a: number | null; b: number | null; fmt: (v: number) => string; lower?: boolean }[] = [
