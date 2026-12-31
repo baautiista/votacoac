@@ -129,6 +129,10 @@ em.serif,.serif { font-family:var(--font-display); font-style:normal; font-weigh
 /* ---------- Directo: panel azul de la marca ---------- */
 .live-stage.is-live { background:linear-gradient(160deg,var(--blue) 0%,var(--blue-deep) 100%); }
 
+/* Botón principal del panel del directo */
+.live-primary { color:#fff; box-shadow:0 16px 36px -12px rgba(31,99,214,.7); }
+.live-primary:not(:disabled):hover { background:var(--blue-deep); }
+
 /* ---------- Portada ---------- */
 .home-hero { color:#fff; }
 .hero-copy h1 { color:#fff; letter-spacing:-.035em; line-height:.98; }
@@ -162,6 +166,8 @@ em.serif,.serif { font-family:var(--font-display); font-style:normal; font-weigh
   .site-header .header-login>span,.site-header .menu-trigger>span { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
   .site-header .header-login,.site-header .menu-trigger { min-width:44px; min-height:44px; padding:10px; justify-content:center; }
   .site-header .header-actions { gap:0; }
+  .site-header .account-trigger { padding:2px; border:0; }
+  .site-header .avatar { width:36px; height:36px; }
   .page-intro { padding:22px 0 4px!important; }
   .page-intro h1 { font-size:clamp(30px,9vw,40px); }
 }
