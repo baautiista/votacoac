@@ -4,6 +4,7 @@ import { sha256, token } from './crypto.mjs';
 import { CATEGORIES, PHASES, FORECAST_PHASES, rows, getConfig, audit, event, ensureProfile, windowState, forecastWindow, validateConfig, scoreStatements, badges, ranking, performanceMetrics, trafficLight, recordMetrics, supportSnapshot } from './competition-core.mjs';
 import reviewRows from '../src/lib/catalogue-review.json' with { type: 'json' };
 import legacyCatalog from '../src/lib/demo-catalog.json' with { type: 'json' };
+import { popularRankings } from './rankings.mjs';
 import { topFiveOverview, handlePersonalBingo, handleBingoReviews } from './personal-games.mjs';
 
 export async function getCompetitionState(db, catalog, user) {
@@ -41,12 +42,12 @@ async function integration(request, env, ctx, catalog) {
   const key = await db.prepare('SELECT id,last_used_at FROM integration_keys WHERE token_hash=? AND revoked_at IS NULL').bind(await sha256(auth.slice(7))).first();
   if (!key) fail(401, 'Clave de integración no válida o revocada.');
   if (!key.last_used_at || Date.now() - key.last_used_at > 300000) await db.prepare('UPDATE integration_keys SET last_used_at=? WHERE id=?').bind(Date.now(), key.id).run();
-  const base = '/api/integration/v1'; const { config } = await getConfig(db, catalog.edition.id);
-  if (url.pathname === base + '/manifest') return json({ version: '1.0', provider: 'VotaCOAC', mode: 'read-only', edition: catalog.edition, identifiers: 'group.id and performance.id are stable within their source edition', endpoints: { snapshot: base + '/snapshot', changes: base + '/changes' }, privacy: 'Only contest data and aggregate popularity are exported. No individual votes, accounts or emails.', fantasy: { budget: config.fantasy.budget, roster: config.fantasy.roster, prices: config.fantasy.prices } });
+  const base = '/api/integration/v1';
+  if (url.pathname === base + '/manifest') return json({ version: '1.0', provider: 'VotaCOAC', mode: 'read-only', edition: catalog.edition, identifiers: 'group.id and performance.id are stable within their source edition', endpoints: { snapshot: base + '/snapshot', changes: base + '/changes' }, privacy: 'Only contest data and aggregate popularity are exported. No individual votes, accounts or emails.' });
   if (url.pathname === base + '/snapshot') {
     const high = await db.prepare('SELECT COALESCE(MAX(id),0) cursor FROM integration_events WHERE edition_id=?').bind(catalog.edition.id).first();
     const [official, metrics] = await Promise.all([officialList(db, catalog.edition.id), performanceMetrics(db, catalog)]);
-    return json({ version: '1.0', cursor: high.cursor, generatedAt: new Date().toISOString(), edition: catalog.edition, groups: catalog.groups, sessions: catalog.sessions, phases: PHASES, officialResults: official, popular: metrics, fantasy: { budget: config.fantasy.budget, roster: config.fantasy.roster, prices: config.fantasy.prices } });
+    return json({ version: '1.0', cursor: high.cursor, generatedAt: new Date().toISOString(), edition: catalog.edition, groups: catalog.groups, sessions: catalog.sessions, phases: PHASES, officialResults: official, popular: metrics });
   }
   if (url.pathname === base + '/changes') {
     const after = Number(url.searchParams.get('after') || 0), limit = Math.min(100, Math.max(1, Number(url.searchParams.get('limit') || 50)));
@@ -64,6 +65,10 @@ export async function handleCompetition(request, env, ctx) {
   const { config, revision } = await getConfig(db, editionId);
   const userWrite = async (scope = 'competition', maximum = 60) => { const user = await ctx.requireUser(request, db); await ctx.throttle(db, request, scope, user.id, maximum, 60000); return user; };
   if (path === '/api/competition/overview' && method === 'GET') return json(await getCompetitionState(db, catalog, await ctx.getUser(request, db)));
+  if (path === '/api/competition/rankings' && method === 'GET') {
+    const query = Object.fromEntries(['type', 'category', 'phase', 'session'].map(k => [k, url.searchParams.get(k) || '']));
+    return json(await popularRankings(db, catalog, config, query, await ctx.getUser(request, db)));
+  }
   if (path === '/api/competition/top-five' && method === 'GET') {
     requireModule(config, 'predictions');
     return json(await topFiveOverview(db, catalog, config, await ctx.getUser(request, db)));
@@ -121,7 +126,8 @@ export async function handleCompetition(request, env, ctx) {
     const user = await ctx.requireUser(request, db);
     const forecasts = await rows(db.prepare('SELECT f.phase,f.edition_id,s.points,s.hits,s.exact_hits,f.selection,f.updated_at FROM phase_forecasts f LEFT JOIN forecast_scores s ON s.user_id=f.user_id AND s.edition_id=f.edition_id AND s.phase=f.phase WHERE f.user_id=? ORDER BY f.updated_at DESC LIMIT 100').bind(user.id));
     const votes = await rows(db.prepare('SELECT edition_id,group_name,category,voting_type,score,apto,created_at FROM votes WHERE user_id=? ORDER BY created_at DESC LIMIT 300').bind(user.id));
-    return json({ forecasts: forecasts.map(f => ({ ...f, selection: JSON.parse(f.selection) })), votes });
+    const published = new Set((await rows(db.prepare('SELECT DISTINCT p.edition_id,p.phase FROM result_publications p WHERE p.edition_id IN (SELECT DISTINCT edition_id FROM phase_forecasts WHERE user_id=?)').bind(user.id))).map(p => p.edition_id + ':' + p.phase));
+    return json({ forecasts: forecasts.map(f => { const selection = JSON.parse(f.selection); const picks = Object.values(selection).reduce((sum, list) => sum + (Array.isArray(list) ? list.length : 0), 0); const resolved = published.has(f.edition_id + ':' + f.phase); return { ...f, selection, picks, resolved, accuracy: resolved && picks ? Math.round((f.hits || 0) / picks * 1000) / 10 : null }; }), votes });
   }
   if (path === '/api/competition/leagues' && method === 'GET') {
     requireModule(config, 'league'); const user = await ctx.requireUser(request, db);
@@ -176,7 +182,7 @@ export async function handleCompetition(request, env, ctx) {
     if (path === '/api/admin/modules' && method === 'GET') return json({ config, revision, review: reviewRows.filter(row => catalog.groups.some(g => g.id === row.groupId)), officialResults: await officialList(db, editionId), publications: await rows(db.prepare('SELECT phase,category,source,published_at FROM result_publications WHERE edition_id=?').bind(editionId)), audit: await rows(db.prepare('SELECT id,action,entity,reason,created_at FROM admin_audit ORDER BY created_at DESC LIMIT 50')), integrationKeys: await rows(db.prepare('SELECT id,label,created_at,last_used_at,revoked_at FROM integration_keys ORDER BY created_at DESC LIMIT 30')) });
     if (path === '/api/admin/modules' && method === 'PUT') {
       const input = await bodyOf(request); const next = validateConfig(input.config, catalog); const reason = clean(input.reason, 240, 'el motivo del cambio', 5); if (input.expectedRevision !== revision) fail(409, 'La configuración ha cambiado en otra sesión. Recarga antes de guardar.');
-      const statements = [db.prepare('INSERT INTO module_settings(edition_id,config,revision,updated_at) VALUES(?,?,1,?) ON CONFLICT(edition_id) DO UPDATE SET config=excluded.config,revision=module_settings.revision+1,updated_at=excluded.updated_at').bind(editionId, JSON.stringify(next), Date.now()), audit(db, admin, 'modules.update', editionId, config, next, reason), event(db, editionId, 'rules.updated', editionId, { points: next.points, fantasy: { budget: next.fantasy.budget, roster: next.fantasy.roster, prices: next.fantasy.prices }, forecasts: next.forecasts })];
+      const statements = [db.prepare('INSERT INTO module_settings(edition_id,config,revision,updated_at) VALUES(?,?,1,?) ON CONFLICT(edition_id) DO UPDATE SET config=excluded.config,revision=module_settings.revision+1,updated_at=excluded.updated_at').bind(editionId, JSON.stringify(next), Date.now()), audit(db, admin, 'modules.update', editionId, config, next, reason), event(db, editionId, 'rules.updated', editionId, { points: next.points, rankings: next.rankings, forecasts: next.forecasts })];
       if (JSON.stringify(config.points) !== JSON.stringify(next.points)) statements.push(...scoreStatements(db, editionId, next.points));
       await db.batch(statements); return json({ ok: true, revision: revision + 1, config: next });
     }

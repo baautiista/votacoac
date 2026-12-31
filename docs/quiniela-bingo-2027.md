@@ -18,7 +18,7 @@ Los cartones antiguos de veinticinco casillas conservan sus textos y progreso y 
 
 ## Fantasy COAC
 
-La página pública presenta únicamente «Próximamente». No enlaza una aplicación externa ni anuncia una conexión activa. Se conservan los preparativos de la API para una integración futura.
+Retirado de VotaCOAC por decisión del propietario (31/12/2026).
 
 ## Rutas
 

@@ -1,15 +1,18 @@
 import { publicCached, invalidatePublic } from './public-cache.mjs';
 import defaults from '../src/lib/competition-defaults.json' with { type: 'json' };
 import { fail, clean, idOf } from './http.mjs';
+import { validateRankingSettings } from './rankings.mjs';
 export const CATEGORIES = ['Coro', 'Comparsa', 'Chirigota', 'Cuarteto'];
 export const PHASES = ['preliminares', 'cuartos', 'semifinales', 'final'];
 export const STAGES = ['antes', 'durante'];
-export const FORECAST_PHASES = ['top5', 'semifinales', 'final', 'ganador'];
+export const FORECAST_PHASES = ['top5', 'cuartos', 'semifinales', 'final', 'ganador'];
 export const rows = async statement => (await statement.all()).results;
 export async function getConfig(db, editionId) {
   const saved = await db.prepare('SELECT config,revision FROM module_settings WHERE edition_id=?').bind(editionId).first();
   const previous = saved ? JSON.parse(saved.config) : {};
-  const config = { ...structuredClone(defaults), ...previous, forecasts: { ...structuredClone(defaults.forecasts), ...previous.forecasts }, points: { ...defaults.points, ...previous.points } };
+  const config = { ...structuredClone(defaults), ...previous, forecasts: { ...structuredClone(defaults.forecasts), ...previous.forecasts }, points: { ...defaults.points, ...previous.points }, rankings: { ...defaults.rankings, ...previous.rankings } };
+  // Fantasy se retiró de VotaCOAC. Las configuraciones antiguas pueden conservar el bloque: no se expone.
+  delete config.fantasy; delete config.modules.fantasy;
   return { config, revision: saved?.revision || 0 };
 }
 export function audit(db, actor, action, entity, before, after, reason) {
@@ -48,12 +51,13 @@ export function validateConfig(input, catalog) {
   config.stage = input.stage ?? defaults.stage;
   for (const key of Object.keys(config.modules)) config.modules[key] = boolean(input.modules?.[key], 'los módulos');
   for (const phase of FORECAST_PHASES) {
-    const window = input.forecasts?.[phase] ?? (phase === 'top5' ? defaults.forecasts.top5 : undefined); const limits = {};
+    const window = input.forecasts?.[phase] ?? (phase === 'top5' || phase === 'cuartos' ? defaults.forecasts[phase] : undefined); const limits = {};
     for (const cat of CATEGORIES) limits[cat] = number(window?.limits?.[cat], 1, phase === 'ganador' ? 1 : 100, 'los límites de selección');
     config.forecasts[phase] = { enabled: boolean(window?.enabled, 'el estado del pronóstico'), ...dates(window), limits };
     if (phase === 'top5' && CATEGORIES.some(cat => limits[cat] !== 5)) fail(400, 'La quiniela del público tiene cinco agrupaciones por modalidad.');
   }
-  for (const key of Object.keys(config.points)) config.points[key] = Math.round(number(input.points?.[key] ?? (key === 'top5' ? defaults.points.top5 : undefined), 0, 10000, 'los puntos por acierto'));
+  for (const key of Object.keys(config.points)) config.points[key] = Math.round(number(input.points?.[key] ?? (key === 'top5' || key === 'cuartos' ? defaults.points[key] : undefined), 0, 10000, 'los puntos por acierto'));
+  config.rankings = validateRankingSettings(input.rankings);
   config.support = { open: boolean(input.support?.open, 'el termómetro'), ...dates(input.support) };
   config.traffic = { minVotes: Math.round(number(input.traffic?.minVotes, 2, 10000, 'el mínimo de votos')), excellent: number(input.traffic?.excellent, 1, 100, 'el umbral excelente'), good: number(input.traffic?.good, 1, 100, 'el umbral bueno'), regular: number(input.traffic?.regular, 0, 100, 'el umbral regular') };
   if (config.traffic.excellent <= config.traffic.good || config.traffic.good <= config.traffic.regular) fail(400, 'Los umbrales deben ir de mayor a menor.');
@@ -62,12 +66,6 @@ export function validateConfig(input, catalog) {
   const checked = situations.map(s => ({ id: idOf(s.id), text: clean(s.text, 130, 'la situación del bingo', 3) }));
   if (new Set(checked.map(s => s.id)).size !== checked.length) fail(400, 'Hay situaciones del bingo duplicadas.');
   config.bingo = { open: boolean(input.bingo?.open, 'el bingo'), ...dates(input.bingo), competitive: boolean(input.bingo?.competitive, 'la validación competitiva'), situations: checked };
-  let publicUrl = String(input.fantasy?.publicUrl || '').trim();
-  if (publicUrl) { let parsed; try { parsed = new URL(publicUrl); } catch { fail(400, 'URL de Fantasy no válida.'); } if (parsed.protocol !== 'https:' || parsed.username || parsed.password || publicUrl.length > 500) fail(400, 'Usa una URL pública HTTPS.'); }
-  config.fantasy = { enabled: boolean(input.fantasy?.enabled, 'el acceso a Fantasy'), publicUrl, budget: number(input.fantasy?.budget, 1, 10000, 'el presupuesto Fantasy'), roster: {}, prices: {} };
-  if (config.fantasy.enabled && !publicUrl) fail(400, 'Añade la URL pública de Fantasy antes de activar su acceso.');
-  for (const cat of CATEGORIES) config.fantasy.roster[cat] = Math.round(number(input.fantasy?.roster?.[cat], 0, 20, 'la plantilla Fantasy'));
-  for (const [id, value] of Object.entries(input.fantasy?.prices || {})) { if (!catalog.groups.some(g => g.id === id)) fail(400, 'Precio de una agrupación desconocida.'); config.fantasy.prices[id] = number(value, 0, 1000, 'el precio Fantasy'); }
   return config;
 }
 export function scoreStatements(db, editionId, points, userId = '') {
@@ -81,11 +79,11 @@ export function scoreStatements(db, editionId, points, userId = '') {
         SELECT p.*,r.group_id matched_id,r.position actual_position FROM picks p LEFT JOIN official_results r ON r.edition_id=p.edition_id AND r.category=p.category AND r.group_id=p.group_id AND r.phase=CASE WHEN p.phase='ganador' THEN 'final' ELSE p.phase END
       )
       SELECT f.user_id,f.edition_id,f.phase,
-        COALESCE(SUM(CASE WHEN m.matched_id IS NOT NULL THEN CASE WHEN f.phase='semifinales' THEN ? WHEN f.phase='final' THEN ?+CASE WHEN m.actual_position=m.predicted_position THEN ? ELSE 0 END WHEN f.phase='ganador' AND m.actual_position=1 THEN ? WHEN f.phase='top5' THEN ? ELSE 0 END ELSE 0 END),0),
+        COALESCE(SUM(CASE WHEN m.matched_id IS NOT NULL THEN CASE WHEN f.phase='cuartos' THEN ? WHEN f.phase='semifinales' THEN ? WHEN f.phase='final' THEN ?+CASE WHEN m.actual_position=m.predicted_position THEN ? ELSE 0 END WHEN f.phase='ganador' AND m.actual_position=1 THEN ? WHEN f.phase='top5' THEN ? ELSE 0 END ELSE 0 END),0),
         COALESCE(SUM(CASE WHEN m.matched_id IS NOT NULL AND (f.phase<>'ganador' OR m.actual_position=1) THEN 1 ELSE 0 END),0),
         COALESCE(SUM(CASE WHEN f.phase='final' AND m.matched_id IS NOT NULL AND m.actual_position=m.predicted_position THEN 1 ELSE 0 END),0),?
       FROM phase_forecasts f LEFT JOIN matched m ON m.user_id=f.user_id AND m.edition_id=f.edition_id AND m.phase=f.phase
-      WHERE f.edition_id=? AND (?='' OR f.user_id=?) GROUP BY f.user_id,f.edition_id,f.phase`).bind(editionId, points.semifinales, points.final, points.exactPosition, points.ganador, points.top5 ?? 1, Date.now(), editionId, userId, userId),
+      WHERE f.edition_id=? AND (?='' OR f.user_id=?) GROUP BY f.user_id,f.edition_id,f.phase`).bind(editionId, points.cuartos ?? 10, points.semifinales, points.final, points.exactPosition, points.ganador, points.top5 ?? 1, Date.now(), editionId, userId, userId),
   ];
 }
 export function badges(points, hits, exactHits, participations) {
