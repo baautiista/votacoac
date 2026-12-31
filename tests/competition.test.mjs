@@ -30,7 +30,7 @@ test('2027 catalog matches the official draw: 120 groups, 14 preliminary session
  const scheduled=sessions.flatMap(s=>s.performances.map(p=>p.groupId));assert.equal(new Set(scheduled).size,120);assert.ok(groups.every(g=>scheduled.includes(g.id)));
  assert.equal(new Set(groups.map(g=>g.name.toLowerCase())).size,120);
  const first=sessions[0].performances[0];assert.equal(first.groupId,'coac27-coro-011');assert.equal(first.actTime,'2027-01-08T19:00:00.000Z');
- assert.equal(groups.filter(g=>g.needsReview).length,3);assert.equal(result.data.counts.votes,0);assert.equal(result.data.competition.windows.semifinales.open,false);assert.equal(result.data.competition.config.fantasy,undefined);assert.equal(result.data.competition.config.modules.fantasy,undefined);f.DB.sqlite.close();
+ assert.equal(groups.filter(g=>g.needsReview).length,2);assert.equal(sessions[0].id,"coac27-pre-08");assert.equal(first.id,"coac27-pre-08-01");assert.equal(result.data.counts.votes,0);assert.equal(result.data.competition.windows.semifinales.open,false);assert.equal(result.data.competition.config.fantasy,undefined);assert.equal(result.data.competition.config.modules.fantasy,undefined);f.DB.sqlite.close();
 });
 test('official 2027 reference data: scoring adds up to 100 per vocal and withdrawn groups are not listed',()=>{
  for(const parts of Object.values(official.scoring.categories))assert.equal(parts.reduce((t,p)=>t+p.max,0),100);
