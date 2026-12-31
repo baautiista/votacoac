@@ -1,0 +1,167 @@
+{
+  "edition": "coac-2027",
+  "checkedAt": "2026-12-31",
+  "timezone": "Europe/Madrid",
+  "venue": "Gran Teatro Falla",
+  "firstSession": {
+    "date": "2027-01-08",
+    "localTime": "20:00",
+    "startsAt": "2027-01-08T19:00:00.000Z",
+    "opener": { "groupId": "coac27-coro-011", "name": "Un coro increíble", "category": "Coro" },
+    "confirmed": true,
+    "sources": ["ayto-sorteo", "ayto-orden-adultos", "cadizdirecto-calendario"]
+  },
+  "phases": [
+    {
+      "id": "preliminares",
+      "name": "Preliminares",
+      "from": "2027-01-08",
+      "to": "2027-01-21",
+      "sessions": 14,
+      "localTime": "20:00",
+      "groups": 120,
+      "status": "confirmado",
+      "participantsKnown": true,
+      "sources": ["ayto-sorteo", "ayto-orden-adultos"]
+    },
+    {
+      "id": "cuartos",
+      "name": "Cuartos de final",
+      "from": "2027-01-24",
+      "to": "2027-01-29",
+      "sessions": 6,
+      "localTime": "20:00",
+      "maxGroups": 46,
+      "excludedCategories": ["Cuarteto"],
+      "status": "fechas confirmadas; participantes y orden pendientes del fallo de preliminares",
+      "participantsKnown": false,
+      "pending": ["Reparto de las 46 plazas por modalidad", "Orden de actuación", "Confirmar en fuente oficial que son 6 funciones y la hora de las 20:00"],
+      "sources": ["ayto-sorteo", "cadiznoticias-calendario", "cadiznoticias-cuadro", "lawebdelcarnaval-orden"]
+    },
+    {
+      "id": "semifinales",
+      "name": "Semifinales",
+      "from": "2027-02-01",
+      "to": "2027-02-03",
+      "sessions": 3,
+      "localTime": "20:00",
+      "maxGroups": 27,
+      "status": "fechas confirmadas; participantes y orden pendientes del fallo de cuartos",
+      "participantsKnown": false,
+      "pending": ["Reparto de las 27 plazas por modalidad", "Orden de actuación", "Confirmar la hora de las 20:00 en fuente oficial"],
+      "notes": "Los cuartetos llegan a semifinales directamente desde preliminares.",
+      "sources": ["ayto-sorteo", "cadiznoticias-calendario", "cadiznoticias-cuadro"]
+    },
+    {
+      "id": "final",
+      "name": "Gran Final",
+      "from": "2027-02-05",
+      "to": "2027-02-05",
+      "sessions": 1,
+      "localTime": null,
+      "maxGroupsPerCategory": 4,
+      "status": "fecha confirmada; hora, participantes y orden pendientes",
+      "participantsKnown": false,
+      "pending": ["Hora de comienzo", "Finalistas y orden de actuación"],
+      "sources": ["ayto-sorteo", "cadiznoticias-calendario", "101tv-bases"]
+    }
+  ],
+  "otherDates": [
+    { "date": "2027-02-04", "event": "Final del Concurso de Romanceros (Gran Teatro Falla)", "sources": ["cadiznoticias-calendario"] },
+    { "date": "2027-01-09,2027-01-10,2027-01-16,2027-01-17,2027-01-24", "event": "Semifinales infantiles, 12:00 (fuera del alcance de VotaCOAC)", "sources": ["ayto-sorteo"] },
+    { "date": "2027-01-22,2027-01-23", "event": "Semifinales juveniles, 16:00 y 12:00 (fuera del alcance de VotaCOAC)", "sources": ["ayto-sorteo"] },
+    { "date": "2027-01-30", "event": "Final infantil", "sources": ["ayto-sorteo"] },
+    { "date": "2027-01-31", "event": "Final juvenil", "sources": ["ayto-sorteo"] }
+  ],
+  "qualification": {
+    "accumulates": true,
+    "rule": "Los puntos se acumulan entre fases y la clasificación final suma todas las fases. Para pasar de fase hay que estar dentro del cupo de la modalidad y alcanzar la puntuación mínima que fija el jurado.",
+    "cuartetosSkipCuartos": true,
+    "seeds": "Las agrupaciones que llegaron a cuartos en 2026 son cabezas de serie; salvo los coros, actúan en 2.º o 4.º lugar y pueden renunciar.",
+    "perCategoryQuotas2027": null,
+    "perCategoryQuotas2026Reference": {
+      "cuartos": { "Coro": 10, "Comparsa": 20, "Chirigota": 20, "Cuarteto": 6 },
+      "semifinales": { "Coro": 7, "Comparsa": 10, "Chirigota": 10, "Cuarteto": 5 },
+      "final": { "Coro": 4, "Comparsa": 4, "Chirigota": 4, "Cuarteto": 4 }
+    },
+    "pending": ["Las bases 2027 fijan 46 plazas en cuartos y 27 en semifinales, pero no se ha localizado el reparto por modalidad. Los cupos de 2026 solo sirven de referencia."],
+    "sources": ["bases-2026", "cadiznoticias-cuadro", "101tv-bases", "codigocarnaval-puntuacion"]
+  },
+  "scoring": {
+    "status": "Coeficientes de las bases 2026 (art. 25), que según codigocarnaval.com se mantienen en las bases 2027 (art. 31-33). Pendiente de cotejar con el texto oficial de 2027.",
+    "method": "Cada vocal puntúa cada composición con letra, música y afinación de 0 a 10; se hace la media y se multiplica por el coeficiente. Tipo (0-8) e impresión general (0-4) se multiplican por 0,5. Se descartan la nota más alta y la más baja del jurado y se suman las demás. En cuartetos, la parodia y las otras composiciones solo se puntúan con letra e interpretación.",
+    "maxPerVocal": 100,
+    "tipoKeepsAcrossPhases": "El tipo conserva su nota en las fases siguientes salvo que cambie el vestuario.",
+    "categories": {
+      "Coro": [
+        { "part": "presentacion", "label": "Presentación", "max": 6 },
+        { "part": "tango1", "label": "Tango 1.º", "max": 22 },
+        { "part": "tango2", "label": "Tango 2.º", "max": 22 },
+        { "part": "cuple1", "label": "Cuplé 1.º", "max": 9 },
+        { "part": "cuple2", "label": "Cuplé 2.º", "max": 9 },
+        { "part": "estribillo1", "label": "Estribillo 1.º", "max": 3 },
+        { "part": "estribillo2", "label": "Estribillo 2.º", "max": 3 },
+        { "part": "popurri", "label": "Popurrí", "max": 20 },
+        { "part": "tipo", "label": "Tipo", "max": 4 },
+        { "part": "impresion", "label": "Impresión general", "max": 2 }
+      ],
+      "Comparsa": [
+        { "part": "presentacion", "label": "Presentación", "max": 6 },
+        { "part": "pasodoble1", "label": "Pasodoble 1.º", "max": 22 },
+        { "part": "pasodoble2", "label": "Pasodoble 2.º", "max": 22 },
+        { "part": "cuple1", "label": "Cuplé 1.º", "max": 9 },
+        { "part": "cuple2", "label": "Cuplé 2.º", "max": 9 },
+        { "part": "estribillo1", "label": "Estribillo 1.º", "max": 3 },
+        { "part": "estribillo2", "label": "Estribillo 2.º", "max": 3 },
+        { "part": "popurri", "label": "Popurrí", "max": 20 },
+        { "part": "tipo", "label": "Tipo", "max": 4 },
+        { "part": "impresion", "label": "Impresión general", "max": 2 }
+      ],
+      "Chirigota": [
+        { "part": "presentacion", "label": "Presentación", "max": 6 },
+        { "part": "pasodoble1", "label": "Pasodoble 1.º", "max": 12 },
+        { "part": "pasodoble2", "label": "Pasodoble 2.º", "max": 12 },
+        { "part": "cuple1", "label": "Cuplé 1.º", "max": 18 },
+        { "part": "cuple2", "label": "Cuplé 2.º", "max": 18 },
+        { "part": "estribillo1", "label": "Estribillo 1.º", "max": 4 },
+        { "part": "estribillo2", "label": "Estribillo 2.º", "max": 4 },
+        { "part": "popurri", "label": "Popurrí", "max": 20 },
+        { "part": "tipo", "label": "Tipo", "max": 4 },
+        { "part": "impresion", "label": "Impresión general", "max": 2 }
+      ],
+      "Cuarteto": [
+        { "part": "parodia", "label": "Parodia (letra e interpretación)", "max": 44 },
+        { "part": "cuple1", "label": "Cuplé 1.º", "max": 12 },
+        { "part": "cuple2", "label": "Cuplé 2.º", "max": 12 },
+        { "part": "estribillo1", "label": "Estribillo 1.º", "max": 3 },
+        { "part": "estribillo2", "label": "Estribillo 2.º", "max": 3 },
+        { "part": "otras", "label": "Tema libre / otras composiciones (letra e interpretación)", "max": 20 },
+        { "part": "tipo", "label": "Tipo", "max": 4 },
+        { "part": "impresion", "label": "Impresión general", "max": 2 }
+      ]
+    },
+    "sources": ["bases-2026", "codigocarnaval-puntuacion"]
+  },
+  "withdrawn": {
+    "note": "Inscritas en octubre (125 adultas según el Ayuntamiento) pero ausentes del sorteo oficial de 120. Se retiran del catálogo público; sus votos o pronósticos guardados no se borran.",
+    "groups": [
+      { "groupId": "coac27-comparsa-018", "name": "Las princiternas", "category": "Comparsa" },
+      { "groupId": "coac27-comparsa-035", "name": "Los Juguetes", "category": "Comparsa" },
+      { "groupId": "coac27-chirigota-032", "name": "¿Tienes un minuto?", "category": "Chirigota" },
+      { "groupId": "coac27-chirigota-044", "name": "¡Qué cuadro de chirigota!", "category": "Chirigota" },
+      { "groupId": "coac27-coro-016", "name": "El poblado", "category": "Coro" }
+    ],
+    "sources": ["ayto-sorteo", "ayto-orden-adultos", "cadizdirecto-calendario"]
+  },
+  "sources": {
+    "ayto-sorteo": { "label": "Ayuntamiento de Cádiz · Transparencia: «El coro ‘Un coro increíble’ abrirá el COAC 2027 el próximo 8 de enero» (08/11/2026)", "url": "https://transparencia.cadiz.es/el-coro-un-coro-increible-abrira-el-coac-2027-el-proximo-8-de-enero/", "official": true },
+    "ayto-orden-adultos": { "label": "Ayuntamiento de Cádiz · PDF Orden de actuación adultos COAC 2027 (generado 08/11/2026 13:48)", "url": "https://transparencia.cadiz.es/wp-content/uploads/2026/11/ORDEN-DE-ACTUACION-ADULTOS-COAC-2027.pdf", "official": true },
+    "bases-2026": { "label": "Bases COAC adultos 2026 (carnavaldecadiz.com), art. 19-25", "url": "https://www.carnavaldecadiz.com/wp-content/uploads/2025/09/2.-BASES-COAC-ADULTOS-2026.pdf", "official": true },
+    "cadizdirecto-calendario": { "label": "Cádiz Directo: calendario definitivo del COAC 2027 (15/10/2026)", "url": "https://www.cadizdirecto.com/cadiz/el-ayuntamiento-anuncia-el-calendario-definitivo-del-coac-2027-con-preliminares-de-hasta-diez-agrupaciones/", "official": false },
+    "cadiznoticias-calendario": { "label": "Cadiznoticias: el calendario del COAC 2027 fija el inicio el 8 de enero y la Gran Final el 5 de febrero (15/10/2026)", "url": "https://cadiznoticias.es/el-calendario-del-coac-2027-fija-el-inicio-el-8-de-enero-y-la-gran-final-el-5-de-febrero/", "official": false },
+    "cadiznoticias-cuadro": { "label": "Cadiznoticias: el COAC 2027 tendrá 46 agrupaciones en cuartos y 27 en semifinales (21/08/2026)", "url": "https://cadiznoticias.es/el-coac-2027-tendra-46-agrupaciones-en-cuartos-y-27-en-semifinales/", "official": false },
+    "101tv-bases": { "label": "101TV: aprobadas las bases del COAC 2027 (21/08/2026)", "url": "https://www.101tv.es/andalucia/aprobadas-las-bases-oficiales-para-el-concurso-oficial-de-agrupaciones-carnavalescas-de-cadiz-2027/", "official": false },
+    "codigocarnaval-puntuacion": { "label": "Código Carnaval: sistema de puntuación del COAC (cita bases 2027, art. 31-33)", "url": "https://www.codigocarnaval.com/coac/sistema-de-puntuacion/", "official": false },
+    "lawebdelcarnaval-orden": { "label": "La Web del Carnaval: orden de actuación COAC 2027 (autorías y horarios)", "url": "https://lawebdelcarnaval.org/orden-de-actuacion-coac-2027/", "official": false }
+  }
+}
