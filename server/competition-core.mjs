@@ -114,8 +114,14 @@ export function trafficLight(metric, category, thresholds) {
   const level = value >= thresholds.excellent ? 'excellent' : value >= thresholds.good ? 'good' : value >= thresholds.regular ? 'regular' : 'bad';
   return { level, label: { excellent: 'Excelente', good: 'Buena', regular: 'Regular', bad: 'Mala' }[level], value: Math.round(value * 10) / 10, count, minimum: thresholds.minVotes, source };
 }
-export async function recordMetrics(db, catalog, performanceId, groupId) {
+// Históricos: como mucho un snapshot por actuación cada 30 s y por instancia. Los agregados públicos se recalculan igualmente.
+const snapshotTimes = new WeakMap(); const SNAPSHOT_EVERY = 30000;
+export async function recordMetrics(db, catalog, performanceId, groupId, { force = false } = {}) {
   invalidatePublic(db);
+  let lastSnapshot = snapshotTimes.get(db); if (!lastSnapshot) { lastSnapshot = new Map(); snapshotTimes.set(db, lastSnapshot); }
+  const key = catalog.edition.id + ':' + performanceId; const previous = lastSnapshot.get(key) || 0;
+  if (!force && Date.now() - previous < SNAPSHOT_EVERY) return;
+  lastSnapshot.set(key, Date.now()); if (lastSnapshot.size > 2000) lastSnapshot.clear();
   const metrics = await performanceMetrics(db, catalog, performanceId); const metric = metrics[performanceId] || {groupId,advanced:null,apto:null,aguja:null};
   const phase = catalog.sessions.find(s => s.performances.some(p => p.id === performanceId))?.phase || 'preliminares';
   const group = catalog.groups.find(g => g.id === groupId); const groupAverages = await rows(db.prepare(`SELECT v.group_id,AVG(v.score) score FROM votes v LEFT JOIN account_moderation m ON m.user_id=v.user_id WHERE v.edition_id=? AND v.category=? AND v.voting_type='Avanzado' AND COALESCE(m.status,'active')<>'suspended' GROUP BY v.group_id ORDER BY score DESC,v.group_id ASC`).bind(catalog.edition.id, group?.category || ''));

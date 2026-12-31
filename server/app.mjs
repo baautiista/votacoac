@@ -63,11 +63,20 @@ async function throttle(db, request, scope, identity, maximum = 12, interval = 9
   const row = await db.prepare('INSERT INTO rate_limits(key,attempts,resets_at) VALUES(?,1,?) ON CONFLICT(key) DO UPDATE SET attempts=CASE WHEN resets_at<=? THEN 1 ELSE attempts+1 END,resets_at=CASE WHEN resets_at<=? THEN ? ELSE resets_at END RETURNING attempts').bind(key, now + interval, now, now, now + interval).first();
   if (row.attempts > maximum) fail(429, 'Demasiados intentos. Espera unos minutos antes de volver a intentarlo.', 'rate_limited');
 }
+// El catálogo (unos 60 KB) se lee y analiza una vez cada pocos segundos por instancia, no en cada petición.
+// Se congela para que ninguna ruta pueda modificar la copia compartida; guardar el catálogo invalida la caché.
+const catalogCache = new WeakMap(); const CATALOG_TTL = 5000;
+const deepFreeze = value => { if (value && typeof value === 'object' && !Object.isFrozen(value)) { Object.freeze(value); for (const v of Object.values(value)) deepFreeze(v); } return value; };
 async function loadCatalog(db) {
-  const saved = await db.prepare("SELECT value FROM settings WHERE key='catalog'").first();
-  const catalog = saved ? JSON.parse(saved.value) : structuredClone(baseCatalog);
-  if (catalog.edition.id === baseCatalog.edition.id && catalog.edition.notice?.trim() === 'Participantes transcritos del listado facilitado por el propietario. Calendario y resultados oficiales pendientes.') catalog.edition.notice = '';
-  return catalog;
+  const cached = catalogCache.get(db); if (cached && cached.expires > Date.now()) return cached.promise;
+  const promise = (async () => {
+    const saved = await db.prepare("SELECT value FROM settings WHERE key='catalog'").first();
+    const catalog = saved ? JSON.parse(saved.value) : structuredClone(baseCatalog);
+    if (catalog.edition.id === baseCatalog.edition.id && catalog.edition.notice?.trim() === 'Participantes transcritos del listado facilitado por el propietario. Calendario y resultados oficiales pendientes.') catalog.edition.notice = '';
+    return deepFreeze(catalog);
+  })();
+  const entry = { expires: Date.now() + CATALOG_TTL, promise }; catalogCache.set(db, entry); promise.catch(() => { if (catalogCache.get(db) === entry) catalogCache.delete(db); });
+  return promise;
 }
 const votesForClient = rows => rows.map(row => ({ id: row.id, groupId: row.group_id, groupName: row.group_name, category: row.category, votingType: row.voting_type, performanceId: row.performance_id, score: row.score, ...(row.apto !== null ? { apto: !!row.apto } : {}), createdAt: row.created_at, ...(row.updated_at ? { updatedAt: row.updated_at } : {}), ...(row.details ? { details: JSON.parse(row.details) } : {}) }));
 async function getState(request, db) {
@@ -130,7 +139,7 @@ async function api(request, env) {
   if (path === '/api/auth/register' && method === 'POST') {
     const input = await bodyOf(request); const email = emailOf(input.email); const password = passwordOf(input.password); const name = clean(input.name, 60, 'tu nombre', 2);
     // Una peña o una familia pueden compartir wifi: el límite por IP es amplio y el voto se limita por cuenta.
-    await throttle(db, request, 'register', 'all', 30, 3600000);
+    await throttle(db, request, 'register', 'all', 80, 3600000);
     const existing = await db.prepare('SELECT id FROM users WHERE email=?').bind(email).first();
     if (existing) fail(409, 'Ya existe una cuenta con ese email. Inicia sesión.');
     const adminEmail = String(env.ADMIN_EMAIL || '').trim().toLowerCase();
@@ -198,7 +207,7 @@ async function api(request, env) {
     const affected = (await db.prepare('SELECT DISTINCT performance_id,group_id FROM votes WHERE user_id=? AND edition_id=?').bind(user.id,catalog.edition.id).all()).results;
     await db.prepare('DELETE FROM users WHERE id=?').bind(user.id).run();
     invalidatePublic(db);
-    for (const vote of affected) await recordMetrics(db,catalog,vote.performance_id,vote.group_id);
+    for (const vote of affected) await recordMetrics(db,catalog,vote.performance_id,vote.group_id,{force:true});
     for (const category of categories) await supportSnapshot(db,catalog,category);
     return json({ ok: true }, 200, { 'Set-Cookie': cookie('', 0) });
   }
@@ -283,7 +292,7 @@ async function api(request, env) {
       audit(db, admin, 'catalog.update', catalog.edition.id, old, catalog, typeof input.reason === 'string' ? input.reason.slice(0,240) : 'Actualizar catálogo desde administración'),
       event(db, catalog.edition.id, 'catalog.updated', catalog.edition.id, { edition: catalog.edition, groups: catalog.groups, sessions: catalog.sessions }),
     ]);
-    invalidatePublic(db);
+    invalidatePublic(db); catalogCache.delete(db);
     return json({ ok: true, catalog });
   }
   fail(404, 'No se ha encontrado esta operación.');

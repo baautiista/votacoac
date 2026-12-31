@@ -39,7 +39,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     void refresh();
     const update = () => { if (document.visibilityState === 'visible') void refresh(); };
-    const timer = setInterval(update, 30000); document.addEventListener('visibilitychange', update);
+    const timer = setInterval(update, 90000); // el directo va aparte por /api/live, mucho más ligero document.addEventListener('visibilitychange', update);
     if (new URLSearchParams(window.location.search).has('admin')) setAuthMode('register');
     return () => { ++sequence.current; clearInterval(timer); document.removeEventListener('visibilitychange', update); };
   }, [refresh]);
@@ -53,6 +53,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
     document.addEventListener('visibilitychange', wake); window.addEventListener('online', wake);
     return () => { stopped = true; clearTimeout(timer); document.removeEventListener('visibilitychange', wake); window.removeEventListener('online', wake); };
   }, [refreshLive, liveActive, live?.contest.started]);
+  // Cuando el directo cambia (nueva agrupación, cierre, sesión), se recargan clasificaciones y datos personales una vez.
+  const liveRevision = live?.revision; const seenRevision = useRef<number | undefined>(undefined);
+  useEffect(() => { if (liveRevision === undefined) return; if (seenRevision.current !== undefined && seenRevision.current !== liveRevision) { const t = setTimeout(() => { void refresh(); }, 400 + Math.random() * 2500); seenRevision.current = liveRevision; return () => clearTimeout(t); } seenRevision.current = liveRevision; }, [liveRevision, refresh]);
   const openAuth = useCallback((mode: AuthMode = 'login') => setAuthMode(mode), []);
   const mutate = useCallback(async <T,>(path: string, method: string, body?: unknown): Promise<T> => {
     ++sequence.current;

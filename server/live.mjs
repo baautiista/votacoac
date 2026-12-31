@@ -6,7 +6,7 @@
 // - Cada orden lleva la revisión que vio el móvil: si dos dispositivos pulsan a la vez, solo vale la primera.
 import { fail, json, bodyOf, idOf, clean } from './http.mjs';
 import { publicCached, invalidatePublic } from './public-cache.mjs';
-import { audit, event, getConfig, PHASES } from './competition-core.mjs';
+import { audit, event, getConfig, PHASES, recordMetrics } from './competition-core.mjs';
 
 export const LIVE_STATUSES = ['idle', 'live', 'break', 'paused', 'finished'];
 const DEFAULTS = Object.freeze({
@@ -271,6 +271,10 @@ export async function handleLive(request, env, ctx) {
       extra.push(audit(db, admin, input.action === 'start_contest' ? 'contest.start' : 'contest.stop', catalog.edition.id, { stage: before, contestStartedAt: state.contestStartedAt, configRevision }, { stage: config.stage, contestStartedAt: result.state.contestStartedAt }, input.action === 'start_contest' ? 'INICIAR COAC 2027 desde el panel del directo' : clean(String(input.reason || 'Detener el concurso desde el panel del directo'), 240, 'el motivo')));
     }
     await db.batch(extra); invalidatePublic(db);
+    // Fija el histórico de las actuaciones afectadas para que el último tramo de votos quede registrado.
+    for (const id of new Set([state.currentPerformanceId, result.state.currentPerformanceId, input.performanceId].filter(x => typeof x === 'string'))) {
+      const perf = catalog.sessions.flatMap(x => x.performances).find(p => p.id === id); if (perf) await recordMetrics(db, catalog, id, perf.groupId, { force: true });
+    }
     for (const [kind, payload] of result.notices) await announce(db, env, catalog, kind, payload);
     return json(await adminView(db, catalog, { ok: true }));
   }

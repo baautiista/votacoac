@@ -208,7 +208,7 @@ export async function handleCompetition(request, env, ctx) {
       invalidatePublic(db);
       for (const cat of CATEGORIES) await supportSnapshot(db, catalog, cat);
       const affected = await rows(db.prepare('SELECT DISTINCT performance_id,group_id FROM votes WHERE user_id=? AND edition_id=?').bind(target.id,editionId));
-      for (const vote of affected) await recordMetrics(db,catalog,vote.performance_id,vote.group_id);
+      for (const vote of affected) await recordMetrics(db,catalog,vote.performance_id,vote.group_id,{force:true});
       return json({ ok: true });
     }
     if (path === '/api/admin/integration-keys' && method === 'POST') {
