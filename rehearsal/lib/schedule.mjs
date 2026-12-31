@@ -1,4 +1,5 @@
-// Rehearsal schedule. It is NOT the official COAC 2027 order: it only spreads the real participant
+// Rehearsal schedule. With an official calendar in the catalogue it reuses that order and only shifts
+// the dates. Without one, the fallback below is NOT the official COAC 2027 order: it only spreads the real participant
 // list over plausible nights so the rehearsal has the same size and shape as the contest.
 const SLOT_MINUTES = { Comparsa: 42, Chirigota: 40, Coro: 40, Cuarteto: 38 };
 const PER_NIGHT = 8;
@@ -13,6 +14,14 @@ function interleave(groups) {
 
 export function rehearsalCatalog(base, firstStart = Date.now()) {
   const groups = base.groups.map(g => ({ ...g }));
+  const official = base.sessions.filter(s => s.performances?.length);
+  if (official.length) {
+    // Official order: keep sessions, groups and order; move the whole calendar so night 1 starts at firstStart.
+    const first = Math.min(...official.flatMap(s => s.performances.map(p => Date.parse(p.actTime))));
+    const shift = firstStart - first;
+    const sessions = base.sessions.map(s => ({ ...s, name: `${s.name} (ensayo)`, performances: s.performances.map(p => ({ ...p, actTime: new Date(Date.parse(p.actTime) + shift).toISOString() })) }));
+    return { ...structuredClone(base), edition: { ...base.edition, name: 'COAC 2027 · ENSAYO', demo: false, votingOpen: base.edition.votingOpen, notice: 'Entorno privado de ensayo. Orden oficial con horarios desplazados.' }, groups, sessions };
+  }
   const ordered = interleave(groups);
   const sessions = []; const day = 86400000;
   for (let n = 0; n * PER_NIGHT < ordered.length; n++) {

@@ -1,0 +1,107 @@
+{
+  "stats": {
+    "performances": 218,
+    "votes": 26160,
+    "jury": 5450,
+    "sessions": 26
+  },
+  "minutes": "8.4",
+  "winners": "Coro: Un coro increíble · Comparsa: Los herederos · Chirigota: La liga de los hombres extraordinarios · Cuarteto: De aquí no se mueve ni Dios",
+  "checks": [
+    {
+      "ok": true,
+      "label": "pronósticos por fases abiertos con fecha de cierre",
+      "detail": "200"
+    },
+    {
+      "ok": true,
+      "label": "1000 personas guardan sus pronósticos de cuartos, semifinales, final y ganador",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "todas las actuaciones de preliminares han pasado por el directo",
+      "detail": "120 actuaciones"
+    },
+    {
+      "ok": true,
+      "label": "clasificación popular de preliminares disponible",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "las votaciones de preliminares quedan cerradas",
+      "detail": "423"
+    },
+    {
+      "ok": true,
+      "label": "el pronóstico de cuartos se bloquea al publicar el fallo",
+      "detail": "423 forecast_closed"
+    },
+    {
+      "ok": true,
+      "label": "el panel añade 7 sesiones de Cuartos de final con 50 actuaciones",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "clasificación popular de cuartos disponible",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "el panel añade 4 sesiones de Semifinales con 32 actuaciones",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "clasificación popular de semifinales disponible",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "el panel añade 1 sesiones de Gran Final con 16 actuaciones",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "clasificación popular de la Gran Final disponible",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "primeros premios simulados publicados",
+      "detail": "Coro: Un coro increíble · Comparsa: Los herederos · Chirigota: La liga de los hombres extraordinarios · Cuarteto: De aquí no se mueve ni Dios"
+    },
+    {
+      "ok": true,
+      "label": "los puntos guardados coinciden con un recálculo independiente",
+      "detail": "1000 personas · 0 diferencias · máximo 1530 puntos"
+    },
+    {
+      "ok": true,
+      "label": "cada persona ve sus puntos en Mi Carnaval",
+      "detail": "760 puntos, puesto 784"
+    },
+    {
+      "ok": true,
+      "label": "clasificación de participantes",
+      "detail": "200 filas"
+    },
+    {
+      "ok": true,
+      "label": "ningún voto duplicado en todo el concurso",
+      "detail": "31610 votos guardados"
+    },
+    {
+      "ok": true,
+      "label": "todos los votos pertenecen a una actuación que abrió el directo",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "clasificación general con número de votos en cada fila",
+      "detail": "120 agrupaciones"
+    }
+  ]
+}

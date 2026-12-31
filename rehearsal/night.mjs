@@ -185,8 +185,16 @@ check(apto.length > 0 && apto.every(x => dbCounts[x.groupId] === x.voteCount), '
 check(apto.every(x => typeof x.voteCount === 'number'), 'cada fila muestra su número de votos');
 
 title('Generación de diseños para redes');
-const social = await call('/api/admin/social', { cookie: owner });
-check(social.status === 200, 'el panel ofrece los diseños de la noche', social.status === 404 ? 'pendiente: lo entrega el hilo de diseños para redes' : String(social.status));
+// The designs are drawn in the admin's browser (see rehearsal/screens.mjs); the server supplies the data.
+const social = await call('/api/admin/social/data', { cookie: owner });
+const sections = social.data?.sections || [];
+check(social.status === 200 && sections.some(x => x.groupId === groupOf(perfs[0].id)?.id), 'el panel recibe los datos de la noche para los diseños', `${sections.length} apartados puntuados`);
+const monitor = await call('/api/admin/monitor', { cookie: owner });
+check(monitor.status === 200, 'el panel de seguimiento responde', monitor.data?.live?.status);
+const backup = await call('/api/admin/backup', { cookie: owner });
+check(backup.status === 200 && backup.data?.format, 'la copia de seguridad se descarga desde el panel', `${Math.round(JSON.stringify(backup.data).length / 1024)} KB`);
+const fanBackup = await call('/api/admin/backup', { cookie: fans[3].cookie });
+check(fanBackup.status === 403, 'un aficionado no puede descargar la copia');
 
 title('Preparación automática de la siguiente jornada');
 const adminView = await call('/api/admin/live', { cookie: owner });

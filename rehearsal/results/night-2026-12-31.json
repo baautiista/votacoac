@@ -1,0 +1,260 @@
+{
+  "fans": 2000,
+  "peak": 2000,
+  "results": [
+    {
+      "step": 1,
+      "ok": true,
+      "label": "2000 aficionados cargan la portada",
+      "detail": "p95 1426 ms"
+    },
+    {
+      "step": 1,
+      "ok": true,
+      "label": "el estado del directo responde a todos",
+      "detail": "p95 123 ms"
+    },
+    {
+      "step": 2,
+      "ok": true,
+      "label": "el concurso aparece como no iniciado",
+      "detail": ""
+    },
+    {
+      "step": 2,
+      "ok": true,
+      "label": "hay fecha de inicio para la cuenta atrás",
+      "detail": "2026-12-31T15:46:11.016Z"
+    },
+    {
+      "step": 2,
+      "ok": true,
+      "label": "votar antes de INICIAR COAC 2027 está bloqueado",
+      "detail": "423 contest_not_started"
+    },
+    {
+      "step": 3,
+      "ok": true,
+      "label": "INICIAR COAC 2027 sin confirmación escrita se rechaza",
+      "detail": "400"
+    },
+    {
+      "step": 3,
+      "ok": true,
+      "label": "INICIAR COAC 2027 con confirmación",
+      "detail": "200  "
+    },
+    {
+      "step": 3,
+      "ok": true,
+      "label": "la sesión se inicia",
+      "detail": "Preliminares · Sesión 1 (ensayo)"
+    },
+    {
+      "step": 3,
+      "ok": true,
+      "label": "la primera agrupación aparece como próxima",
+      "detail": "Un coro increíble"
+    },
+    {
+      "step": 4,
+      "ok": true,
+      "label": "agrupación en escena",
+      "detail": "Un coro increíble · nº 1"
+    },
+    {
+      "step": 4,
+      "ok": true,
+      "label": "los usuarios ven el cambio sin recargar (consulta del directo)",
+      "detail": "300/300 en 79 ms (caché de 2 s)"
+    },
+    {
+      "step": 5,
+      "ok": true,
+      "label": "la votación de la agrupación en escena está abierta",
+      "detail": ""
+    },
+    {
+      "step": 5,
+      "ok": true,
+      "label": "la siguiente agrupación todavía no admite votos",
+      "detail": "423 vote_window_closed"
+    },
+    {
+      "step": 6,
+      "ok": true,
+      "label": "1400 votos APTO / NO APTO aceptados",
+      "detail": "p50 236 ms · p95 281 ms"
+    },
+    {
+      "step": 6,
+      "ok": true,
+      "label": "tres pulsaciones seguidas no dan error",
+      "detail": "200,200,200"
+    },
+    {
+      "step": 6,
+      "ok": true,
+      "label": "una sola fila por aficionado",
+      "detail": "1400 filas, 1400 personas"
+    },
+    {
+      "step": 7,
+      "ok": true,
+      "label": "400 puntuaciones de jurado aceptadas",
+      "detail": "p95 177 ms · total 76.2"
+    },
+    {
+      "step": 7,
+      "ok": true,
+      "label": "una puntuación fuera de límites se rechaza en el servidor",
+      "detail": ""
+    },
+    {
+      "step": 7,
+      "ok": true,
+      "label": "el total lo calcula el servidor, no el navegador",
+      "detail": "76.2"
+    },
+    {
+      "step": 7,
+      "ok": true,
+      "label": "corregir la puntuación mientras está abierta",
+      "detail": "200"
+    },
+    {
+      "step": 7,
+      "ok": true,
+      "label": "alternar entre voto rápido y jurado no crea votos extra",
+      "detail": "Apto/No Apto: 1400 · Avanzado: 400"
+    },
+    {
+      "step": 8,
+      "ok": true,
+      "label": "pasa a la siguiente",
+      "detail": "5.500 + IVA, si no, no I.V.A."
+    },
+    {
+      "step": 8,
+      "ok": true,
+      "label": "la anterior mantiene un margen para votar",
+      "detail": "2026-12-31T15:51:20.064Z"
+    },
+    {
+      "step": 9,
+      "ok": true,
+      "label": "reintentos tras cortes: ni votos perdidos ni duplicados",
+      "detail": "400 filas para 400 aficionados"
+    },
+    {
+      "step": 9,
+      "ok": true,
+      "label": "al volver, el aficionado recupera su puntuación de jurado guardada",
+      "detail": ""
+    },
+    {
+      "step": 10,
+      "ok": true,
+      "label": "se publica el retraso",
+      "detail": "La sesión va con 10 minutos de retraso"
+    },
+    {
+      "step": 10,
+      "ok": true,
+      "label": "el retraso no cambia la agrupación en escena",
+      "detail": ""
+    },
+    {
+      "step": 11,
+      "ok": true,
+      "label": "descanso activo con hora de vuelta",
+      "detail": "2026-12-31T16:01:21.094Z"
+    },
+    {
+      "step": 11,
+      "ok": true,
+      "label": "se reanuda la sesión",
+      "detail": ""
+    },
+    {
+      "step": 12,
+      "ok": true,
+      "label": "el nuevo orden se refleja en la próxima agrupación",
+      "detail": "A dos velas, los desokupas de almas"
+    },
+    {
+      "step": 13,
+      "ok": true,
+      "label": "la baja se salta en el orden",
+      "detail": "próxima: Las Cloacas"
+    },
+    {
+      "step": 13,
+      "ok": true,
+      "label": "no se puede votar a una agrupación dada de baja",
+      "detail": "423"
+    },
+    {
+      "step": 14,
+      "ok": true,
+      "label": "2000 personas votan a la vez",
+      "detail": "2000 votos en 8.4 s (239 votos/s) · voto p95 4935 ms · portada p95 681 ms"
+    },
+    {
+      "step": 14,
+      "ok": true,
+      "label": "ningún error de servidor durante el pico",
+      "detail": ""
+    },
+    {
+      "step": 15,
+      "ok": true,
+      "label": "la sesión se cierra",
+      "detail": "finished"
+    },
+    {
+      "step": 15,
+      "ok": true,
+      "label": "la última votación queda con hora de cierre",
+      "detail": "2026-12-31T15:51:29.549Z"
+    },
+    {
+      "step": 15,
+      "ok": true,
+      "label": "al acabar el margen no se admiten votos ni cambios",
+      "detail": "423 vote_window_closed"
+    },
+    {
+      "step": 16,
+      "ok": true,
+      "label": "la clasificación pública coincide con los votos guardados",
+      "detail": "5.500 + IVA, si no, no I.V.A. 100 % (400) · Las Cloacas 100 % (2000) · Un coro increíble 80 % (1400)"
+    },
+    {
+      "step": 16,
+      "ok": true,
+      "label": "cada fila muestra su número de votos",
+      "detail": ""
+    },
+    {
+      "step": 17,
+      "ok": false,
+      "label": "el panel ofrece los diseños de la noche",
+      "detail": "pendiente: lo entrega el hilo de diseños para redes"
+    },
+    {
+      "step": 18,
+      "ok": true,
+      "label": "la web anuncia la siguiente sesión",
+      "detail": "Preliminares · Sesión 2 (ensayo)"
+    },
+    {
+      "step": 18,
+      "ok": true,
+      "label": "el panel muestra sugerencias para confirmar desde el móvil",
+      "detail": ""
+    }
+  ],
+  "totalVotes": 4200,
+  "duplicates": 0
+}
