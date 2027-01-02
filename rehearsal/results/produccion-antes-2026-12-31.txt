@@ -1,0 +1,19 @@
+Comprobación de solo lectura de https://votacoac.miguelbaulim.chatgpt.site
+
+✓ la portada carga · 402 ms
+✓ el servidor y la base de datos responden · esquema 2 · 253 ms
+✓ el estado público responde · 652 ms · 64 KB
+✓ la edición publicada es la real, no la demostración · COAC 2027
+✓ no hay rastro del entorno de ensayo
+✓ calendario cargado · 125 agrupaciones · 14 sesiones · 120 actuaciones
+✓ sin agrupaciones duplicadas
+✓ primera actuación · 8/1/2027, 20:00:00 (hora de Madrid)
+✗ la web está en modo previo al concurso · stage = durante
+✗ Fantasy no aparece activo
+✓ votos registrados en producción · 0
+✗ existe el estado del directo (/api/live) · la versión publicada todavía no tiene el directo
+✗ PWA: /manifest.webmanifest · 404
+✓ PWA: /sw.js · 200
+✗ el panel del directo exige ser administrador · 404
+
+5 comprobaciones fallidas de 15.
