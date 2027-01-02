@@ -42,7 +42,7 @@ else {
   check((live.data?.openPerformances || []).length === 0, 'ninguna actuación con votación abierta', JSON.stringify(live.data?.openPerformances || []));
   check(!!live.data?.contest?.startsAt, 'cuenta atrás con fecha real', live.data?.contest?.startsAt);
 }
-for (const p of ['/manifest.webmanifest', '/sw.js']) { const r = await get(p); check(r.status === 200, `PWA: ${p}`, String(r.status)); }
+for (const p of ['/manifest.json', '/sw.js']) { const r = await get(p); check(r.status === 200, `PWA: ${p}`, String(r.status)); }
 const admin = await get('/api/admin/live'); check([401, 403].includes(admin.status), 'el panel del directo exige ser administrador', String(admin.status));
 
 if (screens) {
