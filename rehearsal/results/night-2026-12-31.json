@@ -6,13 +6,13 @@
       "step": 1,
       "ok": true,
       "label": "2000 aficionados cargan la portada",
-      "detail": "p95 1241 ms"
+      "detail": "p95 2267 ms"
     },
     {
       "step": 1,
       "ok": true,
       "label": "el estado del directo responde a todos",
-      "detail": "p95 77 ms"
+      "detail": "p95 92 ms"
     },
     {
       "step": 2,
@@ -24,7 +24,7 @@
       "step": 2,
       "ok": true,
       "label": "hay fecha de inicio para la cuenta atrás",
-      "detail": "2026-12-31T16:22:38.165Z"
+      "detail": "2026-12-31T16:45:12.213Z"
     },
     {
       "step": 2,
@@ -66,7 +66,7 @@
       "step": 4,
       "ok": true,
       "label": "los usuarios ven el cambio sin recargar (consulta del directo)",
-      "detail": "300/300 en 85 ms (caché de 2 s)"
+      "detail": "300/300 en 90 ms (caché de 2 s)"
     },
     {
       "step": 5,
@@ -84,7 +84,7 @@
       "step": 6,
       "ok": true,
       "label": "1400 votos APTO / NO APTO aceptados",
-      "detail": "p50 260 ms · p95 300 ms"
+      "detail": "p50 300 ms · p95 344 ms"
     },
     {
       "step": 6,
@@ -102,7 +102,7 @@
       "step": 7,
       "ok": true,
       "label": "400 puntuaciones de jurado aceptadas",
-      "detail": "p95 177 ms · total 76.2"
+      "detail": "p95 259 ms · total 76.2"
     },
     {
       "step": 7,
@@ -138,7 +138,7 @@
       "step": 8,
       "ok": true,
       "label": "la anterior mantiene un margen para votar",
-      "detail": "2026-12-31T16:27:47.190Z"
+      "detail": "2026-12-31T16:50:22.402Z"
     },
     {
       "step": 9,
@@ -168,7 +168,7 @@
       "step": 11,
       "ok": true,
       "label": "descanso activo con hora de vuelta",
-      "detail": "2026-12-31T16:37:48.092Z"
+      "detail": "2026-12-31T17:00:23.526Z"
     },
     {
       "step": 11,
@@ -198,7 +198,7 @@
       "step": 14,
       "ok": true,
       "label": "2000 personas votan a la vez",
-      "detail": "2000 votos en 6.8 s (295 votos/s) · voto p95 975 ms · portada p95 1151 ms"
+      "detail": "2000 votos en 8.9 s (224 votos/s) · voto p95 6491 ms · portada p95 809 ms"
     },
     {
       "step": 14,
@@ -216,7 +216,7 @@
       "step": 15,
       "ok": true,
       "label": "la última votación queda con hora de cierre",
-      "detail": "2026-12-31T16:27:54.936Z"
+      "detail": "2026-12-31T16:50:32.564Z"
     },
     {
       "step": 15,
