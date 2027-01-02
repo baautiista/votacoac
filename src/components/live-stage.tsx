@@ -6,10 +6,10 @@ import { useApp } from './app-provider';
 import { JuryVote } from './jury-vote';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from './ui/dialog';
 import { useNow } from '@/hooks/use-now';
-import { countdownParts, madridTime, phaseNames, type LivePerformance, type LiveSession, type LiveView } from '@/lib/live';
+import { countdownParts, madridTime, phaseNames, votingMode, type LivePerformance, type LiveSession, type LiveView } from '@/lib/live';
 import type { ActiveView, Group } from '@/lib/types';
 
-function Countdown({ target, label }: { target: string | null; label: string }) {
+export function Countdown({ target, label }: { target: string | null; label: string }) {
   const now = useNow(1000); const parts = countdownParts(target, now);
   if (!parts) return <p className="live-countdown is-pending">Fecha oficial por confirmar</p>;
   if (parts.done) return <p className="live-countdown is-done" role="status">¡Está a punto de empezar!</p>;
@@ -21,7 +21,7 @@ function Countdown({ target, label }: { target: string | null; label: string }) 
 
 const capitalize = (text: string) => text.charAt(0).toLocaleUpperCase('es-ES') + text.slice(1);
 export const sessionTitle = (session: { name: string; phase: string }) => { const phase = phaseNames[session.phase] || session.phase; return session.name.toLocaleLowerCase('es-ES').includes(phase.toLocaleLowerCase('es-ES')) ? session.name : `${session.name} · ${phase}`; };
-function SessionLine({ session }: { session: LiveSession }) {
+export function SessionLine({ session }: { session: LiveSession }) {
   return <p className="live-session-line"><CalendarDays size={16} aria-hidden="true" /><span>{sessionTitle(session)}</span><span>{session.startsAt ? capitalize(madridTime(session.startsAt, { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })) + ' h' : `${session.date} · ${session.time}`}</span>{session.location && <span><MapPin size={14} aria-hidden="true" />{session.location}</span>}</p>;
 }
 
@@ -38,13 +38,13 @@ function Lineup({ sessionId, live }: { sessionId: string; live: LiveView }) {
 
 /** APTO, NO APTO y PUNTUAR COMO JURADO para una actuación. Confirmación solo cuando el servidor ha guardado el voto. */
 export function QuickVote({ performance, compact = false }: { performance: LivePerformance; compact?: boolean }) {
-  const { state, saveVote } = useApp(); const [busy, setBusy] = useState<'apto' | 'no' | null>(null); const [jury, setJury] = useState(false);
+  const { state, saveVote, live } = useApp(); const [busy, setBusy] = useState<'apto' | 'no' | null>(null); const [jury, setJury] = useState(false);
   const group: Group = state.catalog.groups.find(g => g.id === performance.groupId) || { id: performance.groupId, name: performance.name, category: performance.category, author: performance.author, imageUrl: '', imageHint: '' };
   const mine = state.personal.votes.filter(v => v.performanceId === performance.performanceId);
   const binary = mine.find(v => v.votingType === 'Apto/No Apto'); const juryVote = mine.find(v => v.votingType === 'Avanzado');
   const open = performance.vote.open;
   const vote = async (value: 0 | 1) => { setBusy(value ? 'apto' : 'no'); try { await saveVote(performance.performanceId, 'apto', value); } finally { setBusy(null); } };
-  if (!open && !binary && !juryVote) return <p className="quick-closed">{performance.vote.opened ? 'La votación de esta actuación está cerrada.' : 'La votación se abrirá cuando salga al escenario.'}</p>;
+  if (!open && !binary && !juryVote) return <p className="quick-closed">{performance.vote.opened ? 'La votación de esta actuación está cerrada.' : live?.daily?.enabled ? `La votación se abre a las ${live.daily.openTime} del día de su actuación.` : 'La votación se abrirá cuando salga al escenario.'}</p>;
   return <div className={`quick-vote ${compact ? 'is-compact' : ''}`}>
     <div className="quick-binary" role="group" aria-label={`Tu veredicto para ${performance.name}`}>
       {([[1, 'APTO', ThumbsUp, 'apto'], [0, 'NO APTO', ThumbsDown, 'no']] as const).map(([value, label, Icon, key]) => {
@@ -80,7 +80,7 @@ export function LiveStage({ onNavigate, preview = false, view }: { onNavigate?: 
   if (!live) return <section className="live-stage is-loading" aria-busy="true"><span className="sr-only">Cargando el directo…</span></section>;
   const notice = live.notice ? <p className="live-notice" role="status"><Clock3 size={16} aria-hidden="true" />{live.notice}</p> : null;
 
-  if (!live.contest.started) {
+  if (!votingMode(live)) {
     const first = live.contest.firstSession;
     return <section className="live-stage is-precontest" aria-labelledby="live-title">{notice}
       <span className="mini-label">COAC 2027 · Gran Teatro Falla</span>

@@ -1989,3 +1989,23 @@
 .programme-checks:empty { display:none; }
 .programme-checks .checkbox-label { min-height:44px; display:inline-flex; align-items:center; gap:8px; }
 .reminder-button { min-width:44px; padding-inline:12px; display:inline-grid; place-items:center; }
+
+/* Votación diaria: las agrupaciones del día, lo primero de la portada */
+.daily-board { position:relative; margin:0 0 32px; padding:22px 18px 18px; border-radius:var(--r-lg); border:1px solid var(--line); box-shadow:var(--shadow-md); background:radial-gradient(120% 80% at 100% 0%,var(--yellow-soft),transparent 60%),radial-gradient(90% 70% at 0% 100%,var(--blue-soft),transparent 60%),#fff; overflow:hidden; }
+.daily-board.is-open { background:radial-gradient(120% 80% at 100% 0%,rgba(34,197,94,.14),transparent 60%),radial-gradient(90% 70% at 0% 100%,var(--blue-soft),transparent 60%),#fff; }
+.daily-head h2 { font-family:var(--font-display); font-size:clamp(28px,7vw,46px); font-weight:800; letter-spacing:-.03em; line-height:1.02; color:var(--ink); margin:6px 0 10px; }
+.daily-status { display:inline-flex; align-items:center; gap:10px; margin:6px 0 14px; padding:10px 14px; border-radius:999px; background:var(--ink); color:#fff; font-size:15px; line-height:1.25; }
+.daily-status.is-open { background:#16a34a; }
+.daily-dot { width:10px; height:10px; border-radius:50%; background:#fff; box-shadow:0 0 0 0 rgba(255,255,255,.7); animation:daily-pulse 1.6s ease-out infinite; flex:none; }
+@keyframes daily-pulse { 0% { box-shadow:0 0 0 0 rgba(255,255,255,.7); } 100% { box-shadow:0 0 0 10px rgba(255,255,255,0); } }
+@media (prefers-reduced-motion: reduce) { .daily-dot { animation:none; } }
+.daily-progress { display:flex; align-items:center; gap:6px; margin:0 0 12px; font-weight:700; color:var(--ink-soft); }
+.daily-actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; margin:4px 0 16px; }
+.daily-grid { margin-top:8px; }
+.daily-more { margin-top:16px; }
+.daily-card { display:grid; grid-template-columns:1fr auto; gap:10px 14px; align-items:start; margin:0 0 16px; padding:16px; border-radius:var(--r-md); border:1px solid var(--line); background:#fff; }
+.daily-card.is-on { border-color:#16a34a; background:rgba(34,197,94,.07); }
+.daily-card h3 { display:flex; align-items:center; gap:8px; font-weight:800; margin:0 0 4px; }
+.daily-card p { margin:0 0 4px; }
+.daily-times { grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:12px; }
+@media (min-width: 768px) { .daily-board { padding:32px 30px 26px; } }

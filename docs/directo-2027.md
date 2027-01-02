@@ -28,3 +28,12 @@
 - `GET /api/live`: vista pública (caché de 2 s).
 - `GET /api/admin/live` y `POST /api/admin/live` con `{ action, revision, ... }`. Acciones en `server/live.mjs`.
 - Tablas (migración `0004_live_control`): `live_state`, `vote_windows`, `live_log` y `votes.updated_at`.
+
+## Votación diaria automática (desde el 2 de enero de 2027)
+
+- Activada por defecto. Cada día de sesión, las agrupaciones de esa sesión se pueden votar desde las **20:00** hasta las **12:00 del día siguiente** (hora de Madrid). Nadie tiene que pulsar nada.
+- La portada muestra primero las agrupaciones de la sesión del día o, si hoy no hay sesión, las de la próxima con su fecha. Antes de las 20:00 se ven con el aviso «Las votaciones se abren hoy a las 20:00».
+- Se cambia en Administración › Directo › «Votación diaria automática»: activar o desactivar, y horas de apertura y cierre. Al desactivarla se cierran al momento las votaciones abiertas por horario. Los votos guardados se conservan.
+- INICIAR COAC 2027 pasa a ser opcional y se pulsa una sola vez: solo hace falta para llevar el directo desde el móvil (agrupación en escena, descansos y avisos).
+- El interruptor general de votaciones de la edición sigue mandando sobre todo lo anterior.
+- Una agrupación marcada como baja no se vota aunque su sesión esté abierta.

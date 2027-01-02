@@ -142,3 +142,49 @@ test('a saved stage «durante» with voting switched on (as in production) stays
   await control(f, owner.cookie, 'stop_contest'); assert.equal((await f.call('/api/state')).data.competition.config.stage, 'antes');
   f.DB.sqlite.close();
 });
+
+// Votación diaria: cada día de sesión se vota sin pulsar INICIAR. Se fijan horas de apertura y cierre que cubren «ahora».
+function dailyCatalog(dayOffsets) {
+  const catalog = rehearsalCatalog(); const extra = structuredClone(catalog.sessions[1]); extra.id = 'demo-sesion-3'; extra.name = 'Sesión antigua'; extra.performances = extra.performances.map(p => ({ ...p, id: p.id + '-old' })); catalog.sessions.push(extra);
+  catalog.sessions.forEach((s, si) => s.performances.forEach(p => { p.actTime = new Date(Date.now() + (dayOffsets[si] ?? 10) * 86400000).toISOString(); }));
+  return catalog;
+}
+test('daily voting opens every session day at the set time without INICIAR and closes on its own', async () => {
+  const f = setup(dailyCatalog([0, 1, -3]), { daily: true }); const owner = await admin(f); const fan = await f.register();
+  // Por defecto: 20:00 a 12:00 del día siguiente, y la web pasa a modo concurso aunque nadie haya pulsado INICIAR.
+  let live = (await f.call('/api/live')).data; assert.equal(live.daily.enabled, true); assert.equal(live.daily.openTime, '20:00'); assert.equal(live.daily.closeTime, '12:00'); assert.equal(live.contest.started, false);
+  assert.equal((await f.call('/api/state')).data.competition.config.stage, 'durante');
+  // Ventana que cubre todo el día de hoy: la sesión de hoy se vota; la de mañana todavía no; la de hace tres días ya cerró.
+  assert.equal((await control(f, owner.cookie, 'daily', { enabled: true, openTime: '00:01', closeTime: '00:00' })).status, 200);
+  live = (await f.call('/api/live')).data; const today = live.daily.session;
+  assert.equal(today.id, 'demo-sesion-1'); assert.equal(live.daily.open, true); assert.ok(live.daily.performances.length > 0);
+  const todayIds = live.daily.performances; assert.ok(todayIds.every(id => live.openPerformances.includes(id)));
+  const first = await f.call('/api/votes', 'POST', { performanceId: todayIds[0], type: 'apto', score: 1 }, fan.cookie); assert.equal(first.status, 201);
+  assert.equal((await f.call('/api/votes', 'POST', { performanceId: todayIds[0], type: 'apto', score: 0 }, fan.cookie)).status, 200);
+  const jury = await f.call('/api/votes', 'POST', { performanceId: todayIds[0], type: 'advanced', details: full }, fan.cookie); assert.equal(jury.status, 201);
+  const tomorrow = (await f.call('/api/state')).data.catalog.sessions[1].performances[0].id;
+  const early = await f.call('/api/votes', 'POST', { performanceId: tomorrow, type: 'apto', score: 1 }, fan.cookie); assert.equal(early.status, 423); assert.equal(early.data.code, 'vote_window_closed');
+  const old = (await f.call('/api/state')).data.catalog.sessions[2].performances[0].id;
+  const late = await f.call('/api/votes', 'POST', { performanceId: old, type: 'apto', score: 1 }, fan.cookie); assert.equal(late.status, 423); assert.equal(late.data.code, 'vote_window_closed');
+  // Una baja no se vota aunque su sesión esté abierta.
+  await control(f, owner.cookie, 'withdraw', { performanceId: todayIds[1] });
+  assert.equal((await f.call('/api/votes', 'POST', { performanceId: todayIds[1], type: 'apto', score: 1 }, fan.cookie)).status, 423);
+  // Desactivarla cierra al momento y devuelve el comportamiento anterior (esperar a INICIAR COAC 2027).
+  assert.equal((await control(f, owner.cookie, 'daily', { enabled: false })).status, 200);
+  const off = await f.call('/api/votes', 'POST', { performanceId: todayIds[0], type: 'apto', score: 1 }, fan.cookie); assert.equal(off.status, 423); assert.equal(off.data.code, 'contest_not_started');
+  assert.equal((await f.call('/api/state')).data.competition.config.stage, 'antes');
+  assert.equal((await control(f, owner.cookie, 'daily', { enabled: true, openTime: '25:00' })).status, 400);
+  assert.equal((await control(f, owner.cookie, 'daily', { enabled: true, openTime: '10:00', closeTime: '10:00' })).status, 400);
+  const votes = f.DB.sqlite.prepare('SELECT COUNT(*) AS n FROM votes').get().n; assert.equal(votes, 2);
+  f.DB.sqlite.close();
+});
+test('before the daily opening the home session is the next one and shows when it opens', async () => {
+  const f = setup(dailyCatalog([2, 5, -3]), { daily: true }); const fan = await f.register();
+  const live = (await f.call('/api/live')).data; assert.equal(live.daily.session.id, 'demo-sesion-1'); assert.equal(live.daily.open, false);
+  assert.ok(Date.parse(live.daily.opensAt) > Date.now()); assert.equal(live.openPerformances.length, 0);
+  // 20:00 en Madrid: 19:00 UTC en invierno.
+  assert.equal(new Date(live.daily.opensAt).getUTCHours(), 19); assert.equal(new Date(live.daily.closesAt).getUTCHours(), 11);
+  const id = live.daily.performances[0];
+  const r = await f.call('/api/votes', 'POST', { performanceId: id, type: 'apto', score: 1 }, fan.cookie); assert.equal(r.status, 423); assert.match(r.data.error || r.data.message || '', /20:00/);
+  f.DB.sqlite.close();
+});
