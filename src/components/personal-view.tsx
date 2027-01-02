@@ -1,5 +1,6 @@
 'use client';
 import { StoryShareButton } from './story-share';
+import { WrappedBanner } from './wrapped-view';
 import { useState, type FormEvent } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Heart, KeyRound, LayoutDashboard, ListChecks, LogOut, ShieldAlert, Trophy, UserRound } from 'lucide-react';
@@ -23,6 +24,7 @@ export function PersonalView({ onNavigate }: { onNavigate: (view: ActiveView) =>
       <div className="profile-id"><span className="mini-label">Pase de participante · {state.catalog.edition.name}</span><h1>{personal?.handle ? <>@{personal.handle}</> : <>El carnaval de {user.name.split(' ')[0]}.</>}</h1><p>{personal?.handle ? `${user.name} · ` : 'Sin alias todavía · '}{user.email}</p></div>
       <div className="profile-hero-actions"><StoryShareButton kind="league" label="Compartir mi temporada" /><button className="action-button action-white" onClick={() => { void logout(); }}><LogOut size={16} /> Salir</button></div>
     </section>
+    <WrappedBanner onNavigate={onNavigate} />
     <div className="profile-layout">
       <nav className="profile-nav" aria-label="Mi Carnaval">{tabs.map(({ id, label, icon: Icon, count }) => <button key={id} onClick={() => setTab(id)} className={tab === id ? 'is-active' : ''} aria-current={tab === id ? 'page' : undefined}>{tab === id && <motion.span layoutId="profile-nav-pill" className="profile-nav-pill" transition={{ type: 'spring', stiffness: 420, damping: 36 }} />}<Icon size={18} aria-hidden="true" /><span>{label}</span>{count !== undefined && <small>{count}</small>}</button>)}</nav>
       <div className="profile-main">

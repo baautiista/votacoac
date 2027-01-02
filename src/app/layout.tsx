@@ -4,6 +4,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { MotionProvider } from '@/components/motion';
 import { PwaBoot } from '@/components/pwa-tools';
 import './globals.css';
+import './identidad.css';
 
 export const metadata: Metadata = {
   title: 'VotaCOAC · Tu voz en el Carnaval de Cádiz',
@@ -28,7 +29,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Instrument+Serif:ital@0;1&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap"
           rel="stylesheet"
         />
       </head>

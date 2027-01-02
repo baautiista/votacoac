@@ -4,6 +4,7 @@ import type { AppState } from './api';
 import type { GroupCategory, Group, RankingEntry } from './types';
 import type { OfficialResult } from './competition';
 import { categoryDesign, categoryOrder } from './design';
+import { buildWrapped } from './wrapped';
 import { brand, type DesignBlock, type DesignRow, type DesignSpec } from './social-render';
 
 export const SITE = 'votacoac.es';
@@ -196,7 +197,7 @@ function repertoireSections(ctx: SocialContext) {
   return [...bySection.entries()].map(([key, groups]) => ({ key, label: sectionLabels[key], top: [...groups.entries()].map(([groupId, v]) => { const parts = filtered.filter(r => r.groupId === groupId && r.section.replace(/\d+$/, '') === key); const weight = parts.reduce((s, p) => s + p.count, 0); return { group: ctx.state.catalog.groups.find(g => g.id === groupId)!, average: weight ? v.sum / weight : 0, count: v.count }; }).filter(x => x.count >= floor).sort((a, b) => b.average - a.average || b.count - a.count) })).filter(s => s.top.length);
 }
 
-export type PersonalStoryKind = 'votes' | 'prediction' | 'league';
+export type PersonalStoryKind = 'votes' | 'prediction' | 'league' | 'wrapped';
 /** Diseños para que cada persona comparta lo suyo en Stories. Solo usa sus propios datos. */
 export function personalStory(state: AppState, kind: PersonalStoryKind, selection?: Record<GroupCategory, string[]>): { spec: DesignSpec; caption: string; filename: string } {
   const handle = state.competition?.personal.handle; const who = handle ? `@${handle}` : state.user?.name?.split(' ')[0] || 'Mi Carnaval';
@@ -208,6 +209,15 @@ export function personalStory(state: AppState, kind: PersonalStoryKind, selectio
     const rows = [...byGroup.values()].slice(0, 9);
     return { filename: 'mis-votos-votacoac', caption: `Así he votado el COAC 2027 en ${SITE} 🎭 ¿Y tú?`,
       spec: { kicker: 'Mis votos', title: `El jurado soy yo`, subtitle: `${who} · ${state.personal.votes.length} votos en el COAC 2027`, rows, empty: rows.length ? undefined : 'Todavía no he votado ninguna actuación.', note: 'Vota tú también en votacoac.es', accent: brand.fuchsia } };
+  }
+  if (kind === 'wrapped') {
+    const w = buildWrapped(state.personal.votes, outOfTen);
+    const rows: DesignRow[] = w.top.map((p, i) => ({ rank: String(i + 1), label: p.name, detail: `${p.category} · mi nota`, value: one(p.value, 1), color: catColor(p.category) }));
+    if (w.needle) rows.push({ label: w.needle.name, detail: 'Mi Aguja de Oro', value: `${w.needle.value}/10`, color: brand.orange });
+    return { filename: 'mi-carnaval-wrapped-votacoac', caption: `Mi Carnaval Wrapped del COAC 2027: ${w.persona.title} 🎭 Descubre el tuyo en ${SITE}`,
+      spec: { kicker: 'Carnaval Wrapped 2027', title: w.persona.title, subtitle: `${who} · ${w.persona.text}`, accent: brand.yellow,
+        stats: [{ label: 'Votos emitidos', value: n0(w.total), color: brand.blue }, { label: 'Agrupaciones', value: n0(w.groups), color: brand.fuchsia }, { label: w.aptoRate === null ? 'Notas de jurado' : 'Aptos', value: w.aptoRate === null ? n0(w.jury) : `${w.aptoRate}%`, color: brand.green }, { label: 'Modalidad favorita', value: w.favoriteCategory ? categoryDesign[w.favoriteCategory.category].plural : '—', color: brand.yellow }],
+        rows, empty: w.total ? undefined : 'Mi Wrapped se llenará con mis votos del concurso.', note: 'Resumen con mis votos en VotaCOAC · No es el fallo oficial' } };
   }
   if (kind === 'prediction') {
     const pick = selection ?? state.personal.prediction;
