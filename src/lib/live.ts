@@ -17,7 +17,7 @@ export interface LiveView {
 }
 export interface LiveSuggestion { id: string; action: string; params: Record<string, string>; title: string; reason: string }
 export interface LiveAdmin {
-  live: { automation: boolean; autoCloseMinutes: number; announcedStartAt: string | null; withdrawn: string[]; notice: string; delayMinutes: number; sessionId: string | null; status: LiveStatus };
+  live: { automation: boolean; autoCloseMinutes: number; slotMinutes: number; announcedStartAt: string | null; withdrawn: string[]; notice: string; delayMinutes: number; sessionId: string | null; status: LiveStatus };
   revision: number; view: LiveView; suggestions: LiveSuggestion[];
   preflight: { ready: boolean; checks: { id: string; ok: boolean; label: string; detail: string; blocking: boolean }[] };
   sessions: (LiveSession & { order: string[] })[];
