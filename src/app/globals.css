@@ -1983,3 +1983,9 @@
 
 .jury-footer > .text-link { grid-column:1 / -1; justify-self:center; }
 @media (min-width:901px) { .order-name { flex:1 1 200px; } .order-actions { margin-left:0; } }
+
+/* Filtros del calendario y recordatorio (incorporados desde la versión de Sites) */
+.programme-checks { display:flex; flex-wrap:wrap; gap:8px 18px; width:100%; font-size:14px; font-weight:600; }
+.programme-checks:empty { display:none; }
+.programme-checks .checkbox-label { min-height:44px; display:inline-flex; align-items:center; gap:8px; }
+.reminder-button { min-width:44px; padding-inline:12px; display:inline-grid; place-items:center; }
