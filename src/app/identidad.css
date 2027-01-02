@@ -1,0 +1,174 @@
+/* ==========================================================================
+   VotaCOAC · Identidad original (2026) mejorada para 2027
+   Capa común: cabecera azul con el logotipo, títulos en azul, píldoras,
+   tarjetas de color sólido y tablas crema. Se carga después de globals.css,
+   así que cualquier pantalla nueva que use las clases compartidas
+   (.page-intro, .action-button, .category-filter, .group-card, .ui-table…)
+   hereda este aspecto sin estilos propios.
+   ========================================================================== */
+:root {
+  --blue:#3B84FA; --blue-deep:#1F63D6; --blue-soft:#E8F0FF; --blue-wash:#F3F7FF;
+  --ink:#102347; --ink-2:#1B3A73; --ink-soft:#44506A; --text-muted:#5A6478;
+  --pink:#E8196C; --pink-deep:#B80F50; --pink-soft:#FDE8F0;
+  --yellow:#FDBE1A; --yellow-soft:#FFF5D6; --gold:#FDBE1A;
+  --green:#3DB86B; --green-deep:#1D7A43; --green-soft:#E6F6EC;
+  --orange:#FF7B2E;
+  --paper:#FFFFFF; --paper-2:#F4F7FC; --cream:#F7F0E0; --cream-line:#EADFC6;
+  --card-blue:#2F74E8;
+  --font-display:'Montserrat',system-ui,sans-serif;
+  --font-body:'Nunito Sans',system-ui,sans-serif;
+  --font-serif:'Montserrat',system-ui,sans-serif;
+  --r-lg:20px; --r-xl:26px;
+  --glow-blue:0 10px 24px -10px rgba(59,132,250,.6);
+}
+
+body { background:#fff; color:var(--ink); font-feature-settings:normal; }
+h1,h2,h3,h4 { font-family:var(--font-display); font-weight:800; letter-spacing:-.02em; }
+/* La antigua cursiva serif pasa a ser un acento de color dentro del título */
+em.serif,.serif { font-family:var(--font-display); font-style:normal; font-weight:800; letter-spacing:-.02em; color:var(--pink); }
+::selection { background:var(--blue); color:#fff; }
+.site-shell::before { height:520px; background:linear-gradient(180deg,var(--blue-wash),rgba(255,255,255,0)); }
+
+/* ---------- Cabecera azul ---------- */
+.site-header,.site-header.is-scrolled { background:var(--blue); color:#fff; backdrop-filter:none; -webkit-backdrop-filter:none; border-bottom:0; }
+.site-header.is-scrolled { box-shadow:0 8px 24px -12px rgba(16,35,71,.45); }
+.site-header .festoon { height:6px; background:linear-gradient(90deg,var(--green) 0 calc(25% - 4px),#fff calc(25% - 4px) 25%,var(--pink) 25% calc(50% - 4px),#fff calc(50% - 4px) 50%,var(--yellow) 50% calc(75% - 4px),#fff calc(75% - 4px) 75%,var(--blue-deep) 75%); }
+.header-inner { height:72px; gap:16px; }
+.brand-logo { display:inline-flex; align-items:center; flex-shrink:0; padding:4px 0; border-radius:10px; }
+.brand-logo>img { display:block; height:40px; width:auto; }
+.header-credits { margin:0 0 0 4px; font-size:12px; line-height:1.3; color:rgba(255,255,255,.78); max-width:190px; }
+.header-credits a { color:#fff; font-weight:800; text-decoration:none; }
+.header-credits a:hover { text-decoration:underline; }
+.site-header .nav-item { color:#fff; }
+.site-header .nav-item>svg { opacity:.85; }
+.site-header .nav-item:hover,.site-header .nav-item[data-state=open] { background:rgba(255,255,255,.16); }
+.site-header .nav-item.is-active { color:#fff; background:rgba(255,255,255,.2); }
+.site-header .nav-item.is-active::after { background:#fff; opacity:.9; }
+.site-header .nav-shop { color:#fff; }
+.site-header .desktop-navigation { margin-left:8px; }
+.site-header .header-login { color:#fff; border:0; background:transparent; padding:8px 12px; gap:8px; }
+.site-header .header-login>svg { display:block; }
+.site-header .header-login:hover { background:rgba(255,255,255,.16); color:#fff; box-shadow:none; }
+.site-header .menu-trigger { background:transparent; color:#fff; border:0; padding:8px 12px; }
+.site-header .menu-trigger:hover,.site-header .menu-trigger[data-state=open] { background:rgba(255,255,255,.16); }
+.site-header .account-trigger { color:#fff; border-color:rgba(255,255,255,.35); }
+.site-header .account-trigger:hover { border-color:#fff; }
+.site-header .avatar { background:#fff; color:var(--blue-deep); }
+.site-header button:focus-visible,.site-header a:focus-visible { outline-color:#fff; }
+.skip-link:focus { background:#fff; color:var(--ink); }
+
+/* ---------- Franja de edición ---------- */
+.edition-badge { background:var(--blue-soft); color:var(--blue-deep); }
+
+/* ---------- Títulos de página: grandes y azules, como «1ª sesión de preliminares» ---------- */
+.page-intro { background:transparent!important; border:0!important; box-shadow:none!important; padding:30px 0 6px!important; margin-bottom:22px; border-radius:0; overflow:visible; }
+.page-intro::before,.page-intro::after { content:none!important; display:none!important; }
+.page-intro h1 { color:var(--blue); font-size:clamp(34px,4.6vw,56px); letter-spacing:-.025em; line-height:1.05; margin-top:8px; }
+.page-intro.intro-pink h1 { color:var(--pink); }
+.page-intro.intro-orange h1 { color:var(--pink); }
+.page-intro p { color:var(--ink-soft); }
+.page-intro .mini-label { color:var(--text-muted); }
+.intro-number { color:var(--blue); opacity:.14; }
+.mini-label { letter-spacing:.1em; }
+.section-heading h2,.featured-section h2,.home-stage h2 { color:var(--blue); }
+.section-heading h2 .serif { color:var(--pink); }
+
+/* ---------- Botones ---------- */
+.action-button { font-family:var(--font-body); font-weight:800; border-radius:14px; }
+.action-blue,.action-navy { background:var(--blue); color:#fff; box-shadow:var(--glow-blue); }
+.action-blue:not(:disabled):hover,.action-navy:not(:disabled):hover { background:var(--blue-deep); color:#fff; }
+.action-yellow { color:var(--ink); }
+.action-white { border-color:#DCE3EE; }
+
+/* ---------- Píldoras de modalidad: blancas con borde y azul la elegida ---------- */
+.category-filter { --f:var(--blue); --f-ink:#fff; border-radius:999px; border:1px solid #DCE3EE; font-family:var(--font-body); font-weight:700; }
+.category-filter.selected { background:var(--f); color:var(--f-ink); }
+.category-filter[data-category=Comparsa] { --f:var(--blue); --f-ink:#fff; }
+.category-filter[data-category=Coro] { --f:var(--pink); --f-ink:#fff; }
+.category-filter[data-category=Chirigota] { --f:var(--yellow); --f-ink:var(--ink); }
+.category-filter[data-category=Cuarteto] { --f:var(--green); --f-ink:var(--ink); }
+.mode-switch { background:#F1F3F7; border-radius:14px; padding:4px; border:0; }
+.mode-switch>button { border-radius:11px; color:var(--text-muted); }
+.mode-switch>button.is-active { background:#fff; color:var(--ink); box-shadow:0 1px 3px rgba(16,35,71,.12); }
+
+/* ---------- Tarjetas de agrupación: cuadradas, solo texto, color sólido de la modalidad ---------- */
+.group-card { --card-bg:var(--card-blue); --card-fg:#fff; --card-fg-soft:rgba(255,255,255,.86); background:var(--card-bg)!important; color:var(--card-fg); border:0!important; border-radius:18px; box-shadow:0 14px 30px -18px color-mix(in srgb,var(--card-bg) 90%,transparent); }
+.group-card::before { content:none; }
+.group-card::after { background:rgba(255,255,255,.12); width:70%; right:-28%; top:-30%; }
+.group-card:hover { box-shadow:0 22px 38px -18px color-mix(in srgb,var(--card-bg) 95%,transparent); }
+.group-card[data-category=Coro] { --card-bg:var(--pink); }
+.group-card[data-category=Comparsa] { --card-bg:var(--card-blue); }
+.group-card[data-category=Chirigota] { --card-bg:var(--yellow); --card-fg:var(--ink); --card-fg-soft:rgba(16,35,71,.78); }
+.group-card[data-category=Cuarteto] { --card-bg:var(--green); --card-fg:var(--ink); --card-fg-soft:rgba(16,35,71,.8); }
+.group-card .group-category { color:var(--card-fg-soft); font-family:var(--font-body); letter-spacing:.08em; }
+.group-card .group-category::before { background:var(--card-fg); }
+.group-card .card-edition { color:var(--card-fg-soft); }
+.group-card .group-content h3,.group-card .group-content h3 a { color:var(--card-fg); letter-spacing:-.02em; line-height:1.05; }
+.group-card .group-content h3 a { background-image:linear-gradient(currentColor,currentColor); }
+.group-card .group-author { font:600 15px/1.35 var(--font-body); color:var(--card-fg-soft); }
+.group-card .group-description { color:var(--card-fg-soft); }
+.group-card .card-status { color:var(--card-fg); }
+.group-card .card-status::before { background:var(--card-fg); box-shadow:none; }
+.group-card .card-status[data-status=done] { color:var(--card-fg); }
+.group-card .group-vote-button { background:rgba(255,255,255,.22); color:var(--card-fg); border-radius:12px; font-size:15px; }
+.group-card .group-vote-button:not(:disabled):hover { background:rgba(255,255,255,.34); color:var(--card-fg); }
+.group-card[data-category=Chirigota] .group-vote-button,.group-card[data-category=Cuarteto] .group-vote-button { background:rgba(255,255,255,.5); }
+.group-card .group-vote-button[data-done=true] { background:#fff; color:var(--ink); }
+.group-card .favorite-button { background:transparent; color:var(--card-fg); border:1px solid color-mix(in srgb,var(--card-fg) 45%,transparent); border-radius:12px; }
+.group-card .favorite-button:not(:disabled):hover { background:rgba(255,255,255,.14); border-color:var(--card-fg); }
+.group-card .favorite-button.is-saved { background:#fff; color:var(--pink-deep); border-color:#fff; }
+.group-card .vote-soon { color:var(--card-fg-soft); }
+.group-card .traffic-badge { background:rgba(255,255,255,.92); }
+.group-card button:focus-visible,.group-card a:focus-visible { outline-color:#fff; }
+.group-card[data-category=Chirigota] button:focus-visible,.group-card[data-category=Chirigota] a:focus-visible,.group-card[data-category=Cuarteto] button:focus-visible,.group-card[data-category=Cuarteto] a:focus-visible { outline-color:var(--ink); }
+
+/* ---------- Tablas crema, como el ranking original ---------- */
+.ui-table,.league-table { background:var(--cream); border:1px solid var(--cream-line); border-radius:16px; overflow:hidden; }
+.ui-table thead th,.league-table thead th { color:var(--text-muted); font-weight:600; background:transparent; }
+
+/* ---------- Directo: panel azul de la marca ---------- */
+.live-stage.is-live { background:linear-gradient(160deg,var(--blue) 0%,var(--blue-deep) 100%); }
+
+/* Botón principal del panel del directo */
+.live-primary { color:#fff; box-shadow:0 16px 36px -12px rgba(31,99,214,.7); }
+.live-primary:not(:disabled):hover { background:var(--blue-deep); }
+
+/* ---------- Portada ---------- */
+.home-hero { color:#fff; }
+.hero-copy h1 { color:#fff; letter-spacing:-.035em; line-height:.98; }
+.hero-copy h1 .serif { color:var(--yellow); font-size:1em; }
+.hero-copy p { color:rgba(255,255,255,.92); }
+.hero-kicker { color:#fff; }
+.hero-footnote { color:rgba(255,255,255,.85); }
+.hero-footnote::before { background:#fff; }
+.home-hero .hero-link { color:#fff; border-color:rgba(255,255,255,.5); }
+.home-hero .hero-link:hover { background:#fff; color:var(--blue-deep); }
+
+/* ---------- Navegación inferior del móvil: blanca, la sección activa en azul ---------- */
+.mobile-bottom-nav { background:#fff!important; border:1px solid #E3E8F0; box-shadow:0 12px 32px -10px rgba(16,35,71,.28)!important; }
+.bottom-nav-item { color:var(--text-muted)!important; font-family:var(--font-body); font-weight:700; }
+.bottom-nav-item.is-active { color:#fff!important; }
+.bottom-nav-pill { background:var(--blue)!important; }
+
+/* ---------- Paneles destacados: azul de la marca en lugar de marino ---------- */
+.ranking-explainer,.thermo-pick,.league-me { background:linear-gradient(160deg,var(--blue) 0%,var(--blue-deep) 100%); }
+.ranking-explainer .mini-label,.thermo-pick .mini-label,.league-me .mini-label { color:rgba(255,255,255,.85); }
+.footer-wordmark.brand-logo>img { height:56px; }
+
+/* ---------- Diálogos de voto ---------- */
+.auth-title { color:var(--ink); letter-spacing:-.02em; }
+
+/* ---------- Móvil ---------- */
+@media (max-width:760px) {
+  .header-inner { height:64px; gap:8px; }
+  .brand-logo>img { height:34px; }
+  .header-credits { font-size:10.5px; max-width:150px; margin-left:auto; }
+  .site-header .header-login>span,.site-header .menu-trigger>span { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  .site-header .header-login,.site-header .menu-trigger { min-width:44px; min-height:44px; padding:10px; justify-content:center; }
+  .site-header .header-actions { gap:0; }
+  .site-header .account-trigger { padding:2px; border:0; }
+  .site-header .avatar { width:36px; height:36px; }
+  .page-intro { padding:22px 0 4px!important; }
+  .page-intro h1 { font-size:clamp(30px,9vw,40px); }
+}
+@media (max-width:359px) { .header-credits { display:none; } }

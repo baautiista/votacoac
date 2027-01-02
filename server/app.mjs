@@ -1,3 +1,4 @@
+import { officialCatalogPreview } from './official-catalog.mjs';
 import { publicCached, invalidatePublic } from './public-cache.mjs';
 import { handleCompetition, getCompetitionState } from './competition.mjs';
 import { PHASES, audit, event, recordMetrics, supportSnapshot, getConfig } from './competition-core.mjs';
@@ -100,7 +101,10 @@ async function getState(request, db) {
     ]);
     personal = { votes: votesForClient(v.results), favorites: f.results.map(row => row.group_id), prediction: p.results[0] ? JSON.parse(p.results[0].selection) : personal.prediction };
   }
-  return { competition: await getCompetitionState(db, catalog, user), live: await getLiveState(db, catalog), catalog, user: publicUser(user), personal, rankings: { advanced: ranking('Avanzado'), apto: ranking('Apto/No Apto'), aguja: ranking('Aguja de Oro') }, counts, serverTime: Date.now() };
+  const [competition, live] = await Promise.all([getCompetitionState(db, catalog, user), getLiveState(db, catalog)]);
+  // La etapa «durante» solo se publica tras INICIAR COAC 2027. Un valor guardado antes (por ejemplo en producción) no abre nada.
+  if (!live.contest.started && competition.config.stage === 'durante') competition.config = { ...competition.config, stage: 'antes' };
+  return { competition, live, catalog, user: publicUser(user), personal, rankings: { advanced: ranking('Avanzado'), apto: ranking('Apto/No Apto'), aguja: ranking('Aguja de Oro') }, counts, serverTime: Date.now() };
 }
 function validImage(value) { if (!value) return ''; if (typeof value !== 'string' || value.length > 1000) fail(400, 'URL de fotografía no válida.'); if (value.startsWith('/art/')) return value; let url; try { url = new URL(value); } catch { fail(400, 'URL de fotografía no válida.'); } if (url.protocol !== 'https:' || url.username || url.password) fail(400, 'Usa una fotografía con URL HTTPS.'); return url.href; }
 function validateCatalog(input) {
@@ -274,6 +278,20 @@ async function api(request, env, ctx) {
     }
     await db.prepare('INSERT INTO predictions(id,user_id,edition_id,selection,updated_at) VALUES(?,?,?,?,?) ON CONFLICT(user_id,edition_id) DO UPDATE SET selection=excluded.selection,updated_at=excluded.updated_at').bind(crypto.randomUUID(), user.id, catalog.edition.id, JSON.stringify(selection), Date.now()).run();
     return json({ ok: true });
+  }
+  if (path === '/api/admin/catalog/official' && method === 'GET') {
+    await requireAdmin(request, db);
+    return json(await officialCatalogPreview(db, await loadCatalog(db), baseCatalog));
+  }
+  if (path === '/api/admin/catalog/official' && method === 'POST') {
+    await requireAdmin(request, db); const input = await bodyOf(request); const old = await loadCatalog(db);
+    if (input.confirmed !== true) fail(400, 'Confirma la carga del calendario oficial.');
+    const preview = await officialCatalogPreview(db, old, baseCatalog);
+    if (preview.upToDate) return json({ ok: true, unchanged: true, catalog: old });
+    if (preview.referencedWithdrawn && input.acknowledgeReferences !== true) fail(409, 'Hay datos de usuarios que apuntan a agrupaciones retiradas. Revísalos y confirma de nuevo.', 'withdrawn_references');
+    // Saved through the regular catalogue update so validation, category checks, audit, events and caches stay in one place.
+    const target = new URL('/api/admin/catalog', request.url); const headers = new Headers(request.headers); headers.delete('content-length');
+    return api(new Request(target, { method: 'PUT', headers, body: JSON.stringify({ catalog: preview.catalog, reason: 'Cargar el calendario oficial incluido en esta versión' }) }), env);
   }
   if (path === '/api/admin/overview' && method === 'GET') {
     await requireAdmin(request, db);

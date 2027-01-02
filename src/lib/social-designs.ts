@@ -76,9 +76,11 @@ const groupDetail = (g?: Group) => g ? [categoryDesign[g.category].plural.replac
 const designs: SocialDesign[] = [
   { id: 'orden-dia', name: 'Orden de actuación del día', description: 'Las agrupaciones de la sesión en su orden, con la hora estimada.', needs: ['session'], build: ctx => {
     const session = sessionOf(ctx); const list = performancesOf(ctx, session?.id);
-    const rows: DesignRow[] = list.map(p => ({ rank: String(p.index + 1), label: p.group.name, detail: groupDetail(p.group), value: madridTime(p.actTime), color: catColor(p.group.category) }));
+    // Si todas las actuaciones comparten hora (solo se conoce el inicio de la sesión), la hora va solo en la cabecera.
+    const sameTime = new Set(list.map(p => p.actTime)).size <= 1;
+    const rows: DesignRow[] = list.map(p => ({ rank: String(p.index + 1), label: p.group.name, detail: groupDetail(p.group), value: sameTime ? undefined : madridTime(p.actTime), color: catColor(p.group.category) }));
     return { filename: `orden-${slug(session?.name || 'sesion')}`,
-      spec: { kicker: 'Orden de actuación', title: session?.name || 'Sesión pendiente', subtitle: session ? `${session.date} · ${session.time} · ${session.location}` : '', rows, empty: rows.length ? undefined : 'El orden de actuación de esta sesión todavía no se ha publicado.', note: 'Horas aproximadas de apertura de votos. Pueden variar según el directo.' },
+      spec: { kicker: 'Orden de actuación', title: session?.name || 'Sesión pendiente', subtitle: session ? `${session.date} · ${session.time} · ${session.location}` : '', rows, empty: rows.length ? undefined : 'El orden de actuación de esta sesión todavía no se ha publicado.', note: sameTime ? `Empieza a las ${list[0] ? madridTime(list[0].actTime) : session?.time ?? ''} · El orden puede variar según el directo` : 'Horas aproximadas. Pueden variar según el directo.' },
       caption: `🎭 Orden de actuación · ${session?.name ?? ''}\n📅 ${session?.date ?? ''} · ${session?.time ?? ''} · ${session?.location ?? ''}\n\n${list.map(p => `${p.index + 1}. ${p.group.name} (${p.group.category})`).join('\n')}\n\n${SIGN}\n\n${TAGS}` };
   } },
   { id: 'empieza-sesion', name: 'Empieza la sesión', description: 'Aviso de comienzo con fecha, hora, lugar y número de agrupaciones.', needs: ['session'], build: ctx => {
