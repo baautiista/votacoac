@@ -27,6 +27,9 @@ const g = prod.catalog.groups; const now = Date.now();
 db.prepare("INSERT INTO users(id,email,name,password_hash,recovery_hash,role,created_at) VALUES('u1','fan@ensayo.test','Fan','x','y','user',?)").run(now);
 db.prepare('INSERT INTO favorites(user_id,group_id,edition_id) VALUES(?,?,?)').run('u1', g[0].id, prod.catalog.edition.id);
 db.prepare('INSERT INTO phase_forecasts(id,user_id,edition_id,phase,selection,created_at,updated_at) VALUES(?,?,?,?,?,?,?)').run('f1', 'u1', prod.catalog.edition.id, 'top5', JSON.stringify({ Coro: g.filter(x => x.category === 'Coro').slice(0, 5).map(x => x.id), Comparsa: [], Chirigota: [], Cuarteto: [] }), now, now);
+// A bingo card tied to the first published session, as cards made on the old site would be.
+const bingoSession = prod.catalog.sessions[0]?.id;
+db.prepare('INSERT INTO bingo_cards(id,user_id,edition_id,session_id,cells,marked,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?)').run('b1', 'u1', prod.catalog.edition.id, bingoSession, '[]', JSON.stringify({ claimed: [], validated: [], reviews: {} }), now, now);
 const pending = all.filter(n => n.slice(0, 4) > from);
 db.exec('BEGIN'); try { for (const name of pending) db.exec(readFileSync(path.join(dir, name), 'utf8')); db.exec('COMMIT'); check(true, 'migraciones pendientes aplicadas sobre una base con datos', pending.join(', ')); } catch (e) { db.exec('ROLLBACK'); check(false, 'migraciones pendientes', e.message); }
 check(db.prepare("SELECT COUNT(*) n FROM favorites").get().n === 1 && db.prepare("SELECT COUNT(*) n FROM phase_forecasts").get().n === 1, 'favoritos y pronósticos intactos tras migrar');
@@ -56,6 +59,8 @@ if (preview.status !== 404) {
   const ids = s.data.catalog.sessions.flatMap(x => x.performances.map(p => p.id));
   check(s.data.catalog.groups.length === 120 && ids.every(id => id.startsWith('coac27-pre-')), 'catálogo nuevo activo con los identificadores de producción', `${s.data.catalog.groups.length} agrupaciones · ${ids.length} actuaciones`);
   check(db.prepare("SELECT COUNT(*) n FROM favorites").get().n === 1 && db.prepare("SELECT COUNT(*) n FROM phase_forecasts").get().n === 1, 'favoritos y pronósticos siguen intactos tras cargar el calendario');
+  const card = db.prepare("SELECT session_id FROM bingo_cards WHERE id='b1'").get();
+  check(card?.session_id === bingoSession && s.data.catalog.sessions.some(x => x.id === bingoSession), 'los cartones de bingo siguen ligados a una sesión que existe en el calendario nuevo', bingoSession);
   const after = await call(fresh, '/api/live'); check(after.data.contest?.started === false, 'las votaciones siguen cerradas tras cargar el calendario');
   const again = await call(fresh, '/api/admin/catalog/official', { headers: { cookie } });
   check(again.status === 200, 'una segunda vista previa indica que ya está al día', JSON.stringify(again.data).slice(0, 80));
