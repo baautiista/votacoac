@@ -1,49 +1,68 @@
 [
   {
+    "groupId": "coac27-comparsa-034",
+    "fields": [
+      "name"
+    ],
+    "rawName": "LUZCIÉRNAGAS",
+    "rawAuthor": "Francisco J. Oliveros",
+    "notes": [
+      "El PDF oficial se lee «LUZCIÉRNAGAS»; algunas webs escriben «Luciérnagas»."
+    ]
+  },
+  {
+    "groupId": "coac27-chirigota-042",
+    "fields": [
+      "name"
+    ],
+    "rawName": "LA AUTÉNTICA CARNEVALE",
+    "rawAuthor": "Jesús David Román y Javi «el Loco»",
+    "notes": [
+      "El PDF oficial se lee «LA AUTÉNTICA CARNEVALE»; otras webs escriben «carnavale» o «¡La auténtica carnevale!»."
+    ]
+  },
+  {
     "groupId": "coac27-comparsa-002",
     "fields": [
       "author"
     ],
-    "rawName": "Letras",
-    "rawAuthor": null,
-    "notes": []
+    "rawName": "LETRAS",
+    "rawAuthor": "José Daniel Menguiano y Fernando Borrallo",
+    "notes": [
+      "Autoría tomada de lawebdelcarnaval.org (no oficial). El orden oficial no incluye autores."
+    ]
   },
   {
     "groupId": "coac27-comparsa-004",
     "fields": [
       "locality"
     ],
-    "rawName": "La explosión",
+    "rawName": "LA EXPLOSIÓN",
     "rawAuthor": "Joaquín Fernández y José María Fuentes",
-    "notes": []
+    "notes": [
+      "Localidad no documentada."
+    ]
   },
   {
     "groupId": "coac27-comparsa-008",
     "fields": [
       "author"
     ],
-    "rawName": "Los inmunes",
-    "rawAuthor": null,
-    "notes": []
+    "rawName": "LOS INMUNES",
+    "rawAuthor": "Juan Miguel Sánchez «Juanmi Al Pairo»",
+    "notes": [
+      "Autoría tomada de lawebdelcarnaval.org (no oficial). El orden oficial no incluye autores."
+    ]
   },
   {
     "groupId": "coac27-comparsa-011",
     "fields": [
       "author"
     ],
-    "rawName": "Los Casapuerta",
-    "rawAuthor": null,
-    "notes": []
-  },
-  {
-    "groupId": "coac27-comparsa-012",
-    "fields": [
-      "name"
-    ],
-    "rawName": "A caparreo",
-    "rawAuthor": "Lolo Sevilla Pecci y Marcos Nogueroles",
+    "rawName": "LOS CASAPUERTA",
+    "rawAuthor": "Miguel Ángel Zampaña y José Luis Zampaña «Zampi»",
     "notes": [
-      "Revisar la lectura exacta del nombre; no se considera validada."
+      "Autoría tomada de lawebdelcarnaval.org (no oficial). El orden oficial no incluye autores."
     ]
   },
   {
@@ -51,100 +70,77 @@
     "fields": [
       "author"
     ],
-    "rawName": "Los Pitis",
-    "rawAuthor": null,
-    "notes": []
-  },
-  {
-    "groupId": "coac27-comparsa-018",
-    "fields": [
-      "name",
-      "author"
-    ],
-    "rawName": "Las princiternas [lectura dudosa]",
-    "rawAuthor": null,
-    "notes": []
+    "rawName": "LOS PITITI",
+    "rawAuthor": "Jesús Manuel Selma «El Melli», Ramón de los Ríos y Borja Romero",
+    "notes": [
+      "Autoría tomada de lawebdelcarnaval.org (no oficial). El orden oficial no incluye autores."
+    ]
   },
   {
     "groupId": "coac27-comparsa-021",
     "fields": [
       "author"
     ],
-    "rawName": "Lo perdido",
-    "rawAuthor": null,
-    "notes": []
+    "rawName": "LO PERDIDO",
+    "rawAuthor": "Hugo Flores y Ramón Jiménez",
+    "notes": [
+      "Autoría tomada de lawebdelcarnaval.org (no oficial). El orden oficial no incluye autores."
+    ]
   },
   {
     "groupId": "coac27-comparsa-023",
     "fields": [
       "author"
     ],
-    "rawName": "De puerta en puerta",
-    "rawAuthor": null,
-    "notes": []
-  },
-  {
-    "groupId": "coac27-comparsa-036",
-    "fields": [
-      "name"
-    ],
-    "rawName": "La mahalbá [lectura dudosa]",
-    "rawAuthor": "Jesús Franco",
-    "notes": []
+    "rawName": "DE PUERTA EN PUERTA",
+    "rawAuthor": "José Manuel Utrera, Ezequiel Marín y Jesús Romero",
+    "notes": [
+      "Autoría tomada de lawebdelcarnaval.org (no oficial). El orden oficial no incluye autores."
+    ]
   },
   {
     "groupId": "coac27-comparsa-040",
     "fields": [
       "author"
     ],
-    "rawName": "El relojero",
-    "rawAuthor": null,
-    "notes": []
-  },
-  {
-    "groupId": "coac27-comparsa-041",
-    "fields": [
-      "name"
-    ],
-    "rawName": "Aquí vive un comparsist… [recortado]",
-    "rawAuthor": "Marcos García y Antonio Pedrosa",
-    "notes": []
+    "rawName": "EL RELOJERO",
+    "rawAuthor": "Manuel Márquez y Manuel Márquez «Mazita»",
+    "notes": [
+      "Autoría tomada de lawebdelcarnaval.org (no oficial). El orden oficial no incluye autores."
+    ]
   },
   {
     "groupId": "coac27-comparsa-043",
     "fields": [
       "author"
     ],
-    "rawName": "Los Plateros",
-    "rawAuthor": null,
-    "notes": []
+    "rawName": "LOS PLATEROS",
+    "rawAuthor": "Francisco Javier Ramos, Francisco Jesús Gómez y Juan Manuel Moreno",
+    "notes": [
+      "Autoría tomada de lawebdelcarnaval.org (no oficial). El orden oficial no incluye autores."
+    ]
   },
   {
     "groupId": "coac27-comparsa-044",
     "fields": [
       "author"
     ],
-    "rawName": "El viejo",
-    "rawAuthor": null,
-    "notes": []
+    "rawName": "EL VIEJO",
+    "rawAuthor": "Jesús de la Puente y José Antonio Arias",
+    "notes": [
+      "Autoría tomada de lawebdelcarnaval.org (no oficial). El orden oficial no incluye autores."
+    ]
   },
   {
     "groupId": "coac27-comparsa-048",
     "fields": [
       "author"
     ],
-    "rawName": "La calle",
-    "rawAuthor": null,
-    "notes": []
-  },
-  {
-    "groupId": "coac27-chirigota-001",
-    "fields": [
-      "name"
-    ],
-    "rawName": "Pppfffff...!!! [cantidad de letras/puntuación dudosa]",
-    "rawAuthor": "Paco Castro y David Castro",
-    "notes": []
+    "rawName": "LA CALLE",
+    "rawAuthor": "Carlos Javier Noriega",
+    "notes": [
+      "Autoría tomada de lawebdelcarnaval.org (no oficial). El orden oficial no incluye autores."
+    ]
   },
   {
     "groupId": "coac27-chirigota-003",
@@ -152,65 +148,33 @@
       "author",
       "locality"
     ],
-    "rawName": "Pa haberlos matao",
-    "rawAuthor": null,
-    "notes": []
-  },
-  {
-    "groupId": "coac27-chirigota-006",
-    "fields": [
-      "name"
-    ],
-    "rawName": "Los Carapremios [lectura dudosa]",
-    "rawAuthor": "Víctor Jurado",
-    "notes": []
+    "rawName": "PA HABERLOS MATAO",
+    "rawAuthor": "Raúl Calzado, Fernando Tomás Martín y Miguel Ángel Calero",
+    "notes": [
+      "Autoría tomada de lawebdelcarnaval.org (no oficial). El orden oficial no incluye autores.",
+      "Localidad no documentada."
+    ]
   },
   {
     "groupId": "coac27-chirigota-008",
     "fields": [
       "author"
     ],
-    "rawName": "Los malage",
-    "rawAuthor": "Ale Helmo, Sergio Guillén «Tomate», Javi «El Cádiz»",
-    "notes": []
-  },
-  {
-    "groupId": "coac27-chirigota-009",
-    "fields": [
-      "name"
-    ],
-    "rawName": "Payo el mio (Especie en peligro de pr… [recortado]",
-    "rawAuthor": "Mamen Rodríguez y Lidia Sánchez",
-    "notes": []
-  },
-  {
-    "groupId": "coac27-chirigota-011",
-    "fields": [
-      "name"
-    ],
-    "rawName": "Tú va pa entro (De demoiacias manera… [recortado]",
-    "rawAuthor": "Rubén Galán",
-    "notes": []
-  },
-  {
-    "groupId": "coac27-chirigota-012",
-    "fields": [
-      "name"
-    ],
-    "rawName": "Ay ay ay como han cambiado los Jackso… [recortado]",
-    "rawAuthor": "Miguel Choza",
-    "notes": []
+    "rawName": "LOS MALAGE",
+    "rawAuthor": "Javi «el Ojo», Sergio Guillén «El Tomate» y Alejandro Sánchez",
+    "notes": [
+      "Autoría tomada de lawebdelcarnaval.org (no oficial). El orden oficial no incluye autores."
+    ]
   },
   {
     "groupId": "coac27-chirigota-014",
     "fields": [
-      "author",
-      "name"
+      "author"
     ],
-    "rawName": "5.500 + I.V.A, si no, no IVA",
-    "rawAuthor": null,
+    "rawName": "5.500 + IVA, SI NO, NO I.V.A.",
+    "rawAuthor": "Juan Pérez «Juanito Blanco» y José Antonio García",
     "notes": [
-      "Revisar ortografía, diacríticos o puntuación del nombre."
+      "Autoría tomada de lawebdelcarnaval.org (no oficial). El orden oficial no incluye autores."
     ]
   },
   {
@@ -218,28 +182,21 @@
     "fields": [
       "author"
     ],
-    "rawName": "Los que no se bajan del burro",
-    "rawAuthor": "Iván Herrera, Antoñito Molina, Juanmi Villel",
-    "notes": []
+    "rawName": "LOS QUE NO SE BAJAN DEL BURRO",
+    "rawAuthor": "Iván Herrera, Antoñito Molina y David Márquez «Carapapa»",
+    "notes": [
+      "Autoría tomada de lawebdelcarnaval.org (no oficial). El orden oficial no incluye autores."
+    ]
   },
   {
     "groupId": "coac27-chirigota-017",
     "fields": [
       "author"
     ],
-    "rawName": "Los de la cara oculta, La viña 2.0",
-    "rawAuthor": null,
-    "notes": []
-  },
-  {
-    "groupId": "coac27-chirigota-023",
-    "fields": [
-      "name"
-    ],
-    "rawName": "No va dá tú ná",
-    "rawAuthor": "Los Villegas",
+    "rawName": "LOS DE LA CARA OCULTA, LA VIÑA 2.0",
+    "rawAuthor": "Fernando Castro y Jesús Romero",
     "notes": [
-      "Revisar ortografía, diacríticos o puntuación del nombre."
+      "Autoría tomada de lawebdelcarnaval.org (no oficial). El orden oficial no incluye autores."
     ]
   },
   {
@@ -247,9 +204,11 @@
     "fields": [
       "author"
     ],
-    "rawName": "Los carajotes",
-    "rawAuthor": null,
-    "notes": []
+    "rawName": "LOS CARAJOTES",
+    "rawAuthor": "Juan Ramón Fernández Barberi",
+    "notes": [
+      "Autoría tomada de lawebdelcarnaval.org (no oficial). El orden oficial no incluye autores."
+    ]
   },
   {
     "groupId": "coac27-chirigota-026",
@@ -257,10 +216,11 @@
       "author",
       "locality"
     ],
-    "rawName": "Me llega hasta el cuello",
-    "rawAuthor": null,
+    "rawName": "ME LLEGA HASTA EL CUELLO",
+    "rawAuthor": "Juan Bautista Herranz, José Manuel Gómez-Vizcaíno y Mariano Ruiz",
     "notes": [
-      "La autoría invade visualmente la celda de localidad; revisar la imagen original."
+      "Autoría tomada de lawebdelcarnaval.org (no oficial). El orden oficial no incluye autores.",
+      "Localidad no documentada."
     ]
   },
   {
@@ -268,28 +228,21 @@
     "fields": [
       "author"
     ],
-    "rawName": "Los enganxaos",
-    "rawAuthor": null,
-    "notes": []
+    "rawName": "LOS ENGANXAOS",
+    "rawAuthor": "Jesús Rodríguez, Eder Rey, José Miguel Ballesteros y Marcos Nogueroles",
+    "notes": [
+      "Autoría tomada de lawebdelcarnaval.org (no oficial). El orden oficial no incluye autores."
+    ]
   },
   {
     "groupId": "coac27-chirigota-028",
     "fields": [
       "author"
     ],
-    "rawName": "A dos velas, los desokupas de almas",
-    "rawAuthor": null,
-    "notes": []
-  },
-  {
-    "groupId": "coac27-chirigota-029",
-    "fields": [
-      "category"
-    ],
-    "rawName": "¡Vámonos de frente!",
-    "rawAuthor": "José E. Solano y Sergio Caro",
+    "rawName": "A DOS VELAS, LOS DESOKUPAS DE ALMAS",
+    "rawAuthor": "José Antonio Segundo y Juan Luis Soto «El Cascana»",
     "notes": [
-      "La fila está en el bloque amarillo de chirigotas, pero la celda Modalidad se lee Comparsa. Requiere confirmación."
+      "Autoría tomada de lawebdelcarnaval.org (no oficial). El orden oficial no incluye autores."
     ]
   },
   {
@@ -297,119 +250,98 @@
     "fields": [
       "author"
     ],
-    "rawName": "Los muerto del frío",
-    "rawAuthor": "Carlos Acal, J. Antonio Goneba y David Corral",
-    "notes": []
+    "rawName": "LOS MUERTOS DEL FRÍO",
+    "rawAuthor": "Carlos Acal «Pakoli» y David Corrales «Sise»",
+    "notes": [
+      "Autoría tomada de lawebdelcarnaval.org (no oficial). El orden oficial no incluye autores."
+    ]
   },
   {
     "groupId": "coac27-chirigota-033",
     "fields": [
       "author"
     ],
-    "rawName": "La liga de los hombres extraordinarios",
-    "rawAuthor": "Francisco J. Fernández y Ángel Piulestán",
-    "notes": []
-  },
-  {
-    "groupId": "coac27-chirigota-034",
-    "fields": [
-      "name"
-    ],
-    "rawName": "La tita Laura (de beata a farrear aura) [lectura dudosa]",
-    "rawAuthor": "David Alvarado y J. Antonio Alvarado",
-    "notes": []
-  },
-  {
-    "groupId": "coac27-chirigota-035",
-    "fields": [
-      "name"
-    ],
-    "rawName": "Que no te enterian [lectura dudosa]",
-    "rawAuthor": "Constancio Pérez, Fran Olivera y Sergio Toro",
-    "notes": []
+    "rawName": "LA LIGA DE LOS HOMBRES EXTRAORDINARIOS",
+    "rawAuthor": "Francisco José Fernández «Toté» y Ángel Piulestán",
+    "notes": [
+      "Autoría tomada de lawebdelcarnaval.org (no oficial). El orden oficial no incluye autores."
+    ]
   },
   {
     "groupId": "coac27-chirigota-036",
     "fields": [
       "author"
     ],
-    "rawName": "Shang-bombá (así canta Pekín)",
-    "rawAuthor": "Moisés Serrano y Rubén Berea",
-    "notes": []
-  },
-  {
-    "groupId": "coac27-chirigota-037",
-    "fields": [
-      "name"
-    ],
-    "rawName": "Los ascetas de La Caleta que buscando… [recortado]",
-    "rawAuthor": "Alejandro «Peluca»",
-    "notes": []
+    "rawName": "SHANG-BOMBÁ (ASÍ CANTA PEKÍN)",
+    "rawAuthor": "Moisés Serrano",
+    "notes": [
+      "Autoría tomada de lawebdelcarnaval.org (no oficial). El orden oficial no incluye autores."
+    ]
   },
   {
     "groupId": "coac27-chirigota-038",
     "fields": [
       "author"
     ],
-    "rawName": "Que viene, que viene",
+    "rawName": "QUE VIENE, QUE VIENE",
     "rawAuthor": "David Corrales «Sise»",
-    "notes": []
+    "notes": [
+      "Autoría tomada de lawebdelcarnaval.org (no oficial). El orden oficial no incluye autores."
+    ]
   },
   {
     "groupId": "coac27-chirigota-039",
     "fields": [
       "author"
     ],
-    "rawName": "Los del pío pío",
-    "rawAuthor": null,
-    "notes": []
-  },
-  {
-    "groupId": "coac27-chirigota-040",
-    "fields": [
-      "name"
-    ],
-    "rawName": "Los que vienen de o Mar o Montes, los… [recortado]",
-    "rawAuthor": "La agrupación",
-    "notes": []
+    "rawName": "LOS DEL PIO PIO",
+    "rawAuthor": "Joaquín Boje y Andrés García",
+    "notes": [
+      "Autoría tomada de lawebdelcarnaval.org (no oficial). El orden oficial no incluye autores."
+    ]
   },
   {
     "groupId": "coac27-chirigota-041",
     "fields": [
       "author"
     ],
-    "rawName": "No salimos",
-    "rawAuthor": "Antonio Álvarez «Bizcocho» y Pablo de la Pri...",
-    "notes": []
+    "rawName": "NO SALIMOS",
+    "rawAuthor": "Antonio Álvarez «Bizcocho» y Pablo de la Prida",
+    "notes": [
+      "Autoría tomada de lawebdelcarnaval.org (no oficial). El orden oficial no incluye autores."
+    ]
   },
   {
     "groupId": "coac27-chirigota-042",
     "fields": [
       "author"
     ],
-    "rawName": "La auténtica carnavale",
-    "rawAuthor": "Jesús David Román y Francisco Javier Gallar",
-    "notes": []
+    "rawName": "LA AUTÉNTICA CARNEVALE",
+    "rawAuthor": "Jesús David Román y Javi «el Loco»",
+    "notes": [
+      "Autoría tomada de lawebdelcarnaval.org (no oficial). El orden oficial no incluye autores."
+    ]
   },
   {
     "groupId": "coac27-chirigota-043",
     "fields": [
       "author"
     ],
-    "rawName": "Los últimos de la fila",
-    "rawAuthor": null,
-    "notes": []
+    "rawName": "LOS ÚLTIMOS DE LA FILA",
+    "rawAuthor": "Javi Tinoco, Gonzalo Madrid y Manuel Benítez",
+    "notes": [
+      "Autoría tomada de lawebdelcarnaval.org (no oficial). El orden oficial no incluye autores."
+    ]
   },
   {
     "groupId": "coac27-chirigota-045",
     "fields": [
-      "author",
-      "name"
+      "author"
     ],
-    "rawName": "Voxes Negas (Prioridad Nazi-Oná)",
-    "rawAuthor": "Juanma Bouchano y Moisés Botana",
+    "rawName": "VOXES NEGRAS (PRIORIDAD NAZI-ONÁ)",
+    "rawAuthor": "Juan Manuel Bocuñano, Moisés Rodríguez y Daniel José Rodríguez",
     "notes": [
-      "Revisar ortografía, diacríticos o puntuación del nombre."
+      "Autoría tomada de lawebdelcarnaval.org (no oficial). El orden oficial no incluye autores."
     ]
   },
   {
@@ -417,37 +349,32 @@
     "fields": [
       "author"
     ],
-    "rawName": "Cádiz in love",
-    "rawAuthor": "Victoriano Cano, F. Sevilla Pecci y Luis A. Be...",
-    "notes": []
+    "rawName": "CÁDIZ IN LOVE",
+    "rawAuthor": "Victoriano Cano y Francisco Javier Sevilla",
+    "notes": [
+      "Autoría tomada de lawebdelcarnaval.org (no oficial). El orden oficial no incluye autores."
+    ]
   },
   {
     "groupId": "coac27-coro-004",
     "fields": [
       "author"
     ],
-    "rawName": "El coro de P. R.",
-    "rawAuthor": "Francisco J. Fernández y Juan Carlos Mor...",
-    "notes": []
+    "rawName": "EL CORO DE P.R.",
+    "rawAuthor": "Francisco José Fernández «Toté»",
+    "notes": [
+      "Autoría tomada de lawebdelcarnaval.org (no oficial). El orden oficial no incluye autores."
+    ]
   },
   {
     "groupId": "coac27-coro-005",
     "fields": [
       "author"
     ],
-    "rawName": "El guirigay",
-    "rawAuthor": "Emilio Gutiérrez, Antonio Rodríguez y Manu...",
-    "notes": []
-  },
-  {
-    "groupId": "coac27-coro-008",
-    "fields": [
-      "name"
-    ],
-    "rawName": "La Rebujina",
-    "rawAuthor": "Álvaro García y Jesús Rivera",
+    "rawName": "EL GUIRIGAY",
+    "rawAuthor": "Emilio Gutiérrez, Emilio Gutiérrez Moreno, Antonio Rodríguez «El Maera» y Manuel Alvarado",
     "notes": [
-      "Revisar la vocal central del nombre en el original."
+      "Autoría tomada de lawebdelcarnaval.org (no oficial). El orden oficial no incluye autores."
     ]
   },
   {
@@ -455,72 +382,65 @@
     "fields": [
       "author"
     ],
-    "rawName": "Los Napoleones",
-    "rawAuthor": "Julio Pardo, Antonio Rivas y Canijo de Carm...",
-    "notes": []
+    "rawName": "LOS NAPOLEONES",
+    "rawAuthor": "Antonio Rivas y Antonio Pedro Serrano «El Canijo»",
+    "notes": [
+      "Autoría tomada de lawebdelcarnaval.org (no oficial). El orden oficial no incluye autores."
+    ]
   },
   {
     "groupId": "coac27-coro-010",
     "fields": [
       "author"
     ],
-    "rawName": "Pancho Villa y su brigada amarilla",
-    "rawAuthor": "José M. Valdés, César de Cózar, José M. C...",
-    "notes": []
+    "rawName": "PANCHO VILLA Y SU BRIGADA AMARILLA",
+    "rawAuthor": "José Manuel Valdés, Cesáreo López y José Manuel Martínez «Taka»",
+    "notes": [
+      "Autoría tomada de lawebdelcarnaval.org (no oficial). El orden oficial no incluye autores."
+    ]
   },
   {
     "groupId": "coac27-coro-015",
     "fields": [
       "author"
     ],
-    "rawName": "Los Calichas",
-    "rawAuthor": "José Luis Orellana, Jesús Bernal, K. Álvarez",
-    "notes": []
+    "rawName": "LOS CALICHAS",
+    "rawAuthor": "José Luis Orellana y Juan Rodríguez",
+    "notes": [
+      "Autoría tomada de lawebdelcarnaval.org (no oficial). El orden oficial no incluye autores."
+    ]
   },
   {
     "groupId": "coac27-coro-017",
     "fields": [
       "author"
     ],
-    "rawName": "El visado",
-    "rawAuthor": "Francisco Linares y Daniel So...",
-    "notes": []
+    "rawName": "EL VISADO",
+    "rawAuthor": "Francisco Rosales y Daniel Rosales",
+    "notes": [
+      "Autoría tomada de lawebdelcarnaval.org (no oficial). El orden oficial no incluye autores."
+    ]
   },
   {
     "groupId": "coac27-cuarteto-001",
     "fields": [
-      "name",
       "author"
     ],
-    "rawName": "Un cuarteto para enmar… [recortado]",
-    "rawAuthor": "Juan Antonio Chulián, Rubén Orihuela y Jua...",
-    "notes": []
+    "rawName": "UN CUARTETO PARA ENMARCAR",
+    "rawAuthor": "Juan Antonio Chulián, Rubén Orihuela y Juan Antonio Díaz",
+    "notes": [
+      "Autoría tomada de lawebdelcarnaval.org (no oficial). El orden oficial no incluye autores."
+    ]
   },
   {
     "groupId": "coac27-cuarteto-004",
     "fields": [
       "author"
     ],
-    "rawName": "El incendiario de Cádiz",
-    "rawAuthor": "Caro y Perdi...",
-    "notes": []
-  },
-  {
-    "groupId": "coac27-cuarteto-005",
-    "fields": [
-      "name"
-    ],
-    "rawName": "De aqui no se mueve ni… [recortado]",
-    "rawAuthor": "José M. Soto y Francisco M. Amador",
-    "notes": []
-  },
-  {
-    "groupId": "coac27-cuarteto-008",
-    "fields": [
-      "name"
-    ],
-    "rawName": "No me pises que llevo las… [recortado]",
-    "rawAuthor": "Jorge Gil y Bizcocho",
-    "notes": []
+    "rawName": "EL INCENDIARIO DE CÁDIZ",
+    "rawAuthor": "David Caro",
+    "notes": [
+      "Autoría tomada de lawebdelcarnaval.org (no oficial). El orden oficial no incluye autores."
+    ]
   }
 ]

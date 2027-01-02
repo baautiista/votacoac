@@ -17,23 +17,23 @@
       "imageHint": "",
       "locality": "San Fernando",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Martilleando"
+      "sourceLabel": "MARTILLEANDO"
     },
     {
       "id": "coac27-comparsa-002",
       "name": "Letras",
       "category": "Comparsa",
-      "author": "",
+      "author": "José Daniel Menguiano y Fernando Borrallo",
       "description": "",
       "imageUrl": "",
       "imageHint": "",
       "locality": "Cortegana (Huelva)",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría según lawebdelcarnaval.org (fuente no oficial, pendiente de confirmar); localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Letras"
+      "sourceLabel": "LETRAS"
     },
     {
       "id": "coac27-comparsa-003",
@@ -45,9 +45,9 @@
       "imageHint": "",
       "locality": "Cádiz",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Los soñadores"
+      "sourceLabel": "LOS SOÑADORES"
     },
     {
       "id": "coac27-comparsa-004",
@@ -59,9 +59,9 @@
       "imageHint": "",
       "locality": "",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "La explosión"
+      "sourceLabel": "LA EXPLOSIÓN"
     },
     {
       "id": "coac27-comparsa-005",
@@ -73,9 +73,9 @@
       "imageHint": "",
       "locality": "Vilches",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "La fábrica"
+      "sourceLabel": "LA FÁBRICA"
     },
     {
       "id": "coac27-comparsa-006",
@@ -87,13 +87,13 @@
       "imageHint": "",
       "locality": "Isla Cristina",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Coser y Cantar"
+      "sourceLabel": "COSER Y CANTAR"
     },
     {
       "id": "coac27-comparsa-007",
-      "name": "En la orilla de la Caleta",
+      "name": "En la orillita de la Caleta",
       "category": "Comparsa",
       "author": "Hermanos Pastrana",
       "description": "",
@@ -101,23 +101,23 @@
       "imageHint": "",
       "locality": "Cádiz",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "En la orilla de la Caleta"
+      "sourceLabel": "EN LA ORILLITA DE LA CALETA"
     },
     {
       "id": "coac27-comparsa-008",
       "name": "Los inmunes",
       "category": "Comparsa",
-      "author": "",
+      "author": "Juan Miguel Sánchez «Juanmi Al Pairo»",
       "description": "",
       "imageUrl": "",
       "imageHint": "",
       "locality": "Morón",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría según lawebdelcarnaval.org (fuente no oficial, pendiente de confirmar); localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Los inmunes"
+      "sourceLabel": "LOS INMUNES"
     },
     {
       "id": "coac27-comparsa-009",
@@ -129,9 +129,9 @@
       "imageHint": "",
       "locality": "Cádiz",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "La Elegida"
+      "sourceLabel": "LA ELEGIDA"
     },
     {
       "id": "coac27-comparsa-010",
@@ -143,27 +143,27 @@
       "imageHint": "",
       "locality": "Cádiz",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "La Gaditana"
+      "sourceLabel": "LA GADITANA"
     },
     {
       "id": "coac27-comparsa-011",
       "name": "Los Casapuerta",
       "category": "Comparsa",
-      "author": "",
+      "author": "Miguel Ángel Zampaña y José Luis Zampaña «Zampi»",
       "description": "",
       "imageUrl": "",
       "imageHint": "",
       "locality": "El Puerto",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría según lawebdelcarnaval.org (fuente no oficial, pendiente de confirmar); localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Los Casapuerta"
+      "sourceLabel": "LOS CASAPUERTA"
     },
     {
       "id": "coac27-comparsa-012",
-      "name": "A caparreo",
+      "name": "A caraperro",
       "category": "Comparsa",
       "author": "Lolo Sevilla Pecci y Marcos Nogueroles",
       "description": "Nombre pendiente de revisión en el listado aportado.",
@@ -171,9 +171,9 @@
       "imageHint": "",
       "locality": "Chiclana",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
-      "needsReview": true,
-      "sourceLabel": "A caparreo"
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
+      "needsReview": false,
+      "sourceLabel": "A CARAPERRO"
     },
     {
       "id": "coac27-comparsa-013",
@@ -185,23 +185,23 @@
       "imageHint": "",
       "locality": "Cádiz",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "OBDC por amor a Cádiz"
+      "sourceLabel": "OBDC POR AMOR A CÁDIZ"
     },
     {
       "id": "coac27-comparsa-014",
-      "name": "Los Pitis",
+      "name": "Los pititi",
       "category": "Comparsa",
-      "author": "",
+      "author": "Jesús Manuel Selma «El Melli», Ramón de los Ríos y Borja Romero",
       "description": "",
       "imageUrl": "",
       "imageHint": "",
       "locality": "El Puerto",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría según lawebdelcarnaval.org (fuente no oficial, pendiente de confirmar); localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Los Pitis"
+      "sourceLabel": "LOS PITITI"
     },
     {
       "id": "coac27-comparsa-015",
@@ -213,9 +213,9 @@
       "imageHint": "",
       "locality": "Cádiz",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "La Mascarada"
+      "sourceLabel": "LA MASCARADA"
     },
     {
       "id": "coac27-comparsa-016",
@@ -227,9 +227,9 @@
       "imageHint": "",
       "locality": "Cádiz",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "La Plaga"
+      "sourceLabel": "LA PLAGA"
     },
     {
       "id": "coac27-comparsa-017",
@@ -241,23 +241,9 @@
       "imageHint": "",
       "locality": "Cádiz",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "La primavera"
-    },
-    {
-      "id": "coac27-comparsa-018",
-      "name": "Las princiternas",
-      "category": "Comparsa",
-      "author": "",
-      "description": "Nombre pendiente de revisión en el listado aportado.",
-      "imageUrl": "",
-      "imageHint": "",
-      "locality": "Cádiz",
-      "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
-      "needsReview": true,
-      "sourceLabel": "Las princiternas [lectura dudosa]"
+      "sourceLabel": "LA PRIMAVERA"
     },
     {
       "id": "coac27-comparsa-019",
@@ -269,9 +255,9 @@
       "imageHint": "",
       "locality": "Cádiz",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "La copla sencilla"
+      "sourceLabel": "LA COPLA SENCILLA"
     },
     {
       "id": "coac27-comparsa-020",
@@ -283,27 +269,27 @@
       "imageHint": "",
       "locality": "Sevilla",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Al alba"
+      "sourceLabel": "AL ALBA"
     },
     {
       "id": "coac27-comparsa-021",
       "name": "Lo perdido",
       "category": "Comparsa",
-      "author": "",
+      "author": "Hugo Flores y Ramón Jiménez",
       "description": "",
       "imageUrl": "",
       "imageHint": "",
       "locality": "Alcalá de Guadaíra",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría según lawebdelcarnaval.org (fuente no oficial, pendiente de confirmar); localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Lo perdido"
+      "sourceLabel": "LO PERDIDO"
     },
     {
       "id": "coac27-comparsa-022",
-      "name": "Los universitarios",
+      "name": "Los universibarrios",
       "category": "Comparsa",
       "author": "J. A. López Molina y J. A. López Rendón",
       "description": "",
@@ -311,27 +297,27 @@
       "imageHint": "",
       "locality": "Algeciras",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Los universitarios"
+      "sourceLabel": "LOS UNIVERSIBARRIOS"
     },
     {
       "id": "coac27-comparsa-023",
       "name": "De puerta en puerta",
       "category": "Comparsa",
-      "author": "",
+      "author": "José Manuel Utrera, Ezequiel Marín y Jesús Romero",
       "description": "",
       "imageUrl": "",
       "imageHint": "",
       "locality": "Dos Hermanas",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría según lawebdelcarnaval.org (fuente no oficial, pendiente de confirmar); localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "De puerta en puerta"
+      "sourceLabel": "DE PUERTA EN PUERTA"
     },
     {
       "id": "coac27-comparsa-024",
-      "name": "Oh claro que si mi amo",
+      "name": "Oh, claro que sí, mi amo",
       "category": "Comparsa",
       "author": "José Barrios",
       "description": "",
@@ -339,9 +325,9 @@
       "imageHint": "",
       "locality": "Cádiz",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Oh claro que si mi amo"
+      "sourceLabel": "OH, CLARO QUE SÍ, MI AMO"
     },
     {
       "id": "coac27-comparsa-025",
@@ -353,9 +339,9 @@
       "imageHint": "",
       "locality": "Sevilla",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "La farsa"
+      "sourceLabel": "LA FARSA"
     },
     {
       "id": "coac27-comparsa-026",
@@ -367,9 +353,9 @@
       "imageHint": "",
       "locality": "Cádiz",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Los herederos"
+      "sourceLabel": "LOS HEREDEROS"
     },
     {
       "id": "coac27-comparsa-027",
@@ -381,9 +367,9 @@
       "imageHint": "",
       "locality": "Chipiona",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "La joya de la Corona"
+      "sourceLabel": "LA JOYA DE LA CORONA"
     },
     {
       "id": "coac27-comparsa-028",
@@ -395,9 +381,9 @@
       "imageHint": "",
       "locality": "Conil",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Los Chalaos"
+      "sourceLabel": "LOS CHALAOS"
     },
     {
       "id": "coac27-comparsa-029",
@@ -409,9 +395,9 @@
       "imageHint": "",
       "locality": "Cádiz",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "La razón de volver"
+      "sourceLabel": "LA RAZÓN DE VOLVER"
     },
     {
       "id": "coac27-comparsa-030",
@@ -423,9 +409,9 @@
       "imageHint": "",
       "locality": "Cádiz",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Los Pecadores"
+      "sourceLabel": "LOS PECADORES"
     },
     {
       "id": "coac27-comparsa-031",
@@ -437,9 +423,9 @@
       "imageHint": "",
       "locality": "El Bosque",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Los coloristas"
+      "sourceLabel": "LOS COLORISTAS"
     },
     {
       "id": "coac27-comparsa-032",
@@ -451,9 +437,9 @@
       "imageHint": "",
       "locality": "Sevilla",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "La Clandestina"
+      "sourceLabel": "LA CLANDESTINA"
     },
     {
       "id": "coac27-comparsa-033",
@@ -465,13 +451,13 @@
       "imageHint": "",
       "locality": "Alcalá de Guadaíra",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "La Lola"
+      "sourceLabel": "LA LOLA"
     },
     {
       "id": "coac27-comparsa-034",
-      "name": "Luciérnagas",
+      "name": "Luzciérnagas",
       "category": "Comparsa",
       "author": "Francisco J. Oliveros",
       "description": "",
@@ -479,27 +465,13 @@
       "imageHint": "",
       "locality": "Sanlúcar de Barrameda",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
-      "needsReview": false,
-      "sourceLabel": "Luciérnagas"
-    },
-    {
-      "id": "coac27-comparsa-035",
-      "name": "Los Juguetes",
-      "category": "Comparsa",
-      "author": "Josemi Romero y Juan Sánchez",
-      "description": "",
-      "imageUrl": "",
-      "imageHint": "",
-      "locality": "Ceuta",
-      "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
-      "needsReview": false,
-      "sourceLabel": "Los Juguetes"
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
+      "needsReview": true,
+      "sourceLabel": "LUZCIÉRNAGAS"
     },
     {
       "id": "coac27-comparsa-036",
-      "name": "La mahalbá",
+      "name": "La malhablá",
       "category": "Comparsa",
       "author": "Jesús Franco",
       "description": "Nombre pendiente de revisión en el listado aportado.",
@@ -507,9 +479,9 @@
       "imageHint": "",
       "locality": "Tarifa",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
-      "needsReview": true,
-      "sourceLabel": "La mahalbá [lectura dudosa]"
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
+      "needsReview": false,
+      "sourceLabel": "LA MALHABLÁ"
     },
     {
       "id": "coac27-comparsa-037",
@@ -521,9 +493,9 @@
       "imageHint": "",
       "locality": "Cádiz",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Los torpes"
+      "sourceLabel": "LOS TORPES"
     },
     {
       "id": "coac27-comparsa-038",
@@ -535,9 +507,9 @@
       "imageHint": "",
       "locality": "Cádiz",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "El parlamento"
+      "sourceLabel": "EL PARLAMENTO"
     },
     {
       "id": "coac27-comparsa-039",
@@ -549,27 +521,27 @@
       "imageHint": "",
       "locality": "Chiclana",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Sin salida"
+      "sourceLabel": "SIN SALIDA"
     },
     {
       "id": "coac27-comparsa-040",
       "name": "El relojero",
       "category": "Comparsa",
-      "author": "",
+      "author": "Manuel Márquez y Manuel Márquez «Mazita»",
       "description": "",
       "imageUrl": "",
       "imageHint": "",
       "locality": "Alcalá de Guadaíra",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría según lawebdelcarnaval.org (fuente no oficial, pendiente de confirmar); localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "El relojero"
+      "sourceLabel": "EL RELOJERO"
     },
     {
       "id": "coac27-comparsa-041",
-      "name": "Aquí vive un comparsist…",
+      "name": "Aquí vive un comparsista",
       "category": "Comparsa",
       "author": "Marcos García y Antonio Pedrosa",
       "description": "Nombre pendiente de revisión en el listado aportado.",
@@ -577,9 +549,9 @@
       "imageHint": "",
       "locality": "Chipiona",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
-      "needsReview": true,
-      "sourceLabel": "Aquí vive un comparsist… [recortado]"
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
+      "needsReview": false,
+      "sourceLabel": "AQUÍ VIVE UN COMPARSISTA"
     },
     {
       "id": "coac27-comparsa-042",
@@ -591,37 +563,37 @@
       "imageHint": "",
       "locality": "Cádiz",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Los Escorpiones"
+      "sourceLabel": "LOS ESCORPIONES"
     },
     {
       "id": "coac27-comparsa-043",
       "name": "Los Plateros",
       "category": "Comparsa",
-      "author": "",
+      "author": "Francisco Javier Ramos, Francisco Jesús Gómez y Juan Manuel Moreno",
       "description": "",
       "imageUrl": "",
       "imageHint": "",
       "locality": "Alcalá de Guadaíra",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría según lawebdelcarnaval.org (fuente no oficial, pendiente de confirmar); localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Los Plateros"
+      "sourceLabel": "LOS PLATEROS"
     },
     {
       "id": "coac27-comparsa-044",
       "name": "El viejo",
       "category": "Comparsa",
-      "author": "",
+      "author": "Jesús de la Puente y José Antonio Arias",
       "description": "",
       "imageUrl": "",
       "imageHint": "",
       "locality": "Sevilla",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría según lawebdelcarnaval.org (fuente no oficial, pendiente de confirmar); localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "El viejo"
+      "sourceLabel": "EL VIEJO"
     },
     {
       "id": "coac27-comparsa-045",
@@ -633,9 +605,9 @@
       "imageHint": "",
       "locality": "Cádiz",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "El cántaro y la fuente"
+      "sourceLabel": "EL CÁNTARO Y LA FUENTE"
     },
     {
       "id": "coac27-comparsa-046",
@@ -647,9 +619,9 @@
       "imageHint": "",
       "locality": "Cádiz",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "La Pepa"
+      "sourceLabel": "LA PEPA"
     },
     {
       "id": "coac27-comparsa-047",
@@ -661,23 +633,23 @@
       "imageHint": "",
       "locality": "Cádiz",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Las Cloacas"
+      "sourceLabel": "LAS CLOACAS"
     },
     {
       "id": "coac27-comparsa-048",
       "name": "La calle",
       "category": "Comparsa",
-      "author": "",
+      "author": "Carlos Javier Noriega",
       "description": "",
       "imageUrl": "",
       "imageHint": "",
       "locality": "El Puerto",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría según lawebdelcarnaval.org (fuente no oficial, pendiente de confirmar); localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "La calle"
+      "sourceLabel": "LA CALLE"
     },
     {
       "id": "coac27-comparsa-049",
@@ -689,9 +661,9 @@
       "imageHint": "",
       "locality": "Bollullos Par del Condado",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Volver"
+      "sourceLabel": "VOLVER"
     },
     {
       "id": "coac27-comparsa-050",
@@ -703,9 +675,9 @@
       "imageHint": "",
       "locality": "Marbella",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Mentiras"
+      "sourceLabel": "MENTIRAS"
     },
     {
       "id": "coac27-comparsa-051",
@@ -717,9 +689,9 @@
       "imageHint": "",
       "locality": "Málaga",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Los hijos del pueblo"
+      "sourceLabel": "LOS HIJOS DEL PUEBLO"
     },
     {
       "id": "coac27-comparsa-052",
@@ -731,9 +703,9 @@
       "imageHint": "",
       "locality": "Alcalá de Guadaíra",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Las Paletas"
+      "sourceLabel": "LAS PALETAS"
     },
     {
       "id": "coac27-comparsa-053",
@@ -745,9 +717,9 @@
       "imageHint": "",
       "locality": "Madrid",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "El refugio"
+      "sourceLabel": "EL REFUGIO"
     },
     {
       "id": "coac27-comparsa-054",
@@ -759,9 +731,9 @@
       "imageHint": "",
       "locality": "Martos (Jaén)",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Los Majaretas"
+      "sourceLabel": "LOS MAJARETAS"
     },
     {
       "id": "coac27-comparsa-055",
@@ -773,9 +745,9 @@
       "imageHint": "",
       "locality": "Granada",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "El llavero"
+      "sourceLabel": "EL LLAVERO"
     },
     {
       "id": "coac27-chirigota-001",
@@ -787,9 +759,9 @@
       "imageHint": "",
       "locality": "Écija",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
-      "needsReview": true,
-      "sourceLabel": "Pppfffff...!!! [cantidad de letras/puntuación dudosa]"
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
+      "needsReview": false,
+      "sourceLabel": "PPPFFFFF...!!!"
     },
     {
       "id": "coac27-chirigota-002",
@@ -801,23 +773,23 @@
       "imageHint": "",
       "locality": "Cádiz",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Calienta que sales"
+      "sourceLabel": "CALIENTA QUE SALES"
     },
     {
       "id": "coac27-chirigota-003",
       "name": "Pa haberlos matao",
       "category": "Chirigota",
-      "author": "",
+      "author": "Raúl Calzado, Fernando Tomás Martín y Miguel Ángel Calero",
       "description": "",
       "imageUrl": "",
       "imageHint": "",
       "locality": "",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría según lawebdelcarnaval.org (fuente no oficial, pendiente de confirmar); localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Pa haberlos matao"
+      "sourceLabel": "PA HABERLOS MATAO"
     },
     {
       "id": "coac27-chirigota-004",
@@ -829,9 +801,9 @@
       "imageHint": "",
       "locality": "Cádiz",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Adetrás Andalucía"
+      "sourceLabel": "ADETRÁS ANDALUCÍA"
     },
     {
       "id": "coac27-chirigota-005",
@@ -843,9 +815,9 @@
       "imageHint": "",
       "locality": "Algeciras",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Estamos en el Chasis"
+      "sourceLabel": "ESTAMOS EN EL CHASIS"
     },
     {
       "id": "coac27-chirigota-006",
@@ -857,9 +829,9 @@
       "imageHint": "",
       "locality": "Cádiz",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
-      "needsReview": true,
-      "sourceLabel": "Los Carapremios [lectura dudosa]"
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
+      "needsReview": false,
+      "sourceLabel": "LOS CARAPREMIOS"
     },
     {
       "id": "coac27-chirigota-007",
@@ -871,27 +843,27 @@
       "imageHint": "",
       "locality": "Cádiz",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Las antiguas"
+      "sourceLabel": "LAS ANTIGUAS"
     },
     {
       "id": "coac27-chirigota-008",
       "name": "Los malage",
       "category": "Chirigota",
-      "author": "",
+      "author": "Javi «el Ojo», Sergio Guillén «El Tomate» y Alejandro Sánchez",
       "description": "",
       "imageUrl": "",
       "imageHint": "",
       "locality": "Cádiz",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría según lawebdelcarnaval.org (fuente no oficial, pendiente de confirmar); localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Los malage"
+      "sourceLabel": "LOS MALAGE"
     },
     {
       "id": "coac27-chirigota-009",
-      "name": "Payo el mio (Especie en peligro de pr…",
+      "name": "Payoyo el mío (Especie en peligro de propagación)",
       "category": "Chirigota",
       "author": "Mamen Rodríguez y Lidia Sánchez",
       "description": "Nombre pendiente de revisión en el listado aportado.",
@@ -899,9 +871,9 @@
       "imageHint": "",
       "locality": "Cádiz",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
-      "needsReview": true,
-      "sourceLabel": "Payo el mio (Especie en peligro de pr… [recortado]"
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
+      "needsReview": false,
+      "sourceLabel": "PAYOYO EL MIO (ESPECIE EN PELIGRO DE PROPAGACIÓN)"
     },
     {
       "id": "coac27-chirigota-010",
@@ -913,13 +885,13 @@
       "imageHint": "",
       "locality": "San Fernando",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
       "sourceLabel": "TR14J3"
     },
     {
       "id": "coac27-chirigota-011",
-      "name": "Tú va pa entro (De demoiacias manera…",
+      "name": "Tu va pa entro (De demoniacas maneras)",
       "category": "Chirigota",
       "author": "Rubén Galán",
       "description": "Nombre pendiente de revisión en el listado aportado.",
@@ -927,13 +899,13 @@
       "imageHint": "",
       "locality": "Sanlúcar de Barrameda",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
-      "needsReview": true,
-      "sourceLabel": "Tú va pa entro (De demoiacias manera… [recortado]"
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
+      "needsReview": false,
+      "sourceLabel": "TU VA PA ENTRO (DE DEMONIACAS MANERAS)"
     },
     {
       "id": "coac27-chirigota-012",
-      "name": "Ay ay ay como han cambiado los Jackso…",
+      "name": "Ay, ay, ay... como han cambiao los Jackson Five",
       "category": "Chirigota",
       "author": "Miguel Choza",
       "description": "Nombre pendiente de revisión en el listado aportado.",
@@ -941,9 +913,9 @@
       "imageHint": "",
       "locality": "Cádiz",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
-      "needsReview": true,
-      "sourceLabel": "Ay ay ay como han cambiado los Jackso… [recortado]"
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
+      "needsReview": false,
+      "sourceLabel": "AY, AY, AY...COMO HAN CAMBIAO LOS JACKSON FIVE"
     },
     {
       "id": "coac27-chirigota-013",
@@ -955,23 +927,23 @@
       "imageHint": "",
       "locality": "La Rinconada",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Las invisibles"
+      "sourceLabel": "LAS INVISIBLES"
     },
     {
       "id": "coac27-chirigota-014",
-      "name": "5.500 + I.V.A, si no, no IVA",
+      "name": "5.500 + IVA, si no, no I.V.A.",
       "category": "Chirigota",
-      "author": "",
+      "author": "Juan Pérez «Juanito Blanco» y José Antonio García",
       "description": "Nombre pendiente de revisión en el listado aportado.",
       "imageUrl": "",
       "imageHint": "",
       "locality": "Chiclana",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
-      "needsReview": true,
-      "sourceLabel": "5.500 + I.V.A, si no, no IVA"
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría según lawebdelcarnaval.org (fuente no oficial, pendiente de confirmar); localidad: listado aportado por el propietario",
+      "needsReview": false,
+      "sourceLabel": "5.500 + IVA, SI NO, NO I.V.A."
     },
     {
       "id": "coac27-chirigota-015",
@@ -983,37 +955,37 @@
       "imageHint": "",
       "locality": "Cádiz",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Los que van detrás de la raya"
+      "sourceLabel": "LOS QUE VAN DETRÁS DE LA RAYA"
     },
     {
       "id": "coac27-chirigota-016",
       "name": "Los que no se bajan del burro",
       "category": "Chirigota",
-      "author": "",
+      "author": "Iván Herrera, Antoñito Molina y David Márquez «Carapapa»",
       "description": "",
       "imageUrl": "",
       "imageHint": "",
       "locality": "Rota",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría según lawebdelcarnaval.org (fuente no oficial, pendiente de confirmar); localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Los que no se bajan del burro"
+      "sourceLabel": "LOS QUE NO SE BAJAN DEL BURRO"
     },
     {
       "id": "coac27-chirigota-017",
       "name": "Los de la cara oculta, La viña 2.0",
       "category": "Chirigota",
-      "author": "",
+      "author": "Fernando Castro y Jesús Romero",
       "description": "",
       "imageUrl": "",
       "imageHint": "",
       "locality": "Cádiz",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría según lawebdelcarnaval.org (fuente no oficial, pendiente de confirmar); localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Los de la cara oculta, La viña 2.0"
+      "sourceLabel": "LOS DE LA CARA OCULTA, LA VIÑA 2.0"
     },
     {
       "id": "coac27-chirigota-018",
@@ -1025,9 +997,9 @@
       "imageHint": "",
       "locality": "Salar",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Si queréis venir, venid"
+      "sourceLabel": "SI QUERÉIS VENIR, VENID"
     },
     {
       "id": "coac27-chirigota-019",
@@ -1039,9 +1011,9 @@
       "imageHint": "",
       "locality": "Cádiz",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Los de la plaza pinto"
+      "sourceLabel": "LOS DE LA PLAZA PINTO"
     },
     {
       "id": "coac27-chirigota-020",
@@ -1053,13 +1025,13 @@
       "imageHint": "",
       "locality": "Cádiz",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Una chirigota sin filtro"
+      "sourceLabel": "UNA CHIRIGOTA SIN FILTRO"
     },
     {
       "id": "coac27-chirigota-021",
-      "name": "El mario de tu hermana",
+      "name": "El mario de turmana",
       "category": "Chirigota",
       "author": "Juan Carlos Nevado y Jesús Melero",
       "description": "",
@@ -1067,9 +1039,9 @@
       "imageHint": "",
       "locality": "Sevilla",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "El mario de tu hermana"
+      "sourceLabel": "EL MARIO DE TURMANA"
     },
     {
       "id": "coac27-chirigota-022",
@@ -1081,9 +1053,9 @@
       "imageHint": "",
       "locality": "Gines",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "¿Qué pinto yo aquí?"
+      "sourceLabel": "¿QUÉ PINTO YO AQUÍ?"
     },
     {
       "id": "coac27-chirigota-023",
@@ -1095,9 +1067,9 @@
       "imageHint": "",
       "locality": "Cádiz",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
-      "needsReview": true,
-      "sourceLabel": "No va dá tú ná"
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
+      "needsReview": false,
+      "sourceLabel": "NO VA DÁ TÚ NÁ"
     },
     {
       "id": "coac27-chirigota-024",
@@ -1109,93 +1081,93 @@
       "imageHint": "",
       "locality": "Cádiz",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Los hijos de ruta"
+      "sourceLabel": "LOS HIJOS DE RUTA"
     },
     {
       "id": "coac27-chirigota-025",
       "name": "Los carajotes",
       "category": "Chirigota",
-      "author": "",
+      "author": "Juan Ramón Fernández Barberi",
       "description": "",
       "imageUrl": "",
       "imageHint": "",
       "locality": "San Fernando",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría según lawebdelcarnaval.org (fuente no oficial, pendiente de confirmar); localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Los carajotes"
+      "sourceLabel": "LOS CARAJOTES"
     },
     {
       "id": "coac27-chirigota-026",
       "name": "Me llega hasta el cuello",
       "category": "Chirigota",
-      "author": "",
+      "author": "Juan Bautista Herranz, José Manuel Gómez-Vizcaíno y Mariano Ruiz",
       "description": "",
       "imageUrl": "",
       "imageHint": "",
       "locality": "",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría según lawebdelcarnaval.org (fuente no oficial, pendiente de confirmar); localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Me llega hasta el cuello"
+      "sourceLabel": "ME LLEGA HASTA EL CUELLO"
     },
     {
       "id": "coac27-chirigota-027",
       "name": "Los enganxaos",
       "category": "Chirigota",
-      "author": "",
+      "author": "Jesús Rodríguez, Eder Rey, José Miguel Ballesteros y Marcos Nogueroles",
       "description": "",
       "imageUrl": "",
       "imageHint": "",
       "locality": "Sevilla",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría según lawebdelcarnaval.org (fuente no oficial, pendiente de confirmar); localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Los enganxaos"
+      "sourceLabel": "LOS ENGANXAOS"
     },
     {
       "id": "coac27-chirigota-028",
       "name": "A dos velas, los desokupas de almas",
       "category": "Chirigota",
-      "author": "",
+      "author": "José Antonio Segundo y Juan Luis Soto «El Cascana»",
       "description": "",
       "imageUrl": "",
       "imageHint": "",
       "locality": "Cádiz",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría según lawebdelcarnaval.org (fuente no oficial, pendiente de confirmar); localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "A dos velas, los desokupas de almas"
+      "sourceLabel": "A DOS VELAS, LOS DESOKUPAS DE ALMAS"
     },
     {
       "id": "coac27-chirigota-029",
       "name": "¡Vámonos de frente!",
-      "category": "Comparsa",
+      "category": "Chirigota",
       "author": "José E. Solano y Sergio Caro",
       "description": "",
       "imageUrl": "",
       "imageHint": "",
       "locality": "Camas",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "¡Vámonos de frente!"
+      "sourceLabel": "¡VÁMONOS DE FRENTE!"
     },
     {
       "id": "coac27-chirigota-030",
-      "name": "Los muerto del frío",
+      "name": "Los muertos del frío",
       "category": "Chirigota",
-      "author": "",
+      "author": "Carlos Acal «Pakoli» y David Corrales «Sise»",
       "description": "",
       "imageUrl": "",
       "imageHint": "",
       "locality": "Dos Hermanas",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría según lawebdelcarnaval.org (fuente no oficial, pendiente de confirmar); localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Los muerto del frío"
+      "sourceLabel": "LOS MUERTOS DEL FRÍO"
     },
     {
       "id": "coac27-chirigota-031",
@@ -1207,41 +1179,27 @@
       "imageHint": "",
       "locality": "Cádiz",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Los 11 mil sioux"
-    },
-    {
-      "id": "coac27-chirigota-032",
-      "name": "¿Tienes un minuto?",
-      "category": "Chirigota",
-      "author": "J. Manuel Cordero y Pablo Leiva",
-      "description": "",
-      "imageUrl": "",
-      "imageHint": "",
-      "locality": "Sanlúcar de Barrameda",
-      "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
-      "needsReview": false,
-      "sourceLabel": "¿Tienes un minuto?"
+      "sourceLabel": "LOS 11 MIL SIOUX"
     },
     {
       "id": "coac27-chirigota-033",
       "name": "La liga de los hombres extraordinarios",
       "category": "Chirigota",
-      "author": "",
+      "author": "Francisco José Fernández «Toté» y Ángel Piulestán",
       "description": "",
       "imageUrl": "",
       "imageHint": "",
       "locality": "Cádiz",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría según lawebdelcarnaval.org (fuente no oficial, pendiente de confirmar); localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "La liga de los hombres extraordinarios"
+      "sourceLabel": "LA LIGA DE LOS HOMBRES EXTRAORDINARIOS"
     },
     {
       "id": "coac27-chirigota-034",
-      "name": "La tita Laura (de beata a farrear aura)",
+      "name": "La tita Laura (De beata a farmear aura)",
       "category": "Chirigota",
       "author": "David Alvarado y J. Antonio Alvarado",
       "description": "Nombre pendiente de revisión en el listado aportado.",
@@ -1249,13 +1207,13 @@
       "imageHint": "",
       "locality": "Sevilla",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
-      "needsReview": true,
-      "sourceLabel": "La tita Laura (de beata a farrear aura) [lectura dudosa]"
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
+      "needsReview": false,
+      "sourceLabel": "LA TITA LAURA (DE BEATA A FARMEAR AURA)"
     },
     {
       "id": "coac27-chirigota-035",
-      "name": "Que no te enterian",
+      "name": "Que no te entherian",
       "category": "Chirigota",
       "author": "Constancio Pérez, Fran Olivera y Sergio Toro",
       "description": "Nombre pendiente de revisión en el listado aportado.",
@@ -1263,27 +1221,27 @@
       "imageHint": "",
       "locality": "Mairena",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
-      "needsReview": true,
-      "sourceLabel": "Que no te enterian [lectura dudosa]"
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
+      "needsReview": false,
+      "sourceLabel": "QUE NO TE ENTHERIAN"
     },
     {
       "id": "coac27-chirigota-036",
       "name": "Shang-bombá (así canta Pekín)",
       "category": "Chirigota",
-      "author": "",
+      "author": "Moisés Serrano",
       "description": "",
       "imageUrl": "",
       "imageHint": "",
       "locality": "Cádiz",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría según lawebdelcarnaval.org (fuente no oficial, pendiente de confirmar); localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Shang-bombá (así canta Pekín)"
+      "sourceLabel": "SHANG-BOMBÁ (ASÍ CANTA PEKÍN)"
     },
     {
       "id": "coac27-chirigota-037",
-      "name": "Los ascetas de La Caleta que buscando…",
+      "name": "Los ascetas de La Caleta que buscando a su profeta se hartaron de croqueta y se quedaron majareta, vulgo «Los yogui» (La conspiración)",
       "category": "Chirigota",
       "author": "Alejandro «Peluca»",
       "description": "Nombre pendiente de revisión en el listado aportado.",
@@ -1291,41 +1249,41 @@
       "imageHint": "",
       "locality": "Cádiz",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
-      "needsReview": true,
-      "sourceLabel": "Los ascetas de La Caleta que buscando… [recortado]"
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
+      "needsReview": false,
+      "sourceLabel": "LOS ASCETAS DE LA CALETA QUE BUSCANDO A SU PROFETA… (VULGO \"LOS YOGUI\" (LA CONSPIRACIÓN))"
     },
     {
       "id": "coac27-chirigota-038",
       "name": "Que viene, que viene",
       "category": "Chirigota",
-      "author": "",
+      "author": "David Corrales «Sise»",
       "description": "",
       "imageUrl": "",
       "imageHint": "",
       "locality": "Cádiz",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría según lawebdelcarnaval.org (fuente no oficial, pendiente de confirmar); localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Que viene, que viene"
+      "sourceLabel": "QUE VIENE, QUE VIENE"
     },
     {
       "id": "coac27-chirigota-039",
       "name": "Los del pío pío",
       "category": "Chirigota",
-      "author": "",
+      "author": "Joaquín Boje y Andrés García",
       "description": "",
       "imageUrl": "",
       "imageHint": "",
       "locality": "Alcalá de Guadaíra",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría según lawebdelcarnaval.org (fuente no oficial, pendiente de confirmar); localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Los del pío pío"
+      "sourceLabel": "LOS DEL PIO PIO"
     },
     {
       "id": "coac27-chirigota-040",
-      "name": "Los que vienen de o Mar o Montes, los…",
+      "name": "Los que vienen de o mar o montes, los de Alicante",
       "category": "Chirigota",
       "author": "La agrupación",
       "description": "Nombre pendiente de revisión en el listado aportado.",
@@ -1333,79 +1291,65 @@
       "imageHint": "",
       "locality": "Torrevieja",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
-      "needsReview": true,
-      "sourceLabel": "Los que vienen de o Mar o Montes, los… [recortado]"
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
+      "needsReview": false,
+      "sourceLabel": "LOS QUE VIENEN DE O MAR O MONTES, LOS DE ALICANTE"
     },
     {
       "id": "coac27-chirigota-041",
       "name": "No salimos",
       "category": "Chirigota",
-      "author": "",
+      "author": "Antonio Álvarez «Bizcocho» y Pablo de la Prida",
       "description": "",
       "imageUrl": "",
       "imageHint": "",
       "locality": "La Rinconada",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría según lawebdelcarnaval.org (fuente no oficial, pendiente de confirmar); localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "No salimos"
+      "sourceLabel": "NO SALIMOS"
     },
     {
       "id": "coac27-chirigota-042",
-      "name": "La auténtica carnavale",
+      "name": "La auténtica carnevale",
       "category": "Chirigota",
-      "author": "",
+      "author": "Jesús David Román y Javi «el Loco»",
       "description": "",
       "imageUrl": "",
       "imageHint": "",
       "locality": "Cádiz",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
-      "needsReview": false,
-      "sourceLabel": "La auténtica carnavale"
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría según lawebdelcarnaval.org (fuente no oficial, pendiente de confirmar); localidad: listado aportado por el propietario",
+      "needsReview": true,
+      "sourceLabel": "LA AUTÉNTICA CARNEVALE"
     },
     {
       "id": "coac27-chirigota-043",
       "name": "Los últimos de la fila",
       "category": "Chirigota",
-      "author": "",
+      "author": "Javi Tinoco, Gonzalo Madrid y Manuel Benítez",
       "description": "",
       "imageUrl": "",
       "imageHint": "",
       "locality": "Chiclana",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría según lawebdelcarnaval.org (fuente no oficial, pendiente de confirmar); localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Los últimos de la fila"
-    },
-    {
-      "id": "coac27-chirigota-044",
-      "name": "¡Qué cuadro de chirigota!",
-      "category": "Chirigota",
-      "author": "Juan Martínez Sevillano",
-      "description": "",
-      "imageUrl": "",
-      "imageHint": "",
-      "locality": "Las Cabezas de San Juan",
-      "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
-      "needsReview": false,
-      "sourceLabel": "¡Qué cuadro de chirigota!"
+      "sourceLabel": "LOS ÚLTIMOS DE LA FILA"
     },
     {
       "id": "coac27-chirigota-045",
-      "name": "Voxes Negas (Prioridad Nazi-Oná)",
+      "name": "Voxes negras (Prioridad nazi-oná)",
       "category": "Chirigota",
-      "author": "",
+      "author": "Juan Manuel Bocuñano, Moisés Rodríguez y Daniel José Rodríguez",
       "description": "Nombre pendiente de revisión en el listado aportado.",
       "imageUrl": "",
       "imageHint": "",
       "locality": "Torre Pacheco (Murcia)",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
-      "needsReview": true,
-      "sourceLabel": "Voxes Negas (Prioridad Nazi-Oná)"
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría según lawebdelcarnaval.org (fuente no oficial, pendiente de confirmar); localidad: listado aportado por el propietario",
+      "needsReview": false,
+      "sourceLabel": "VOXES NEGRAS (PRIORIDAD NAZI-ONÁ)"
     },
     {
       "id": "coac27-coro-001",
@@ -1417,9 +1361,9 @@
       "imageHint": "",
       "locality": "Sevilla",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "El Batiburrillo"
+      "sourceLabel": "EL BATIBURRILLO"
     },
     {
       "id": "coac27-coro-002",
@@ -1431,51 +1375,51 @@
       "imageHint": "",
       "locality": "Cádiz",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "La porfía"
+      "sourceLabel": "LA PORFÍA"
     },
     {
       "id": "coac27-coro-003",
       "name": "Cádiz in love",
       "category": "Coro",
-      "author": "",
+      "author": "Victoriano Cano y Francisco Javier Sevilla",
       "description": "",
       "imageUrl": "",
       "imageHint": "",
       "locality": "San Fernando",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría según lawebdelcarnaval.org (fuente no oficial, pendiente de confirmar); localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Cádiz in love"
+      "sourceLabel": "CÁDIZ IN LOVE"
     },
     {
       "id": "coac27-coro-004",
-      "name": "El coro de P. R.",
+      "name": "El coro de P.R.",
       "category": "Coro",
-      "author": "",
+      "author": "Francisco José Fernández «Toté»",
       "description": "",
       "imageUrl": "",
       "imageHint": "",
       "locality": "Puerto Real",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría según lawebdelcarnaval.org (fuente no oficial, pendiente de confirmar); localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "El coro de P. R."
+      "sourceLabel": "EL CORO DE P.R."
     },
     {
       "id": "coac27-coro-005",
       "name": "El guirigay",
       "category": "Coro",
-      "author": "",
+      "author": "Emilio Gutiérrez, Emilio Gutiérrez Moreno, Antonio Rodríguez «El Maera» y Manuel Alvarado",
       "description": "",
       "imageUrl": "",
       "imageHint": "",
       "locality": "Huelva",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría según lawebdelcarnaval.org (fuente no oficial, pendiente de confirmar); localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "El guirigay"
+      "sourceLabel": "EL GUIRIGAY"
     },
     {
       "id": "coac27-coro-006",
@@ -1487,9 +1431,9 @@
       "imageHint": "",
       "locality": "Cádiz",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "La rue del Percebe"
+      "sourceLabel": "LA RUE DEL PERCEBE"
     },
     {
       "id": "coac27-coro-007",
@@ -1501,9 +1445,9 @@
       "imageHint": "",
       "locality": "Cádiz",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "La Romería"
+      "sourceLabel": "LA ROMERÍA"
     },
     {
       "id": "coac27-coro-008",
@@ -1515,37 +1459,37 @@
       "imageHint": "",
       "locality": "Chiclana",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
-      "needsReview": true,
-      "sourceLabel": "La Rebujina"
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
+      "needsReview": false,
+      "sourceLabel": "LA REBUJINA"
     },
     {
       "id": "coac27-coro-009",
       "name": "Los Napoleones",
       "category": "Coro",
-      "author": "",
+      "author": "Antonio Rivas y Antonio Pedro Serrano «El Canijo»",
       "description": "",
       "imageUrl": "",
       "imageHint": "",
       "locality": "Cádiz",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría según lawebdelcarnaval.org (fuente no oficial, pendiente de confirmar); localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Los Napoleones"
+      "sourceLabel": "LOS NAPOLEONES"
     },
     {
       "id": "coac27-coro-010",
       "name": "Pancho Villa y su brigada amarilla",
       "category": "Coro",
-      "author": "",
+      "author": "José Manuel Valdés, Cesáreo López y José Manuel Martínez «Taka»",
       "description": "",
       "imageUrl": "",
       "imageHint": "",
       "locality": "Cádiz",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría según lawebdelcarnaval.org (fuente no oficial, pendiente de confirmar); localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Pancho Villa y su brigada amarilla"
+      "sourceLabel": "PANCHO VILLA Y SU BRIGADA AMARILLA"
     },
     {
       "id": "coac27-coro-011",
@@ -1557,9 +1501,9 @@
       "imageHint": "",
       "locality": "Cádiz",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Un coro increíble"
+      "sourceLabel": "UN CORO INCREÍBLE"
     },
     {
       "id": "coac27-coro-012",
@@ -1571,9 +1515,9 @@
       "imageHint": "",
       "locality": "Cádiz",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Entre mareas"
+      "sourceLabel": "ENTRE MAREAS"
     },
     {
       "id": "coac27-coro-013",
@@ -1585,9 +1529,9 @@
       "imageHint": "",
       "locality": "Cádiz",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "El cuarto poder"
+      "sourceLabel": "EL CUARTO PODER"
     },
     {
       "id": "coac27-coro-014",
@@ -1599,65 +1543,51 @@
       "imageHint": "",
       "locality": "Ceuta",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "No tocar"
+      "sourceLabel": "NO TOCAR"
     },
     {
       "id": "coac27-coro-015",
       "name": "Los Calichas",
       "category": "Coro",
-      "author": "",
+      "author": "José Luis Orellana y Juan Rodríguez",
       "description": "",
       "imageUrl": "",
       "imageHint": "",
       "locality": "Cádiz",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría según lawebdelcarnaval.org (fuente no oficial, pendiente de confirmar); localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Los Calichas"
-    },
-    {
-      "id": "coac27-coro-016",
-      "name": "El poblado",
-      "category": "Coro",
-      "author": "José Carlos Armario y Manuel J. Picado",
-      "description": "",
-      "imageUrl": "",
-      "imageHint": "",
-      "locality": "El Puerto",
-      "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
-      "needsReview": false,
-      "sourceLabel": "El poblado"
+      "sourceLabel": "LOS CALICHAS"
     },
     {
       "id": "coac27-coro-017",
       "name": "El visado",
       "category": "Coro",
-      "author": "",
+      "author": "Francisco Rosales y Daniel Rosales",
       "description": "",
       "imageUrl": "",
       "imageHint": "",
       "locality": "Cádiz",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría según lawebdelcarnaval.org (fuente no oficial, pendiente de confirmar); localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "El visado"
+      "sourceLabel": "EL VISADO"
     },
     {
       "id": "coac27-cuarteto-001",
-      "name": "Un cuarteto para enmar…",
+      "name": "Un cuarteto para enmarcar",
       "category": "Cuarteto",
-      "author": "",
+      "author": "Juan Antonio Chulián, Rubén Orihuela y Juan Antonio Díaz",
       "description": "Nombre pendiente de revisión en el listado aportado.",
       "imageUrl": "",
       "imageHint": "",
       "locality": "Cádiz",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
-      "needsReview": true,
-      "sourceLabel": "Un cuarteto para enmar… [recortado]"
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría según lawebdelcarnaval.org (fuente no oficial, pendiente de confirmar); localidad: listado aportado por el propietario",
+      "needsReview": false,
+      "sourceLabel": "UN CUARTETO PARA ENMARCAR"
     },
     {
       "id": "coac27-cuarteto-002",
@@ -1669,9 +1599,9 @@
       "imageHint": "",
       "locality": "Córdoba",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Los Bunker King"
+      "sourceLabel": "LOS BUNKER KING"
     },
     {
       "id": "coac27-cuarteto-003",
@@ -1683,27 +1613,27 @@
       "imageHint": "",
       "locality": "Cádiz",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "La chirigota del Lobby"
+      "sourceLabel": "LA CHIRIGOTA DEL LOBBY"
     },
     {
       "id": "coac27-cuarteto-004",
       "name": "El incendiario de Cádiz",
       "category": "Cuarteto",
-      "author": "",
+      "author": "David Caro",
       "description": "",
       "imageUrl": "",
       "imageHint": "",
       "locality": "Cádiz",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría según lawebdelcarnaval.org (fuente no oficial, pendiente de confirmar); localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "El incendiario de Cádiz"
+      "sourceLabel": "EL INCENDIARIO DE CÁDIZ"
     },
     {
       "id": "coac27-cuarteto-005",
-      "name": "De aqui no se mueve ni…",
+      "name": "De aquí no se mueve ni Dios",
       "category": "Cuarteto",
       "author": "José M. Soto y Francisco M. Amador",
       "description": "Nombre pendiente de revisión en el listado aportado.",
@@ -1711,9 +1641,9 @@
       "imageHint": "",
       "locality": "Cádiz",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
-      "needsReview": true,
-      "sourceLabel": "De aqui no se mueve ni… [recortado]"
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
+      "needsReview": false,
+      "sourceLabel": "DE AQUÍ NO SE MUEVE NI DIOS"
     },
     {
       "id": "coac27-cuarteto-006",
@@ -1725,13 +1655,13 @@
       "imageHint": "",
       "locality": "Cádiz",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Nos tienen que matá"
+      "sourceLabel": "NOS TIENEN QUE MATÁ"
     },
     {
       "id": "coac27-cuarteto-007",
-      "name": "Los caballeros inclusivos",
+      "name": "Los caballeros inclusivos y el Santo Grial del Carnaval",
       "category": "Cuarteto",
       "author": "Álvaro Galán y Paco Luque",
       "description": "",
@@ -1739,13 +1669,13 @@
       "imageHint": "",
       "locality": "El Puerto",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
       "needsReview": false,
-      "sourceLabel": "Los caballeros inclusivos"
+      "sourceLabel": "LOS CABALLEROS INCLUSIVOS Y EL SANTO GRIAL DEL CARNAVAL"
     },
     {
       "id": "coac27-cuarteto-008",
-      "name": "No me pises que llevo las…",
+      "name": "No me pises que llevas chanclas",
       "category": "Cuarteto",
       "author": "Jorge Gil y Bizcocho",
       "description": "Nombre pendiente de revisión en el listado aportado.",
@@ -1753,10 +1683,751 @@
       "imageHint": "",
       "locality": "Alcalá de Guadaíra",
       "director": "",
-      "source": "Listado aportado por el propietario; edición confirmada por el propietario",
-      "needsReview": true,
-      "sourceLabel": "No me pises que llevo las… [recortado]"
+      "source": "Orden de actuación oficial COAC 2027 (Ayuntamiento de Cádiz, sorteo 08/11/2026); autoría y localidad: listado aportado por el propietario",
+      "needsReview": false,
+      "sourceLabel": "NO ME PISES QUE LLEVAS CHANCLAS"
     }
   ],
-  "sessions": []
+  "sessions": [
+    {
+      "phase": "preliminares",
+      "id": "coac27-pre-08",
+      "name": "Preliminares · Sesión 1",
+      "location": "Gran Teatro Falla",
+      "date": "Viernes 8 de enero de 2027",
+      "time": "20:00 h",
+      "performances": [
+        {
+          "id": "coac27-pre-08-01",
+          "groupId": "coac27-coro-011",
+          "actTime": "2027-01-08T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-08-02",
+          "groupId": "coac27-chirigota-014",
+          "actTime": "2027-01-08T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-08-03",
+          "groupId": "coac27-comparsa-047",
+          "actTime": "2027-01-08T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-08-04",
+          "groupId": "coac27-chirigota-028",
+          "actTime": "2027-01-08T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-08-05",
+          "groupId": "coac27-cuarteto-005",
+          "actTime": "2027-01-08T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-08-06",
+          "groupId": "coac27-comparsa-041",
+          "actTime": "2027-01-08T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-08-07",
+          "groupId": "coac27-comparsa-009",
+          "actTime": "2027-01-08T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-08-08",
+          "groupId": "coac27-chirigota-025",
+          "actTime": "2027-01-08T19:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "phase": "preliminares",
+      "id": "coac27-pre-09",
+      "name": "Preliminares · Sesión 2",
+      "location": "Gran Teatro Falla",
+      "date": "Sábado 9 de enero de 2027",
+      "time": "20:00 h",
+      "performances": [
+        {
+          "id": "coac27-pre-09-01",
+          "groupId": "coac27-coro-002",
+          "actTime": "2027-01-09T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-09-02",
+          "groupId": "coac27-comparsa-017",
+          "actTime": "2027-01-09T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-09-03",
+          "groupId": "coac27-chirigota-023",
+          "actTime": "2027-01-09T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-09-04",
+          "groupId": "coac27-cuarteto-003",
+          "actTime": "2027-01-09T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-09-05",
+          "groupId": "coac27-coro-015",
+          "actTime": "2027-01-09T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-09-06",
+          "groupId": "coac27-comparsa-020",
+          "actTime": "2027-01-09T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-09-07",
+          "groupId": "coac27-chirigota-045",
+          "actTime": "2027-01-09T19:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "phase": "preliminares",
+      "id": "coac27-pre-10",
+      "name": "Preliminares · Sesión 3",
+      "location": "Gran Teatro Falla",
+      "date": "Domingo 10 de enero de 2027",
+      "time": "20:00 h",
+      "performances": [
+        {
+          "id": "coac27-pre-10-01",
+          "groupId": "coac27-coro-008",
+          "actTime": "2027-01-10T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-10-02",
+          "groupId": "coac27-chirigota-007",
+          "actTime": "2027-01-10T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-10-03",
+          "groupId": "coac27-comparsa-007",
+          "actTime": "2027-01-10T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-10-04",
+          "groupId": "coac27-cuarteto-002",
+          "actTime": "2027-01-10T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-10-05",
+          "groupId": "coac27-comparsa-006",
+          "actTime": "2027-01-10T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-10-06",
+          "groupId": "coac27-chirigota-011",
+          "actTime": "2027-01-10T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-10-07",
+          "groupId": "coac27-comparsa-002",
+          "actTime": "2027-01-10T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-10-08",
+          "groupId": "coac27-chirigota-012",
+          "actTime": "2027-01-10T19:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "phase": "preliminares",
+      "id": "coac27-pre-11",
+      "name": "Preliminares · Sesión 4",
+      "location": "Gran Teatro Falla",
+      "date": "Lunes 11 de enero de 2027",
+      "time": "20:00 h",
+      "performances": [
+        {
+          "id": "coac27-pre-11-01",
+          "groupId": "coac27-coro-017",
+          "actTime": "2027-01-11T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-11-02",
+          "groupId": "coac27-comparsa-038",
+          "actTime": "2027-01-11T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-11-03",
+          "groupId": "coac27-chirigota-038",
+          "actTime": "2027-01-11T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-11-04",
+          "groupId": "coac27-comparsa-003",
+          "actTime": "2027-01-11T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-11-05",
+          "groupId": "coac27-comparsa-014",
+          "actTime": "2027-01-11T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-11-06",
+          "groupId": "coac27-chirigota-018",
+          "actTime": "2027-01-11T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-11-07",
+          "groupId": "coac27-comparsa-051",
+          "actTime": "2027-01-11T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-11-08",
+          "groupId": "coac27-chirigota-015",
+          "actTime": "2027-01-11T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-11-09",
+          "groupId": "coac27-comparsa-037",
+          "actTime": "2027-01-11T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-11-10",
+          "groupId": "coac27-chirigota-009",
+          "actTime": "2027-01-11T19:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "phase": "preliminares",
+      "id": "coac27-pre-12",
+      "name": "Preliminares · Sesión 5",
+      "location": "Gran Teatro Falla",
+      "date": "Martes 12 de enero de 2027",
+      "time": "20:00 h",
+      "performances": [
+        {
+          "id": "coac27-pre-12-01",
+          "groupId": "coac27-coro-012",
+          "actTime": "2027-01-12T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-12-02",
+          "groupId": "coac27-chirigota-043",
+          "actTime": "2027-01-12T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-12-03",
+          "groupId": "coac27-comparsa-029",
+          "actTime": "2027-01-12T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-12-04",
+          "groupId": "coac27-chirigota-035",
+          "actTime": "2027-01-12T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-12-05",
+          "groupId": "coac27-comparsa-048",
+          "actTime": "2027-01-12T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-12-06",
+          "groupId": "coac27-cuarteto-006",
+          "actTime": "2027-01-12T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-12-07",
+          "groupId": "coac27-comparsa-021",
+          "actTime": "2027-01-12T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-12-08",
+          "groupId": "coac27-comparsa-012",
+          "actTime": "2027-01-12T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-12-09",
+          "groupId": "coac27-chirigota-005",
+          "actTime": "2027-01-12T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-12-10",
+          "groupId": "coac27-comparsa-040",
+          "actTime": "2027-01-12T19:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "phase": "preliminares",
+      "id": "coac27-pre-13",
+      "name": "Preliminares · Sesión 6",
+      "location": "Gran Teatro Falla",
+      "date": "Miércoles 13 de enero de 2027",
+      "time": "20:00 h",
+      "performances": [
+        {
+          "id": "coac27-pre-13-01",
+          "groupId": "coac27-coro-014",
+          "actTime": "2027-01-13T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-13-02",
+          "groupId": "coac27-comparsa-043",
+          "actTime": "2027-01-13T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-13-03",
+          "groupId": "coac27-chirigota-041",
+          "actTime": "2027-01-13T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-13-04",
+          "groupId": "coac27-comparsa-049",
+          "actTime": "2027-01-13T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-13-05",
+          "groupId": "coac27-chirigota-020",
+          "actTime": "2027-01-13T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-13-06",
+          "groupId": "coac27-comparsa-036",
+          "actTime": "2027-01-13T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-13-07",
+          "groupId": "coac27-chirigota-021",
+          "actTime": "2027-01-13T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-13-08",
+          "groupId": "coac27-comparsa-042",
+          "actTime": "2027-01-13T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-13-09",
+          "groupId": "coac27-chirigota-033",
+          "actTime": "2027-01-13T19:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "phase": "preliminares",
+      "id": "coac27-pre-14",
+      "name": "Preliminares · Sesión 7",
+      "location": "Gran Teatro Falla",
+      "date": "Jueves 14 de enero de 2027",
+      "time": "20:00 h",
+      "performances": [
+        {
+          "id": "coac27-pre-14-01",
+          "groupId": "coac27-coro-005",
+          "actTime": "2027-01-14T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-14-02",
+          "groupId": "coac27-comparsa-004",
+          "actTime": "2027-01-14T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-14-03",
+          "groupId": "coac27-chirigota-031",
+          "actTime": "2027-01-14T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-14-04",
+          "groupId": "coac27-comparsa-034",
+          "actTime": "2027-01-14T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-14-05",
+          "groupId": "coac27-chirigota-042",
+          "actTime": "2027-01-14T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-14-06",
+          "groupId": "coac27-comparsa-039",
+          "actTime": "2027-01-14T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-14-07",
+          "groupId": "coac27-chirigota-003",
+          "actTime": "2027-01-14T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-14-08",
+          "groupId": "coac27-comparsa-032",
+          "actTime": "2027-01-14T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-14-09",
+          "groupId": "coac27-chirigota-027",
+          "actTime": "2027-01-14T19:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "phase": "preliminares",
+      "id": "coac27-pre-15",
+      "name": "Preliminares · Sesión 8",
+      "location": "Gran Teatro Falla",
+      "date": "Viernes 15 de enero de 2027",
+      "time": "20:00 h",
+      "performances": [
+        {
+          "id": "coac27-pre-15-01",
+          "groupId": "coac27-coro-009",
+          "actTime": "2027-01-15T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-15-02",
+          "groupId": "coac27-chirigota-004",
+          "actTime": "2027-01-15T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-15-03",
+          "groupId": "coac27-comparsa-013",
+          "actTime": "2027-01-15T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-15-04",
+          "groupId": "coac27-chirigota-001",
+          "actTime": "2027-01-15T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-15-05",
+          "groupId": "coac27-cuarteto-001",
+          "actTime": "2027-01-15T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-15-06",
+          "groupId": "coac27-comparsa-033",
+          "actTime": "2027-01-15T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-15-07",
+          "groupId": "coac27-chirigota-039",
+          "actTime": "2027-01-15T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-15-08",
+          "groupId": "coac27-comparsa-031",
+          "actTime": "2027-01-15T19:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "phase": "preliminares",
+      "id": "coac27-pre-16",
+      "name": "Preliminares · Sesión 9",
+      "location": "Gran Teatro Falla",
+      "date": "Sábado 16 de enero de 2027",
+      "time": "20:00 h",
+      "performances": [
+        {
+          "id": "coac27-pre-16-01",
+          "groupId": "coac27-coro-010",
+          "actTime": "2027-01-16T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-16-02",
+          "groupId": "coac27-chirigota-008",
+          "actTime": "2027-01-16T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-16-03",
+          "groupId": "coac27-comparsa-023",
+          "actTime": "2027-01-16T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-16-04",
+          "groupId": "coac27-cuarteto-004",
+          "actTime": "2027-01-16T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-16-05",
+          "groupId": "coac27-coro-004",
+          "actTime": "2027-01-16T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-16-06",
+          "groupId": "coac27-comparsa-008",
+          "actTime": "2027-01-16T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-16-07",
+          "groupId": "coac27-comparsa-016",
+          "actTime": "2027-01-16T19:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "phase": "preliminares",
+      "id": "coac27-pre-17",
+      "name": "Preliminares · Sesión 10",
+      "location": "Gran Teatro Falla",
+      "date": "Domingo 17 de enero de 2027",
+      "time": "20:00 h",
+      "performances": [
+        {
+          "id": "coac27-pre-17-01",
+          "groupId": "coac27-coro-003",
+          "actTime": "2027-01-17T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-17-02",
+          "groupId": "coac27-comparsa-019",
+          "actTime": "2027-01-17T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-17-03",
+          "groupId": "coac27-chirigota-002",
+          "actTime": "2027-01-17T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-17-04",
+          "groupId": "coac27-cuarteto-008",
+          "actTime": "2027-01-17T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-17-05",
+          "groupId": "coac27-comparsa-053",
+          "actTime": "2027-01-17T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-17-06",
+          "groupId": "coac27-comparsa-005",
+          "actTime": "2027-01-17T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-17-07",
+          "groupId": "coac27-chirigota-017",
+          "actTime": "2027-01-17T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-17-08",
+          "groupId": "coac27-comparsa-025",
+          "actTime": "2027-01-17T19:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "phase": "preliminares",
+      "id": "coac27-pre-18",
+      "name": "Preliminares · Sesión 11",
+      "location": "Gran Teatro Falla",
+      "date": "Lunes 18 de enero de 2027",
+      "time": "20:00 h",
+      "performances": [
+        {
+          "id": "coac27-pre-18-01",
+          "groupId": "coac27-coro-006",
+          "actTime": "2027-01-18T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-18-02",
+          "groupId": "coac27-chirigota-016",
+          "actTime": "2027-01-18T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-18-03",
+          "groupId": "coac27-comparsa-028",
+          "actTime": "2027-01-18T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-18-04",
+          "groupId": "coac27-chirigota-006",
+          "actTime": "2027-01-18T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-18-05",
+          "groupId": "coac27-comparsa-050",
+          "actTime": "2027-01-18T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-18-06",
+          "groupId": "coac27-chirigota-019",
+          "actTime": "2027-01-18T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-18-07",
+          "groupId": "coac27-comparsa-044",
+          "actTime": "2027-01-18T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-18-08",
+          "groupId": "coac27-chirigota-010",
+          "actTime": "2027-01-18T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-18-09",
+          "groupId": "coac27-comparsa-022",
+          "actTime": "2027-01-18T19:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "phase": "preliminares",
+      "id": "coac27-pre-19",
+      "name": "Preliminares · Sesión 12",
+      "location": "Gran Teatro Falla",
+      "date": "Martes 19 de enero de 2027",
+      "time": "20:00 h",
+      "performances": [
+        {
+          "id": "coac27-pre-19-01",
+          "groupId": "coac27-coro-001",
+          "actTime": "2027-01-19T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-19-02",
+          "groupId": "coac27-comparsa-052",
+          "actTime": "2027-01-19T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-19-03",
+          "groupId": "coac27-chirigota-037",
+          "actTime": "2027-01-19T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-19-04",
+          "groupId": "coac27-comparsa-055",
+          "actTime": "2027-01-19T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-19-05",
+          "groupId": "coac27-cuarteto-007",
+          "actTime": "2027-01-19T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-19-06",
+          "groupId": "coac27-chirigota-030",
+          "actTime": "2027-01-19T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-19-07",
+          "groupId": "coac27-comparsa-045",
+          "actTime": "2027-01-19T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-19-08",
+          "groupId": "coac27-chirigota-029",
+          "actTime": "2027-01-19T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-19-09",
+          "groupId": "coac27-comparsa-026",
+          "actTime": "2027-01-19T19:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "phase": "preliminares",
+      "id": "coac27-pre-20",
+      "name": "Preliminares · Sesión 13",
+      "location": "Gran Teatro Falla",
+      "date": "Miércoles 20 de enero de 2027",
+      "time": "20:00 h",
+      "performances": [
+        {
+          "id": "coac27-pre-20-01",
+          "groupId": "coac27-coro-013",
+          "actTime": "2027-01-20T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-20-02",
+          "groupId": "coac27-chirigota-036",
+          "actTime": "2027-01-20T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-20-03",
+          "groupId": "coac27-comparsa-010",
+          "actTime": "2027-01-20T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-20-04",
+          "groupId": "coac27-chirigota-026",
+          "actTime": "2027-01-20T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-20-05",
+          "groupId": "coac27-comparsa-024",
+          "actTime": "2027-01-20T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-20-06",
+          "groupId": "coac27-comparsa-030",
+          "actTime": "2027-01-20T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-20-07",
+          "groupId": "coac27-chirigota-034",
+          "actTime": "2027-01-20T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-20-08",
+          "groupId": "coac27-comparsa-011",
+          "actTime": "2027-01-20T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-20-09",
+          "groupId": "coac27-comparsa-001",
+          "actTime": "2027-01-20T19:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "phase": "preliminares",
+      "id": "coac27-pre-21",
+      "name": "Preliminares · Sesión 14",
+      "location": "Gran Teatro Falla",
+      "date": "Jueves 21 de enero de 2027",
+      "time": "20:00 h",
+      "performances": [
+        {
+          "id": "coac27-pre-21-01",
+          "groupId": "coac27-coro-007",
+          "actTime": "2027-01-21T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-21-02",
+          "groupId": "coac27-comparsa-015",
+          "actTime": "2027-01-21T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-21-03",
+          "groupId": "coac27-chirigota-024",
+          "actTime": "2027-01-21T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-21-04",
+          "groupId": "coac27-comparsa-046",
+          "actTime": "2027-01-21T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-21-05",
+          "groupId": "coac27-chirigota-040",
+          "actTime": "2027-01-21T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-21-06",
+          "groupId": "coac27-comparsa-054",
+          "actTime": "2027-01-21T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-21-07",
+          "groupId": "coac27-chirigota-022",
+          "actTime": "2027-01-21T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-21-08",
+          "groupId": "coac27-comparsa-027",
+          "actTime": "2027-01-21T19:00:00.000Z"
+        },
+        {
+          "id": "coac27-pre-21-09",
+          "groupId": "coac27-chirigota-013",
+          "actTime": "2027-01-21T19:00:00.000Z"
+        }
+      ]
+    }
+  ]
 }

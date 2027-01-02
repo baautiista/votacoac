@@ -8,7 +8,7 @@ Empieza por src/app/globals.css, src/app/page.tsx, src/components/page-header.ts
 
 ## Arquitectura y límites
 
-Next.js 15, React 19, Tailwind, Radix y Framer Motion ya instalados. Reutiliza sus componentes y dependencias. Conserva autenticación, APIs, permisos, usuarios, votaciones y todos los módulos. No uses Firebase. Fantasy está preparado pero desconectado.
+Next.js 15, React 19, Tailwind, Radix y Framer Motion ya instalados. Reutiliza sus componentes y dependencias. Conserva autenticación, APIs, permisos, usuarios, votaciones y todos los módulos. No uses Firebase. Fantasy se retiró de VotaCOAC por decisión del propietario; no lo reintroduzcas sin que lo pida.
 
 next dev sirve la interfaz; las APIs están en el Worker de server/ y requieren Cloudflare D1. No sustituyas servicios por simulaciones. Las contraseñas y datos reales del alojamiento no están en este repositorio.
 

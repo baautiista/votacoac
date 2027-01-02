@@ -1,4 +1,5 @@
 'use client';
+import { StoryShareButton } from './story-share';
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Search } from 'lucide-react';
@@ -7,6 +8,7 @@ import { useCompetitionResource } from '@/hooks/use-competition';
 import { CompetitionIntro, ModuleGate, ResourceMessage, formatDate } from './competition-ui';
 import { categoryDesign, categoryOrder, normalizeText } from '@/lib/design';
 import { emptyPrediction, type TopFiveData } from '@/lib/competition';
+import { PhaseForecasts } from './phase-forecast-view';
 import type { Prediction } from '@/lib/api';
 import type { ActiveView, GroupCategory } from '@/lib/types';
 
@@ -76,7 +78,7 @@ function TopFiveContent() {
     <div className="five-overview-foot"><span>{resource.data?.participants ?? '—'} quinielas guardadas · cada persona elige cinco por modalidad.</span><span>Selecciones populares, sin relación con el jurado oficial.</span></div>
     {!state.user && <section className="five-register"><div><span className="mini-label">Que tu intuición quede guardada</span><h2>¿Y si <span className="serif">aciertas?</span></h2><p>Regístrate para ver si acertaste al terminar el concurso. Puedes preparar tu elección aquí antes de crear la cuenta.</p></div><button className="action-button action-yellow" onClick={() => openAuth('register')}>Registrarme gratis <ArrowRight size={17} /></button></section>}
     <section className="five-picker" aria-labelledby="five-picker-title">
-      <header className="section-heading"><div><span className="mini-label">Tu pronóstico personal</span><h2 id="five-picker-title">Mis cinco <span className="serif">por modalidad.</span></h2><p>Selecciona cinco en cada una. El orden no cambia los aciertos.</p></div><span className="five-total" aria-live="polite">{count}<small>/20</small></span></header>
+      <header className="section-heading"><div><span className="mini-label">Tu pronóstico personal</span><h2 id="five-picker-title">Mis cinco <span className="serif">por modalidad.</span></h2><p>Selecciona cinco en cada una. El orden no cambia los aciertos.</p></div><span className="five-total" aria-live="polite">{count}<small>/20</small></span>{count > 0 && <StoryShareButton kind="prediction" selection={selection} label="Compartir mi quiniela" />}</header>
       <div className="five-category-progress">{categoryOrder.map(cat => <button key={cat} className={category === cat ? 'is-selected' : ''} data-category={cat} onClick={() => { setCategory(cat); setSearch(''); }} aria-pressed={category === cat}><strong>{categoryDesign[cat].plural}</strong><span>{selection[cat].length}/5</span></button>)}</div>
       {!open && resource.data && <p className="service-notice">{resource.data.window.reason}. Tu quiniela guardada se conserva.</p>}
       <div className="five-selected" aria-label={`Tus cinco ${categoryDesign[category].plural.toLowerCase()}`}>{Array.from({ length: 5 }, (_, i) => {
@@ -92,5 +94,6 @@ function TopFiveContent() {
       {message && <p className="service-notice" role="status">{message}</p>}
     </section>
     {state.user && resource.data?.selection && <section className="five-results settings-panel"><div className="section-heading"><div><span className="mini-label">Tus resultados</span><h2>{checked.length ? 'Así va tu quiniela.' : 'Nos vemos al terminar.'}</h2></div><strong>{checked.length ? `${checked.reduce((sum, cat) => sum + (resource.data!.categories[cat].hits || 0), 0)}/${checked.length * 5} aciertos` : 'Resultados pendientes'}</strong></div><p>Los aciertos se comprueban con las cinco agrupaciones que más lejos llegaron, una vez que administración publique el resultado definitivo de cada modalidad. Cada acierto suma {resource.data.pointsPerHit} {resource.data.pointsPerHit === 1 ? 'punto' : 'puntos'} en la Liga.</p><div className="five-result-grid">{categoryOrder.map(cat => <div key={cat}><h3>{categoryDesign[cat].plural} <span>{resource.data!.categories[cat].checked ? `${resource.data!.categories[cat].hits}/5` : 'Pendiente'}</span></h3><ul>{resource.data!.selection![cat].map(id => <li key={id} data-hit={resource.data!.categories[cat].checked ? resource.data!.categories[cat].results.some(r => r.groupId === id) : undefined}>{state.catalog.groups.find(g => g.id === id)?.name}<span>{resource.data!.categories[cat].checked ? resource.data!.categories[cat].results.some(r => r.groupId === id) ? 'Acertada' : 'No entró' : 'Por comprobar'}</span></li>)}</ul></div>)}</div></section>}
+    <PhaseForecasts />
   </>;
 }

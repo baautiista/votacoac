@@ -1,22 +1,22 @@
 import type { GroupCategory, RankingEntry, Group } from './types';
 import type { Prediction } from './api';
-export const forecastPhases = ['top5', 'semifinales', 'final', 'ganador'] as const;
+export const forecastPhases = ['top5', 'cuartos', 'semifinales', 'final', 'ganador'] as const;
 export type ForecastPhase = typeof forecastPhases[number];
-export const phaseLabels: Record<string, string> = { top5: 'Las cinco del público', preliminares: 'Preliminares', cuartos: 'Cuartos', semifinales: 'Semifinales', final: 'Gran Final', ganador: 'Ganadores' };
+export const phaseLabels: Record<string, string> = { top5: 'Las cinco del público', preliminares: 'Preliminares', cuartos: 'Cuartos de final', semifinales: 'Semifinales', final: 'Gran Final', ganador: 'Ganadores' };
 export interface WindowConfig { enabled?: boolean; open?: boolean; opensAt: string | null; closesAt: string | null }
 export type ContestStage = 'antes' | 'durante';
 export interface CompetitionConfig {
   /** Etapa visible del concurso. Las configuraciones antiguas pueden no tenerla: se interpreta como «antes». */
   stage?: ContestStage;
   version: number;
-  modules: Record<'predictions' | 'support' | 'traffic' | 'comparison' | 'evolution' | 'bingo' | 'league' | 'fantasy', boolean>;
+  modules: Record<'predictions' | 'support' | 'traffic' | 'comparison' | 'evolution' | 'bingo' | 'league', boolean>;
   forecasts: Record<ForecastPhase, WindowConfig & { enabled: boolean; limits: Record<GroupCategory, number> }>;
-  points: { top5: number; semifinales: number; final: number; ganador: number; exactPosition: number };
+  points: { top5: number; cuartos: number; semifinales: number; final: number; ganador: number; exactPosition: number };
   support: WindowConfig & { open: boolean };
   traffic: { minVotes: number; excellent: number; good: number; regular: number };
   bingo: WindowConfig & { open: boolean; competitive: boolean; situations: { id: string; text: string }[] };
-  fantasy: { enabled: boolean; publicUrl: string; budget: number; roster: Record<GroupCategory, number>; prices: Record<string, number> };
   phaseOrder: string[];
+  rankings?: { method: 'bayes' | 'media'; minVotes: number; priorWeight: number };
 }
 export interface Traffic { level: 'insufficient' | 'excellent' | 'good' | 'regular' | 'bad'; label: string; value: number | null; count: number; minimum: number; source?: string }
 export interface Metrics { groupId: string; advanced: { average: number; count: number } | null; apto: { average: number; count: number } | null; aguja: { average: number; count: number } | null; position?: number | null }
@@ -47,3 +47,14 @@ export interface TopFiveData {
   categories: Record<GroupCategory, { leaders: { groupId: string; votes: number; percentage: number }[]; results: { groupId: string; position: number; source: string }[]; checked: boolean; hits: number | null }>;
 }
 export const emptyPrediction = (): Prediction => ({ Coro: [], Comparsa: [], Chirigota: [], Cuarteto: [] });
+export type RankingType = 'advanced' | 'apto' | 'aguja';
+export interface PopularEntry { position: number | null; groupId: string; groupName: string; category: GroupCategory; average: number | null; adjusted: number | null; votes: number; aptoPct?: number; noAptoPct?: number; official?: { phase: string; position: number | null }[] }
+export interface PopularRanking {
+  type: RankingType; category: GroupCategory; phase: string; session: string; max: number; votes: number;
+  method: { method: 'bayes' | 'media'; minVotes: number; priorWeight: number; prior: number | null; description: string };
+  entries: PopularEntry[]; insufficient: PopularEntry[];
+  sections: { key: string; label: string; max: number; entries: PopularEntry[]; pending: number }[];
+  comparison: { phase: string; size: number; matches: number; source: string; results: { groupId: string; groupName: string; position: number | null; popularPosition: number | null }[] } | null;
+  publishedPhases: string[]; sessions: { id: string; name: string; date: string; phase: string }[];
+  personal: { groupId: string; groupName: string; mine: number; publicAverage: number | null; publicPosition: number | null; votes: number; difference: number | null; myPosition: number }[] | null;
+}

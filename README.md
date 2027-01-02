@@ -18,7 +18,8 @@ Siguen disponibles el registro y acceso con email/contraseña, recuperación med
 - **Comparador y evolución:** autoría/dirección/fotografías documentadas, medias, votos por actuación, posiciones, fases, resultados con fuente, series históricas, enfrentamientos comparables y exportación PNG. Los datos ausentes no se rellenan con resultados ficticios.
 - **Bingo del Falla:** cartones aleatorios 5×5 persistentes por persona y función; líneas, columnas, diagonales, bingo y exportación PNG; modo libre fuera de clasificación. Los puntos competitivos se calculan en el servidor con situaciones confirmadas antes de marcar. Marcar por adelantado no otorga futuros puntos.
 - **Liga VotaCOAC:** puntos, aciertos, puestos, alias público, logros calculados, clasificación por edición y fase, paginación y ligas privadas con invitaciones aleatorias renovables. El historial personal conserva otras ediciones.
-- **Fantasy:** información y contrato de integración, presupuesto/plantilla/precios configurables, claves de servidor revocables y sincronización incremental. La conexión externa permanece desactivada por instrucción del propietario.
+- **Clasificaciones populares:** media ajustada configurable con mínimo de votos, filtros por modalidad, sesión y fase, porcentaje de aptos, mejores apartados del repertorio, comparación con el fallo oficial y clasificación personal (`GET /api/competition/rankings`).
+- **API de integración:** lectura revocable por clave de servidor (catálogo, resultados oficiales y agregados). Sin consumidores activos.
 
 ## Administración
 
@@ -40,7 +41,7 @@ Los snapshots de métricas y apoyo agregado son históricos independientes de ca
 
 ## Fantasy COAC
 
-Contrato y protocolo en [docs/fantasy-api.md](docs/fantasy-api.md). El enlace privado de Lovable no ofrece una API inspeccionable en este entorno. No se han activado sincronización, webhooks, SSO, fichajes ni equipos dentro de VotaCOAC: pertenecen al proyecto independiente. La API implementada exporta únicamente datos del concurso y valoraciones agregadas. Requiere validar el consumidor real antes de una futura conexión de producción.
+Retirado de VotaCOAC por decisión del propietario (31/12/2026). No hay página, menú, módulo ni configuración de Fantasy. Los registros guardados en la base de datos no se han borrado.
 
 ## Desarrollo
 

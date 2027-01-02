@@ -1,7 +1,7 @@
 
 export type GroupCategory = 'Coro' | 'Comparsa' | 'Chirigota' | 'Cuarteto';
 
-export type ActiveView = 'termometro' | 'semaforo' | 'comparador' | 'evolucion' | 'pronosticos' | 'liga' | 'bingo' | 'fantasy' | 'inicio' | 'ayuda' | 'funciones' | 'rankings' | 'aguja' | 'personal' | 'admin' | 'quiniela' | 'previa' | 'concurso';
+export type ActiveView = 'termometro' | 'semaforo' | 'comparador' | 'evolucion' | 'pronosticos' | 'liga' | 'bingo' | 'inicio' | 'ayuda' | 'funciones' | 'rankings' | 'aguja' | 'personal' | 'admin' | 'quiniela' | 'previa' | 'concurso' | 'directo' | 'avisos';
 
 export interface Group {
   id: string;
@@ -53,6 +53,8 @@ export interface PersonalVote {
   score?: number;
   apto?: boolean;
   performanceId: string;
+  updatedAt?: number;
+  details?: Record<string, number>;
 }
 
     

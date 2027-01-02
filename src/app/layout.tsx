@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { AppProvider } from '@/components/app-provider';
 import { Toaster } from '@/components/ui/toaster';
 import { MotionProvider } from '@/components/motion';
+import { PwaBoot } from '@/components/pwa-tools';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -17,7 +18,12 @@ export default function RootLayout({
   return (
     <html lang="es" suppressHydrationWarning>
       <head>
-        <link rel="manifest" href="/manifest.json?v=3" />
+        <link rel="manifest" href="/manifest.json?v=4" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-title" content="VotaCOAC" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <meta name="theme-color" content="#3B84FA" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -28,7 +34,7 @@ export default function RootLayout({
       </head>
       <body className="font-sans antialiased flex flex-col min-h-screen">
         <MotionProvider>
-        <AppProvider><div className="flex-grow">{children}</div></AppProvider>
+        <AppProvider><PwaBoot /><div className="flex-grow">{children}</div></AppProvider>
         <Toaster />
         </MotionProvider>
       </body>

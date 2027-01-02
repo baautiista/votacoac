@@ -15,5 +15,10 @@ export function setup(catalog = demoCatalog) {
     return { status: response.status, data, headers: response.headers, cookie: response.headers.get('set-cookie')?.split(';')[0] };
   };
   const register = (email = 'fan@example.test', extra = {}) => call('/api/auth/register', 'POST', { email, name: 'Afición de prueba', password: 'A-long-test-password-52', ...extra });
-  return { DB, env, app, call, register };
+  // Simula INICIAR COAC 2027 y abre las ventanas de voto indicadas (por defecto, todas las del catálogo).
+  const openVotes = (ids = catalog.sessions.flatMap(s => s.performances.map(p => p.id))) => {
+    const now = Date.now(); DB.sqlite.prepare("INSERT INTO live_state(edition_id,state,revision,updated_at) VALUES(?,?,1,?) ON CONFLICT(edition_id) DO UPDATE SET state=excluded.state").run(catalog.edition.id, JSON.stringify({ contestStartedAt: now, status: 'idle' }), now);
+    for (const id of ids) DB.sqlite.prepare('INSERT OR REPLACE INTO vote_windows(edition_id,performance_id,opened_at,closes_at,closed_at,updated_at) VALUES(?,?,?,NULL,NULL,?)').run(catalog.edition.id, id, now, now);
+  };
+  return { DB, env, app, call, register, openVotes };
 }
