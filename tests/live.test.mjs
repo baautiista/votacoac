@@ -169,6 +169,10 @@ test('daily voting opens every session day at the set time without INICIAR and c
   // Una baja no se vota aunque su sesión esté abierta.
   await control(f, owner.cookie, 'withdraw', { performanceId: todayIds[1] });
   assert.equal((await f.call('/api/votes', 'POST', { performanceId: todayIds[1], type: 'apto', score: 1 }, fan.cookie)).status, 423);
+  // Tampoco su Aguja de Oro, si la baja era su única actuación.
+  const withdrawnGroup = (await f.call('/api/state')).data.catalog.sessions[0].performances.find(p => p.id === todayIds[1]).groupId;
+  const otherActs = (await f.call('/api/state')).data.catalog.sessions.flatMap(s => s.performances).filter(p => p.groupId === withdrawnGroup && p.id !== todayIds[1]);
+  if (!otherActs.length) assert.equal((await f.call('/api/votes', 'POST', { performanceId: 'aguja_' + withdrawnGroup, type: 'aguja', score: 7 }, fan.cookie)).status, 423);
   // Desactivarla cierra al momento y devuelve el comportamiento anterior (esperar a INICIAR COAC 2027).
   assert.equal((await control(f, owner.cookie, 'daily', { enabled: false })).status, 200);
   const off = await f.call('/api/votes', 'POST', { performanceId: todayIds[0], type: 'apto', score: 1 }, fan.cookie); assert.equal(off.status, 423); assert.equal(off.data.code, 'contest_not_started');

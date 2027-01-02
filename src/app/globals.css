@@ -2009,3 +2009,10 @@
 .daily-card p { margin:0 0 4px; }
 .daily-times { grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:12px; }
 @media (min-width: 768px) { .daily-board { padding:32px 30px 26px; } }
+/* Con recordatorio, las tres acciones caben en una fila y el nombre no se recorta */
+.card-actions:has(.reminder-button) { grid-template-columns:1.4fr 46px 1fr; }
+.card-actions .reminder-button { min-width:46px; width:46px; padding:0; }
+.group-content > * { flex:none; }
+.group-content .group-author { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.group-content .group-description { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:1; overflow:hidden; }
+@media (max-width: 560px) { .group-content h3 { -webkit-line-clamp:2; } }

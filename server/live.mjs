@@ -62,7 +62,7 @@ export function dailyWindow(session, live) {
   const opensAt = madridAt(start, live.dailyOpenTime); const closesAt = madridAt(start, live.dailyCloseTime, live.dailyCloseTime <= live.dailyOpenTime ? 1 : 0);
   return { opensAt, closesAt };
 }
-const dailyOpened = (catalog, live, performanceId, now) => { if (!live.dailyVoting) return false; const session = catalog.sessions.find(s => s.performances.some(p => p.id === performanceId)); const w = session && dailyWindow(session, live); return !!w && w.opensAt <= now; };
+const dailyOpened = (catalog, live, performanceId, now) => { if (!live.dailyVoting || live.withdrawn.includes(performanceId)) return false; const session = catalog.sessions.find(s => s.performances.some(p => p.id === performanceId)); const w = session && dailyWindow(session, live); return !!w && w.opensAt <= now; };
 export function dailyOpen(catalog, live, performanceId, now = Date.now()) {
   if (!live.dailyVoting || live.withdrawn.includes(performanceId)) return false;
   const session = catalog.sessions.find(s => s.performances.some(p => p.id === performanceId)); const w = session && dailyWindow(session, live);
