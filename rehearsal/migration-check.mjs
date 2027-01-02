@@ -40,7 +40,8 @@ const fresh = (await import(pathToFileURL(path.resolve(arg('new', 'dist/server/i
 let s = await call(fresh, '/api/state');
 check(s.status === 200, 'la versión nueva arranca sobre la base migrada');
 check(s.data.catalog?.groups?.length === prod.catalog.groups.length, 'conserva el catálogo publicado hasta que se cargue el nuevo', `${s.data.catalog?.groups?.length} agrupaciones`);
-check(s.data.competition?.config?.stage === 'antes', 'el público ve el modo previo aunque la base guarde «durante»', `stage visible = ${s.data.competition?.config?.stage}`);
+const dailyOn = !!s.data.live?.daily?.enabled;
+check(s.data.competition?.config?.stage === (dailyOn ? 'durante' : 'antes'), dailyOn ? 'con la votación diaria, la portada muestra ya el modo concurso' : 'el público ve el modo previo aunque la base guarde «durante»', `stage visible = ${s.data.competition?.config?.stage}`);
 const live = await call(fresh, '/api/live');
 check(live.status === 200 && live.data.contest?.started === false && !(live.data.openPerformances || []).length, 'VOTACIONES CERRADAS tras desplegar', `started = ${live.data.contest?.started}`);
 const health = await call(fresh, '/api/health'); check(health.status === 200, 'salud', `esquema ${health.data.schema}`);
