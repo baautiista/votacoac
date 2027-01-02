@@ -102,8 +102,9 @@ async function getState(request, db) {
     personal = { votes: votesForClient(v.results), favorites: f.results.map(row => row.group_id), prediction: p.results[0] ? JSON.parse(p.results[0].selection) : personal.prediction };
   }
   const [competition, live] = await Promise.all([getCompetitionState(db, catalog, user), getLiveState(db, catalog)]);
-  // La etapa «durante» solo se publica tras INICIAR COAC 2027. Un valor guardado antes (por ejemplo en producción) no abre nada.
-  if (!live.contest.started && competition.config.stage === 'durante') competition.config = { ...competition.config, stage: 'antes' };
+  // Con la votación diaria activada la web está en modo concurso. Sin ella, «durante» solo se publica tras INICIAR COAC 2027.
+  if (live.daily?.enabled) competition.config = { ...competition.config, stage: 'durante' };
+  else if (!live.contest.started && competition.config.stage === 'durante') competition.config = { ...competition.config, stage: 'antes' };
   return { competition, live, catalog, user: publicUser(user), personal, rankings: { advanced: ranking('Avanzado'), apto: ranking('Apto/No Apto'), aguja: ranking('Aguja de Oro') }, counts, serverTime: Date.now() };
 }
 function validImage(value) { if (!value) return ''; if (typeof value !== 'string' || value.length > 1000) fail(400, 'URL de fotografía no válida.'); if (value.startsWith('/art/')) return value; let url; try { url = new URL(value); } catch { fail(400, 'URL de fotografía no válida.'); } if (url.protocol !== 'https:' || url.username || url.password) fail(400, 'Usa una fotografía con URL HTTPS.'); return url.href; }
@@ -235,8 +236,8 @@ async function api(request, env, ctx) {
       performanceId = performance?.id; windowIds = performance ? [performance.id] : [];
     }
     if (!group || !performanceId || !windowIds.length) fail(404, 'No se ha encontrado esa actuación.');
-    const gate = await voteGate(db, catalog.edition.id, windowIds);
-    if (!gate.started) fail(423, 'Las votaciones se abrirán cuando empiece el COAC 2027.', 'contest_not_started');
+    const now = Date.now(); const gate = await voteGate(db, catalog, windowIds, now);
+    if (!gate.started) fail(423, gate.dailyEnabled ? 'La votación de esta actuación se abre a las 20:00 del día de su sesión.' : 'Las votaciones se abrirán cuando empiece el COAC 2027.', gate.dailyEnabled ? 'vote_window_closed' : 'contest_not_started');
     if (input.type === 'aguja' ? !gate.opened : !gate.open) fail(423, gate.opened ? 'La votación de esta actuación ya está cerrada.' : 'La votación de esta actuación todavía no se ha abierto.', 'vote_window_closed');
     let score; let apto = null; let details = null;
     if (input.type === 'advanced') {
@@ -252,11 +253,13 @@ async function api(request, env, ctx) {
     }
     // Una fila por persona, actuación y tipo de voto. Repetir, recargar o abrir varias pestañas actualiza esa fila;
     // la ventana se vuelve a comprobar dentro de la misma sentencia para que un cierre simultáneo gane siempre.
-    const now = Date.now(); const windowSql = input.type === 'aguja' ? `EXISTS(SELECT 1 FROM vote_windows w WHERE w.edition_id=?1 AND w.performance_id IN (${windowIds.map((_, i) => '?' + (13 + i)).join(',')}))` : 'EXISTS(SELECT 1 FROM vote_windows w WHERE w.edition_id=?1 AND w.performance_id=?13 AND w.closed_at IS NULL AND (w.closes_at IS NULL OR w.closes_at>?12))';
+    // Votación diaria: la hora ya se ha comprobado con el mismo `now`; dentro de la sentencia se confirma que sigue activada.
+    const useDaily = input.type === 'aguja' ? gate.daily : gate.dailyOpenNow;
+    const windowSql = useDaily ? "NOT EXISTS(SELECT 1 FROM live_state l WHERE l.edition_id=?1 AND json_extract(l.state,'$.dailyVoting')=0)" : "EXISTS(SELECT 1 FROM live_state l WHERE l.edition_id=?1 AND json_extract(l.state,'$.contestStartedAt') IS NOT NULL) AND " + (input.type === 'aguja' ? `EXISTS(SELECT 1 FROM vote_windows w WHERE w.edition_id=?1 AND w.performance_id IN (${windowIds.map((_, i) => '?' + (13 + i)).join(',')}))` : 'EXISTS(SELECT 1 FROM vote_windows w WHERE w.edition_id=?1 AND w.performance_id=?13 AND w.closed_at IS NULL AND (w.closes_at IS NULL OR w.closes_at>?12))');
     const saved = await db.prepare(`INSERT INTO votes(id,user_id,edition_id,performance_id,group_id,group_name,category,voting_type,score,apto,details,created_at)
-      SELECT ?2,?3,?1,?4,?5,?6,?7,?8,?9,?10,?11,?12 WHERE EXISTS(SELECT 1 FROM live_state l WHERE l.edition_id=?1 AND json_extract(l.state,'$.contestStartedAt') IS NOT NULL) AND ${windowSql}
+      SELECT ?2,?3,?1,?4,?5,?6,?7,?8,?9,?10,?11,?12 WHERE ${windowSql}
       ON CONFLICT(user_id,edition_id,performance_id,voting_type) DO UPDATE SET score=excluded.score,apto=excluded.apto,details=excluded.details,updated_at=?12
-      RETURNING id,created_at,updated_at`).bind(catalog.edition.id, crypto.randomUUID(), user.id, performanceId, group.id, group.name, group.category, voteTypes[input.type], score, apto, details, now, ...windowIds).first();
+      RETURNING id,created_at,updated_at`).bind(catalog.edition.id, crypto.randomUUID(), user.id, performanceId, group.id, group.name, group.category, voteTypes[input.type], score, apto, details, now, ...(useDaily ? [] : windowIds)).first();
     if (!saved) fail(423, 'La votación de esta actuación acaba de cerrarse.', 'vote_window_closed');
     await recordMetrics(db, catalog, performanceId, group.id);
     const vote = { id: saved.id, groupId: group.id, groupName: group.name, category: group.category, votingType: voteTypes[input.type], performanceId, score, ...(apto !== null ? { apto: !!apto } : {}), createdAt: saved.created_at, ...(saved.updated_at ? { updatedAt: saved.updated_at } : {}), ...(details ? { details: JSON.parse(details) } : {}) };

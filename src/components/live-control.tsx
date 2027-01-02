@@ -1,14 +1,14 @@
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { AlertTriangle, ArrowDown, ArrowUp, Check, ChevronLeft, ChevronRight, Coffee, Lock, LockOpen, Pause, Play, Power, Radio, RefreshCw, Rocket, Square, UserX, Wand2, X } from 'lucide-react';
+import { AlertTriangle, ArrowDown, ArrowUp, Check, ChevronLeft, Clock3, ChevronRight, Coffee, Lock, LockOpen, Pause, Play, Power, Radio, RefreshCw, Rocket, Square, UserX, Wand2, X } from 'lucide-react';
 import { api, ApiError } from '@/lib/api';
 import { madridTime, phaseNames, type LiveAdmin } from '@/lib/live';
 import { useApp } from './app-provider';
 import { LiveStage, sessionTitle } from './live-stage';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from './ui/alert-dialog';
 
-const actionNames: Record<string, string> = { start_contest: 'INICIAR COAC 2027', stop_contest: 'Detener el concurso', schedule: 'Fecha anunciada', start_session: 'Iniciar sesión', start_performance: 'Comenzar actuación', next: 'Siguiente agrupación', previous: 'Volver a la anterior', open_vote: 'Abrir votación', close_vote: 'Cerrar votación', break: 'Descanso', resume: 'Reanudar', pause: 'Pausar el directo', reorder: 'Cambiar el orden', withdraw: 'Baja', finish_session: 'Finalizar sesión', automation: 'Automatismo', notice: 'Aviso público' };
+const actionNames: Record<string, string> = { start_contest: 'INICIAR COAC 2027', stop_contest: 'Detener el concurso', schedule: 'Fecha anunciada', start_session: 'Iniciar sesión', start_performance: 'Comenzar actuación', next: 'Siguiente agrupación', previous: 'Volver a la anterior', open_vote: 'Abrir votación', close_vote: 'Cerrar votación', break: 'Descanso', resume: 'Reanudar', pause: 'Pausar el directo', reorder: 'Cambiar el orden', withdraw: 'Baja', finish_session: 'Finalizar sesión', automation: 'Automatismo', notice: 'Aviso público', daily: 'Votación diaria' };
 const statusNames = { idle: 'Sin sesión', live: 'En directo', break: 'Descanso', paused: 'En pausa', finished: 'Sesión terminada' } as const;
 
 /** Panel del directo para usarlo con una mano desde el móvil. */
@@ -37,11 +37,18 @@ export function LiveControl() {
   const primary = !started ? null : !inSession ? { action: 'start_session', label: `Iniciar ${session?.name || 'sesión'}`, extra: { sessionId }, icon: Play } : view.status === 'break' || view.status === 'paused' ? { action: 'resume', label: 'Reanudar', extra: {}, icon: Play } : view.next ? { action: 'next', label: view.current ? `Siguiente: ${view.next.name}` : `Comenzar: ${view.next.name}`, extra: {}, icon: ChevronRight } : { action: 'finish_session', label: 'Finalizar sesión', extra: {}, icon: Square };
 
   return <section className="live-control" aria-labelledby="live-control-title">
-    <header className="live-control-head"><div><span className="mini-label">Panel del directo</span><h2 id="live-control-title">{started ? statusNames[view.status] : 'Antes del concurso'}</h2>{view.session && <p>{sessionTitle(view.session)}</p>}</div>
+    <header className="live-control-head"><div><span className="mini-label">Panel del directo</span><h2 id="live-control-title">{started ? statusNames[view.status] : live.dailyVoting ? 'Votación diaria' : 'Antes del concurso'}</h2>{view.session && <p>{sessionTitle(view.session)}</p>}</div>
       <button className={`automation-toggle ${live.automation ? 'is-on' : ''}`} aria-pressed={live.automation} disabled={!!busy} onClick={() => { void send('automation', { enabled: !live.automation }); }}><Wand2 size={18} aria-hidden="true" />Automatismo {live.automation ? 'activado' : 'desactivado'}</button></header>
     {message && <p className={`live-message is-${message.tone}`} role={message.tone === 'error' ? 'alert' : 'status'}>{message.tone === 'error' ? <AlertTriangle size={17} aria-hidden="true" /> : <Check size={17} aria-hidden="true" />}{message.text}</p>}
 
-    {!started && <div className="start-card"><h3><Rocket size={22} aria-hidden="true" /> INICIAR COAC 2027</h3><p>Abre el concurso al público. Hasta entonces ninguna votación real puede guardarse.</p>
+    <div className={`daily-card ${live.dailyVoting ? 'is-on' : ''}`}><div><h3><Clock3 size={20} aria-hidden="true" /> Votación diaria automática</h3>
+      <p>{live.dailyVoting ? `Cada día de sesión, sus agrupaciones se pueden votar desde las ${live.dailyOpenTime} hasta las ${live.dailyCloseTime} del día siguiente (hora de Madrid). No hace falta pulsar nada.` : 'Desactivada: solo se vota cuando abres cada votación desde este panel, tras INICIAR COAC 2027.'}</p>
+      {view.daily?.session && live.dailyVoting && <p className="small-note">{view.daily.open ? 'Abierta ahora' : 'Próxima apertura'}: {sessionTitle(view.daily.session)} · {madridTime(view.daily.open ? view.daily.closesAt : view.daily.opensAt, { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })} h{view.daily.open ? ' (cierre)' : ''}</p>}</div>
+      <button className={`automation-toggle ${live.dailyVoting ? 'is-on' : ''}`} aria-pressed={live.dailyVoting} disabled={!!busy} onClick={() => live.dailyVoting ? ask('¿Desactivar la votación diaria?', 'Se cerrarán al momento las votaciones abiertas por horario. Los votos ya guardados se conservan.', () => { void send('daily', { enabled: false }); }, true) : void send('daily', { enabled: true })}>{live.dailyVoting ? 'Activada' : 'Desactivada'}</button>
+      <div className="daily-times"><label className="live-field live-inline">Apertura<input type="time" defaultValue={live.dailyOpenTime} onBlur={e => { if (e.target.value && e.target.value !== live.dailyOpenTime) void send('daily', { enabled: live.dailyVoting, openTime: e.target.value }); }} /></label><label className="live-field live-inline">Cierre<input type="time" defaultValue={live.dailyCloseTime} onBlur={e => { if (e.target.value && e.target.value !== live.dailyCloseTime) void send('daily', { enabled: live.dailyVoting, closeTime: e.target.value }); }} /></label></div>
+    </div>
+
+    {!started && <div className="start-card"><h3><Rocket size={22} aria-hidden="true" /> INICIAR COAC 2027</h3><p>{live.dailyVoting ? 'Opcional. Con la votación diaria no hace falta. Púlsalo solo si quieres llevar el directo desde el móvil (agrupación en escena, descansos y avisos); se pulsa una vez, no cada día.' : 'Abre el concurso al público. Hasta entonces ninguna votación real puede guardarse.'}</p>
       <ul className="preflight">{data.preflight.checks.map(c => <li key={c.id} data-ok={c.ok} data-blocking={c.blocking}>{c.ok ? <Check size={16} aria-hidden="true" /> : c.blocking ? <X size={16} aria-hidden="true" /> : <AlertTriangle size={16} aria-hidden="true" />}<span><strong>{c.label}</strong>{c.detail}</span></li>)}</ul>
       <button className="start-button" disabled={!data.preflight.ready || !!busy} onClick={() => ask('¿Iniciar el COAC 2027?', 'Se activará la etapa «Durante el concurso» y podrás abrir votaciones desde este panel. Las votaciones abiertas en ensayos se cerrarán.', () => { void send('start_contest', { confirm: 'INICIAR COAC 2027' }); })}>INICIAR COAC 2027</button>
       {!data.preflight.ready && <p className="start-blocked">Resuelve los puntos marcados con ✕ para poder iniciar.</p>}

@@ -3,6 +3,8 @@
 // - Ninguna acción irreversible ocurre por horario. El horario solo genera sugerencias que el administrador confirma.
 // - Lo automático se limita a acciones reversibles: abrir la votación de la agrupación que el administrador pone en escena
 //   y cerrarla unos minutos después de que termine (closes_at), además de derivar la sesión del día y las cuentas atrás.
+// - Votación diaria (dailyVoting): cada día de sesión las agrupaciones de esa sesión se pueden votar desde las 20:00
+//   (hora de Madrid) hasta las 12:00 del día siguiente, sin que nadie tenga que pulsar nada. Se desactiva desde el panel.
 // - Cada orden lleva la revisión que vio el móvil: si dos dispositivos pulsan a la vez, solo vale la primera.
 import { fail, json, bodyOf, idOf, clean } from './http.mjs';
 import { announceToPush } from './notifications.mjs';
@@ -15,7 +17,9 @@ const DEFAULTS = Object.freeze({
   sessionId: null, sessionStartedAt: null, currentPerformanceId: null, performanceStartedAt: null,
   order: {}, withdrawn: [], finishedSessions: [],
   automation: true, autoCloseMinutes: 10, slotMinutes: 30, breakUntil: null, notice: '', delayMinutes: 0,
+  dailyVoting: true, dailyOpenTime: '20:00', dailyCloseTime: '12:00',
 });
+const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
 const SUGGEST_EARLY = 15 * 60000; // una sesión se sugiere iniciar 15 minutos antes de su primera actuación
 const SUGGEST_LATE = 5 * 60000;   // la siguiente agrupación se sugiere cuando lleva 5 minutos de retraso estimado
 
@@ -29,6 +33,9 @@ export function normalizeLive(raw) {
   s.delayMinutes = Number.isFinite(s.delayMinutes) ? Math.min(Math.max(Math.round(s.delayMinutes), -120), 240) : 0;
   s.slotMinutes = Number.isFinite(s.slotMinutes) ? Math.min(Math.max(Math.round(s.slotMinutes), 10), 90) : 30;
   s.automation = s.automation !== false;
+  s.dailyVoting = s.dailyVoting !== false;
+  if (!TIME.test(s.dailyOpenTime)) s.dailyOpenTime = DEFAULTS.dailyOpenTime;
+  if (!TIME.test(s.dailyCloseTime)) s.dailyCloseTime = DEFAULTS.dailyCloseTime;
   return s;
 }
 export async function readLive(db, editionId) {
@@ -40,6 +47,32 @@ export async function readWindows(db, editionId) {
 }
 export const windowOpen = (w, now = Date.now()) => !!w && w.closed_at == null && (w.closes_at == null || w.closes_at > now);
 
+// Horas de Madrid sin dependencias: se calcula el desfase de la zona para cada instante.
+const madridFormat = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+function madridParts(ms) { const p = Object.fromEntries(madridFormat.formatToParts(new Date(ms)).map(x => [x.type, x.value])); return { y: +p.year, m: +p.month, d: +p.day, h: +p.hour, mi: +p.minute }; }
+const offsetAt = ms => { const p = madridParts(ms); return Date.UTC(p.y, p.m - 1, p.d, p.h, p.mi) - Math.floor(ms / 60000) * 60000; };
+/** Instante UTC de una hora de Madrid («HH:MM») el día de `dayMs` más `plusDays`. */
+export function madridAt(dayMs, time, plusDays = 0) {
+  const p = madridParts(dayMs); const [h, mi] = time.split(':').map(Number); const guess = Date.UTC(p.y, p.m - 1, p.d + plusDays, h, mi);
+  const first = guess - offsetAt(guess); return guess - offsetAt(first);
+}
+/** Ventana diaria de una sesión: desde la hora de apertura del día de la sesión hasta la de cierre (al día siguiente si es anterior). */
+export function dailyWindow(session, live) {
+  const start = startsAt(session); if (!Number.isFinite(start)) return null;
+  const opensAt = madridAt(start, live.dailyOpenTime); const closesAt = madridAt(start, live.dailyCloseTime, live.dailyCloseTime <= live.dailyOpenTime ? 1 : 0);
+  return { opensAt, closesAt };
+}
+const dailyOpened = (catalog, live, performanceId, now) => { if (!live.dailyVoting || live.withdrawn.includes(performanceId)) return false; const session = catalog.sessions.find(s => s.performances.some(p => p.id === performanceId)); const w = session && dailyWindow(session, live); return !!w && w.opensAt <= now; };
+export function dailyOpen(catalog, live, performanceId, now = Date.now()) {
+  if (!live.dailyVoting || live.withdrawn.includes(performanceId)) return false;
+  const session = catalog.sessions.find(s => s.performances.some(p => p.id === performanceId)); const w = session && dailyWindow(session, live);
+  return !!w && w.opensAt <= now && now < w.closesAt;
+}
+/** Sesión que protagoniza la portada: la que tiene la votación abierta o, si no, la próxima en abrirse. */
+export function dailySession(catalog, live, now = Date.now()) {
+  const list = catalog.sessions.filter(s => s.performances.length).map(s => ({ s, w: dailyWindow(s, live) })).filter(x => x.w && now < x.w.closesAt).sort((a, b) => a.w.opensAt - b.w.opensAt);
+  return list.find(x => x.w.opensAt <= now) || list[0] || null;
+}
 const startsAt = session => Math.min(...session.performances.map(p => Date.parse(p.actTime)).filter(Number.isFinite));
 export function sessionOrder(catalog, live, sessionId) {
   const session = catalog.sessions.find(s => s.id === sessionId); if (!session) return [];
@@ -74,13 +107,18 @@ function performanceInfo(catalog, live, windows, performanceId, now, extra = {})
   const session = catalog.sessions.find(s => s.performances.some(p => p.id === performanceId)); const perf = session?.performances.find(p => p.id === performanceId);
   const group = perf && catalog.groups.find(g => g.id === perf.groupId); if (!group) return null;
   const order = activeOrder(catalog, live, session.id); const w = windows.find(x => x.performance_id === performanceId);
-  return { performanceId, sessionId: session.id, number: order.indexOf(performanceId) + 1 || null, groupId: group.id, name: group.name, category: group.category, locality: group.locality || '', author: group.author || '', director: group.director || '', imageUrl: group.imageUrl || '', estimatedAt: new Date(estimateAt(catalog, live, performanceId)).toISOString(), withdrawn: live.withdrawn.includes(performanceId), vote: { open: windowOpen(w, now), opened: !!w, closesAt: w && w.closed_at == null && w.closes_at ? new Date(w.closes_at).toISOString() : null }, ...extra };
+  return { performanceId, sessionId: session.id, number: order.indexOf(performanceId) + 1 || null, groupId: group.id, name: group.name, category: group.category, locality: group.locality || '', author: group.author || '', director: group.director || '', imageUrl: group.imageUrl || '', estimatedAt: new Date(estimateAt(catalog, live, performanceId)).toISOString(), withdrawn: live.withdrawn.includes(performanceId), vote: { open: windowOpen(w, now) || dailyOpen(catalog, live, performanceId, now), opened: !!w || dailyOpened(catalog, live, performanceId, now), closesAt: w && w.closed_at == null && w.closes_at ? new Date(w.closes_at).toISOString() : null }, ...extra };
 }
 const sessionInfo = (session, live) => session && { id: session.id, name: session.name, phase: PHASES.includes(session.phase) ? session.phase : 'preliminares', date: session.date, time: session.time, location: session.location, startsAt: Number.isFinite(startsAt(session)) ? new Date(startsAt(session) + live.delayMinutes * 60000).toISOString() : null, finished: live.finishedSessions.includes(session.id), performances: session.performances.length };
 function upcomingSession(catalog, live, now) {
   return [...catalog.sessions].filter(s => s.performances.length && !live.finishedSessions.includes(s.id) && s.id !== live.sessionId && startsAt(s) + 6 * 3600000 > now).sort((a, b) => startsAt(a) - startsAt(b))[0] || null;
 }
 
+function dailyInfo(catalog, live, now) {
+  const base = { enabled: live.dailyVoting, openTime: live.dailyOpenTime, closeTime: live.dailyCloseTime };
+  const found = live.dailyVoting ? dailySession(catalog, live, now) : null; if (!found) return { ...base, session: null, opensAt: null, closesAt: null, open: false, performances: [] };
+  return { ...base, session: sessionInfo(found.s, live), opensAt: new Date(found.w.opensAt).toISOString(), closesAt: new Date(found.w.closesAt).toISOString(), open: found.w.opensAt <= now, performances: sessionOrder(catalog, live, found.s.id).filter(id => !live.withdrawn.includes(id)) };
+}
 /** Vista pública del directo. Es la misma que ve el administrador en su previsualización. */
 export function publicLive(catalog, live, windows, revision, now = Date.now()) {
   const session = catalog.sessions.find(s => s.id === live.sessionId) || null; const { order, previous, next } = neighbours(catalog, live);
@@ -93,7 +131,8 @@ export function publicLive(catalog, live, windows, revision, now = Date.now()) {
     contest: { started: !!live.contestStartedAt, startedAt: live.contestStartedAt ? new Date(live.contestStartedAt).toISOString() : null, startsAt: contestStart || null, firstSession: sessionInfo(first, live), scheduleKnown: !!first },
     session: sessionInfo(session, live), nextSession: sessionInfo(nextSession, live),
     previous: performanceInfo(catalog, live, windows, previous, now), current: performanceInfo(catalog, live, windows, live.currentPerformanceId, now, { startedAt: live.performanceStartedAt ? new Date(live.performanceStartedAt).toISOString() : null }), next: performanceInfo(catalog, live, windows, next, now),
-    lineup, openPerformances: windows.filter(w => windowOpen(w, now)).map(w => w.performance_id),
+    lineup, openPerformances: [...new Set([...windows.filter(w => windowOpen(w, now)).map(w => w.performance_id), ...catalog.sessions.flatMap(x => x.performances).filter(p => dailyOpen(catalog, live, p.id, now)).map(p => p.id)])],
+    daily: dailyInfo(catalog, live, now),
   };
 }
 export async function getLiveState(db, catalog) {
@@ -245,6 +284,12 @@ export function applyAction(catalog, live, windows, input, now = Date.now()) {
       if (input.autoCloseMinutes != null) { const m = Number(input.autoCloseMinutes); if (!Number.isInteger(m) || m < 0 || m > 120) fail(400, 'El cierre automático debe estar entre 0 y 120 minutos.'); s.autoCloseMinutes = m; }
       break;
     }
+    case 'daily': {
+      if (typeof input.enabled !== 'boolean') fail(400, 'Indica si la votación diaria está activada.'); s.dailyVoting = input.enabled;
+      for (const [key, field] of [['openTime', 'dailyOpenTime'], ['closeTime', 'dailyCloseTime']]) if (input[key] != null) { if (!TIME.test(String(input[key]))) fail(400, 'Usa horas con el formato HH:MM.'); s[field] = String(input[key]); }
+      if (s.dailyOpenTime === s.dailyCloseTime) fail(400, 'La hora de apertura y la de cierre no pueden coincidir.');
+      break;
+    }
     case 'notice': {
       s.notice = clean(String(input.text ?? ''), 160, 'el aviso', 0);
       if (input.delayMinutes != null) { const m = Number(input.delayMinutes); if (!Number.isInteger(m) || m < -120 || m > 240) fail(400, 'El retraso debe estar entre -120 y 240 minutos.'); s.delayMinutes = m; }
@@ -303,9 +348,17 @@ export async function handleLive(request, env, ctx) {
 }
 
 /** Para /api/votes: ¿está iniciado el concurso y abierta la ventana? Sirve para mensajes claros; el INSERT vuelve a comprobarlo. */
-export async function voteGate(db, editionId, performanceIds) {
-  const live = await db.prepare("SELECT json_extract(state,'$.contestStartedAt') AS started FROM live_state WHERE edition_id=?").bind(editionId).first();
-  if (!live?.started) return { started: false, open: false, opened: false };
+export async function voteGate(db, catalog, performanceIds, now = Date.now()) {
+  const editionId = catalog.edition.id; const { state } = await readLive(db, editionId);
+  if (state.dailyVoting) {
+    const daily = performanceIds.filter(id => dailyOpened(catalog, state, id, now));
+    const dailyOpenNow = performanceIds.some(id => dailyOpen(catalog, state, id, now));
+    if (daily.length) return { started: true, daily: true, dailyOpenNow, opened: true, open: dailyOpenNow || (state.contestStartedAt ? (await manualGate(db, editionId, performanceIds)).open : false) };
+  }
+  if (!state.contestStartedAt) return { started: false, daily: false, dailyEnabled: state.dailyVoting, open: false, opened: false };
+  return { started: true, daily: false, ...(await manualGate(db, editionId, performanceIds)) };
+}
+async function manualGate(db, editionId, performanceIds) {
   const list = (await db.prepare(`SELECT performance_id,opened_at,closes_at,closed_at FROM vote_windows WHERE edition_id=? AND performance_id IN (${performanceIds.map(() => '?').join(',')})`).bind(editionId, ...performanceIds).all()).results;
-  return { started: true, opened: list.length > 0, open: list.some(w => windowOpen(w)) };
+  return { opened: list.length > 0, open: list.some(w => windowOpen(w)) };
 }

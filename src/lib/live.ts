@@ -14,10 +14,15 @@ export interface LiveView {
   session: LiveSession | null; nextSession: LiveSession | null;
   previous: LivePerformance | null; current: LivePerformance | null; next: LivePerformance | null;
   lineup: LiveLineupItem[]; openPerformances: string[];
+  daily?: LiveDaily;
 }
+/** Votación diaria: cada día de sesión se vota desde `openTime` (hora de Madrid) hasta `closeTime` del día siguiente. */
+export interface LiveDaily { enabled: boolean; openTime: string; closeTime: string; session: LiveSession | null; opensAt: string | null; closesAt: string | null; open: boolean; performances: string[] }
+/** ¿Se puede votar en algún momento sin esperar a INICIAR? (votación diaria o concurso iniciado). */
+export const votingMode = (live: LiveView | null | undefined) => !!live && (live.contest.started || !!live.daily?.enabled);
 export interface LiveSuggestion { id: string; action: string; params: Record<string, string>; title: string; reason: string }
 export interface LiveAdmin {
-  live: { automation: boolean; autoCloseMinutes: number; slotMinutes: number; announcedStartAt: string | null; withdrawn: string[]; notice: string; delayMinutes: number; sessionId: string | null; status: LiveStatus };
+  live: { dailyVoting: boolean; dailyOpenTime: string; dailyCloseTime: string; automation: boolean; autoCloseMinutes: number; slotMinutes: number; announcedStartAt: string | null; withdrawn: string[]; notice: string; delayMinutes: number; sessionId: string | null; status: LiveStatus };
   revision: number; view: LiveView; suggestions: LiveSuggestion[];
   preflight: { ready: boolean; checks: { id: string; ok: boolean; label: string; detail: string; blocking: boolean }[] };
   sessions: (LiveSession & { order: string[] })[];
